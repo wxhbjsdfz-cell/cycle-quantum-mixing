@@ -1,0 +1,69 @@
+\subsection{由正性得到更强的界}\label{positivecut}
+上面的圆盘检验只用到了指数型与节点处的小量。分布的正性还对每条水平线给出额外约束。事实上，$G$ 是取值于 $[-nA,nA]$ 的对称实随机变量的特征函数。因此
+\[
+ |G(x+\ii y)|\le G(\ii |y|),\qquad
+ m(h)=Ah-n^{-1}\log G(\ii h)\quad(h\ge0)
+\]
+中的 $m$ 为非负、单调不减的凹函数，且 $m(0)=0$。这是由随机变量的界及矩母函数的对数凸性得到的。另有 $G(\ii h)\ge1$。
+
+取 $K=1823/2000>\sin1$ 及解析圆盘映射
+\[
+ z(w)=\arcsin\frac{2Kw}{1+w^2},\qquad
+ C_h=\sqrt{K^2+\sinh^2h},\qquad w_h=\frac{\ii\sinh h}{K+C_h}.
+\]
+由于 $2Kw/(1+w^2)$ 的像位于沿 $[-K,K]$ 以外实轴切开的平面内，反正弦的自变量避开其两条割线。有 $z(w_h)=\ii h$。实节点 $x_j$ 的原像变为 $\xi_j=\sin x_j/(K+\sqrt{K^2-\sin^2x_j})$。记
+\begin{align}
+ L_n(h)&=\frac1n\sum_j\log\left|\frac{1-\xi_j w_h}{w_h-\xi_j}\right|
+      =\frac2n\sum_{j=1}^{(n-1)/2}F_h(\pi j/n),\label{greens}\\
+ F_h(u)&=\log\frac{C_h+\sqrt{K^2-\sin^2(\sin u)}}{\sqrt{\sinh^2 h+\sin^2(\sin u)}},
+ \qquad
+ L(h)=\frac2\pi\int_0^{\pi/2}F_h(u)\dd u .\nonumber
+\end{align}
+第一项求和包括两个符号。第二个等式由模平方直接得到。与前面一样，对固定 $h$ 有 $L_n(h)\to L(h)$，包括仅有可积对数奇点的 $h=0$。
+
+在单位圆上按从 $w_h$ 看去的调和测度取点。令 $Y$ 是其在映射 $z$ 下的像的虚部绝对值。对 $v\ge0$，其生存函数为
+\begin{equation}\label{surv}
+ S_h^*(v)=\Pr_h\{Y>v\}=\frac2\pi\arctan
+             \frac{C_h}{\sqrt{\cosh^2v-K^2}} .
+\end{equation}
+事实上，边界点 $\exp(\ii\theta)$ 在 $|\cos\theta|\ge K$ 时给出 $Y=0$，否则给出 $\acosh(K/|\cos\theta|)$。令 $u$ 是与虚轴的夹角，将 Poisson 核折叠到 $[0,\pi/2]$ 后得到密度
+\[
+ \frac2\pi\frac{C_h/K}{1+(\sinh h/K)^2\sin^2u}.
+\]
+积分到 $\arcsin(K/\cosh v)$ 即得式 \eqref{surv}。
+
+若精确混合，$G(z(w))$ 在每个 $\xi_j$ 处为零。与式 \eqref{blaschke} 一样除以相应的 Blaschke 因子，在 $w_h$ 处应用对数模的次调和平均值不等式。于是
+\begin{equation}\label{feedback}
+ A(\mathbb E_h Y-h)+m(h)-\mathbb E_h m(Y)\ge L_n(h).
+\end{equation}
+具体地说，取边界平均之前，内部值为 $n(Ah-m(h)+L_n(h))$，边界上界为 $n(AY-m(Y))$。取半径增至一的同心圆。固定 $n$ 时，Blaschke 因子的模一致趋于一。靠近边界时，$z$ 的虚部绝对值由常数加上到 $\pm\ii$ 角距离倒数的可积对数一致控制。这是由 $|\Im\arcsin u|\le\asinh |u|$ 和两个一阶极点得到的。因此可以在极限中对上界积分。
+
+若 $\epsilon\le\e^{-4n}$，则将右端减去 $o(1)$ 后同一不等式仍然成立。事实上，节点反向映射在 $[-1,1]$ 上的导数至少为 $\cos(1)/(2K)$。式 \eqref{poly} 附近的论证对新节点给出 $\sum_j d_j^{-1}\le(8K/\cos1)^n\le16^n$。像式 \eqref{blaschke} 中那样，在相除前减去圆盘插值式。其范数至多为 $2\epsilon\,16^n$。由于 $G(\ii h),G(\ii Y)\ge1$，内部点的对数模至多减少 $o(1)$，边界控制函数的对数至多增加 $o(1)$。
+
+\paragraph{正系数组合。}
+置 $\Delta=1/20$、$h_j=j\Delta$，其中 $0\le j\le50$。在 $h_{50}$ 以下用分段线性插值代替 $m$，以上取最后一个节点的函数值。由所得下界函数可知
+\begin{align}
+ \mathbb E_{h_i}m(Y)&\ge
+  \sum_{j=1}^{50} (u_{ij}-u_{i,j+1})m(h_j),\label{minor}\\
+ u_{ij}&=\Delta^{-1}\int_{h_{j-1}}^{h_j}S^*_{h_i}(v)\dd v
+ \quad(1\le j\le50),\qquad u_{i,51}=0 .\nonumber
+\end{align}
+这是将各区间上的斜率与生存函数相乘后积分得到的。构造行标 $i=0,\ldots,50$ 的矩阵，其元素为
+\[
+ M_{i0}=\int_0^\infty S^*_{h_i}(v)\dd v-h_i,\qquad
+ M_{ij}=\ind_{i=j}-u_{ij}+u_{i,j+1}\quad(1\le j\le50).
+\]
+下述计算核验了
+\begin{equation}\label{slitresult}
+ M^{\mathsf T}\lambda=e_0,\qquad
+ \lambda_i>0,\qquad
+ A_{\rm o}:=\sum_{i=0}^{50}\lambda_i L(h_i)>1.24965 ,
+\end{equation}
+其中 $e_0$ 为第一坐标向量。用式 \eqref{minor} 后将式 \eqref{feedback} 分别乘这些正数并求和，便消去了 $m$ 的所有取值。因此任意精确方案都满足 $A\ge\sum_i\lambda_i L_n(h_i)$。若 $\epsilon\le\e^{-4n}$，则 $A\ge A_{\rm o}-o(1)$。由此得定理 \ref{beyond} 的奇环下界。
+
+\paragraph{严格积分细节。}
+文件 \texttt{code/slit.py} 采用 144 位 Arb 球算术 \cite{Arb}。每个子区间使用四点 Gauss 公式，在 $[-1,1]$ 上的节点为 $\pm\sqrt{(3\pm 2\sqrt{6/5})/7}$，权重按内层符号取 $(18\mp\sqrt{30})/36$。直接求和可核实零至七次矩精确。若被积函数在以子区间中心为圆心、半径 $r$ 的闭圆盘附近解析，且在盘内的模至多为 $B$，子区间半宽为 $qr$，则由 Taylor 余项及正权重知每单位长度误差至多为 $2Bq^8/(1-q)$。
+
+对 $L(h)$ 使用 2,048 个等长子区间、$r=1/64$、$B=12$。若 $h=0$，解析地分离 $-\log\sin u$ 并加上它的均值 $\log2$，剩余分母取为 $\sinc(\sin u)$。为核对带状区域 $|\Im u|\le1/64$ 中的界，置 $v=\sin u$、$w=\sin v$。则 $|\Re v|\le1.001$、$|\Im v|<0.016$、$|\Re w|<0.85$ 且 $|\Im w|<0.017$。于是 $\Re(K^2-w^2)>0.1$，而 $h\ge1/20$ 时 $\Re(\sinh^2h+w^2)>0.002$。又由余弦的积分得 $\Re\sinc v\ge\cos(1.001)>1/2$。用对数之差书写被积函数，由这些界、$h\le2.5$ 及主支的取法得其解析延拓的模至多为 12。
+
+生存函数的积分取长度为 $1/200$ 的子区间直至 $v=30$，使用 $r=1/16$、$B=4$。当 $|\Im v|\le1/16$ 时，$\cosh^2 v-K^2$ 的实部大于 $0.16\cosh^2(\Re v)$，虚部绝对值至多为 $0.125\cosh^2(\Re v)$。因此反正切的自变量 $z$ 满足 $|\arg z|<\pi/8$。由公式 $\arctan z=\int_0^1 z/(1+s^2 z^2)\dd s$ 得其模不超过 $\pi$，这已足够。由式 \eqref{surv}，实轴上的尾积分至多为 $8\exp(2.5-30)$。对式 \eqref{slitresult} 作区间求解，最小乘子大于 $0.005$，所得常数介于 $1.249653$ 与 $1.249654$ 之间。所有子区间的误差均在求解前计入。

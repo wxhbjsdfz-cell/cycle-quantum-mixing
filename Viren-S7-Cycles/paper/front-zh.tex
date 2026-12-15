@@ -1,0 +1,228 @@
+\paragraph{越过转折点的情形。}
+以下给出对每个固定 $L\ge0$ 都适用的另一个反证。令 $\sigma=\lambda^2(s\mapsto\lambda s/2)_*\nu$，并记
+\[
+ U(x)=\int F(x+t)\dd\sigma(t),\qquad U(x)+U(-x)=1 .
+\]
+测度 $\sigma$ 的支撑有下界，且单位区间上的质量一致有界。由 Airy 衰减，$x\to+\infty$ 时 $U(x)=O(\e^{-cx^{3/2}})$。函数 $V(x)=U(x)-\ind_{x<0}$ 几乎处处为奇函数，两端都有这样的衰减。对 $\Im z>0$，由绝对收敛有
+\begin{equation}\label{airtrans}
+ H(z)=\int_{\R}\e^{-\ii zx}U(x)\dd x
+ =\widehat F(z)\int\e^{\ii zt}\dd\sigma(t)
+ =\frac{\ii}{z}+\int_{\R}\e^{-\ii zx}V(x)\dd x .
+\end{equation}
+Airy 方程给出 $F'''=4xF'+2F$。分部积分得 $4z\widehat F'=(\ii z^3-2)\widehat F$，从而
+\[
+ \widehat F(z)=c_0(-\ii z)^{-1/2}\exp(\ii z^3/12),\qquad c_0>0 ,
+\]
+其中分支取在 $z=\ii$ 处为正者。负无穷处的指数阻尼和正无穷处的 Airy 衰减保证边界项为零。
+
+式 \eqref{airtrans} 最后一项把 $H$ 延拓为奇的亚纯函数，它在 $|\Im z|\le1$ 内除零点的邻域外有界。由 $\Im z=1$ 处的乘积表示及奇性知 $|H(x\pm\ii)|\le C\e^{-x^2/4}$。在此带状区域内对下式应用最大值原理，
+\[
+ z H(z)\exp(z^2/8-\epsilon z^4),\qquad 0<\epsilon<1 .
+\]
+极点可去。因为 $\Re (x\pm\ii)^4\ge-8$，两条水平边界上的界与 $\epsilon$ 无关。对每个固定的 $\epsilon$，当 $T\to\infty$ 时，$\Re z=\pm T$ 两条竖边上的最大模趋于零。令 $\epsilon\downarrow0$ 得 $|zH(z)|\le C\exp(-\Re(z^2)/8)$。在 $\Im z=1/4$ 上除以 $\widehat F(z)$，其模为正的常数乘以 $|z|^{-1/2}\e^{-x^2/16}$。因此有限测度 $\e^{-t/4}\dd\sigma(t)$ 的 Fourier 变换有高斯衰减。由 Fourier 反演，该测度有密度且密度延拓为整函数，因为反演积分在 $\C$ 上局部一致收敛。该密度在一条半直线上为零，因而恒为零，与 $Q\equiv1$ 矛盾。
+
+以上证明了整个窗口 $|A-1|\le L n^{-2/3}$ 上的下界。取 $N=\min(n,\lfloor An\rfloor)$ 作前面的构造即可得上界。由于 $a\le R$，在原环上式 \eqref{mass} 的平均仍为 $O(n^{-2/3})$。这也在任意固定区间 $[a_0,1]$（$a_0>0$）上一致地给出上界 $1-A+O(n^{-2/3})$。
+
+
+\subsection{时间分布的局部控制}
+先给出临界时间前后都要用到的估计。下文用 $\mu$ 表示缩放变量 $a$ 满足相应条件的概率。
+\begin{lemma}\label{localtime}
+设 $0\le a\le2$，平均分布的总变差误差为 $e$。当 $n^{-2/3}\le D\le1$ 时有
+\[
+ \mu\{|1-a|\le 2D\}\le C(\sqrt D+e/\sqrt D).
+\]
+\end{lemma}
+\begin{proof}
+取以模二意义下的 $1$ 为中心、高度为一的光滑偶凸起函数，在距离 $W/2$ 以内等于一，距离 $W$ 以外等于零。取 $W=K D$，其中 $K$ 是充分大的固定常数。只需考虑 $W\le1/8$。由缩放知，其在 $\pi r$ 处的 Fourier 系数为 $O_N(W(1+W|r|)^{-N})$。当 $|r|\le c n$ 且绝对常数 $c$ 较小时，由式 \eqref{contour}，式 \eqref{response} 等于 $J_0(a y_r)+O(\e^{-c'n})$。它与 $a\cos\Theta$ 的特征函数 $J_0(\pi ar)$ 之差至多为
+\[
+ C n^{-2}|r|^{5/2}+O(\e^{-c'n}),
+\]
+这里使用了由驻相法得出的实轴上 $|J'_0(z)|\le C(1+|z|)^{-1/2}$ 及 $|y_r-\pi r|\le C|r|^3/n^2$。所有更高频率的响应有界。乘以系数求和，凸起函数期望的比较误差为 $O(n^{-2}W^{-5/2})$，取大的 $N$ 已将高频尾部计入。当 $|1-a|\le2D$ 时，取 $|\Theta|\le c_2\sqrt W$ 得经典期望至少为 $c_1\sqrt W$。因 $n^{-2}W^{-3}\le K^{-3}$，对充分大的 $K$，量子期望至少为此界的一半。由均匀目标和误差假设，平均期望至多为 $C W+e$，引理得证。
+\end{proof}
+
+\section{临界时间以前的次阶项}
+\begin{theorem}\label{before}
+设 $a_0>0$，$a_0\le A<1$，$D=1-A$，且 $W=n^{2/3}D\to\infty$。置
+\[
+ d_*=\left(\tfrac3{16}\sqrt{An}\log W\right)^{2/3}.
+\]
+则有
+\[
+ \err_n(A)=1-A-(2+o(1))d_*/n .
+\]
+特别地，对固定 $0<A<1$，相对于 $1-A$ 的改善量渐近等于 $\tfrac12 A^{1/3}(\log n/n)^{2/3}$。
+\end{theorem}
+\begin{proof}
+与均匀分布的重叠量为 $\sum_k\min(\bar p_k,1/n)=1-\norm{\bar p-\ind/n}_{\tv}$。记 $X=An/2$。对 $j=X+d$ 且 $d/d_*$ 属于 $(0,\infty)$ 的紧子区间，令 $v=\acosh(j/X)$，$M=X\sinh v$，$I=jv-M$。则
+\begin{equation}\label{modtail}
+ v\sim\sqrt{2d/X},\quad M\sim\sqrt{2Xd},\quad
+ 2I\sim\frac{4\sqrt2}{3}\frac{d^{3/2}}{\sqrt X}
+     =\tfrac12(d/d_*)^{3/2}\log W .
+\end{equation}
+$I$ 的展开对 $\acosh(1+d/X)$ 关于 $d$ 积分即得。并且
+\begin{equation}\label{modj}
+ J_j(X)\sim\frac{\e^{-I}}{\sqrt{2\pi M}} .
+\end{equation}
+事实上，平移围道后剩余的被积函数为 $\exp(-M(1-\cos u)+\ii j(u-\sin u))$。缩放 $u=w/\sqrt M$，用高斯函数控制并注意 $j M^{-3/2}=O((\log W)^{-1/2})$，即得一致渐近式。因 $n^{1/3}=o(d_*)$，将其中的 $X$ 全部换成任意 $x=X+O(n^{1/3})$ 后仍成立。
+
+
+\paragraph{重叠量的上界。}
+可以假定 $e\le D$，否则这个方向的结论已经成立。固定 $0<\epsilon<1/2$，取 $j=\lceil X+(1+\epsilon)d_*\rceil$，在式 \eqref{contour} 中对所有 $j+\ell$ 阶（$\ell\ge0$）使用该 $j$ 对应的 $v$。当 $x\ge X/2$ 时有
+\[
+ \sum_{\ell\ge0}J_{j+\ell}(x)^2
+ \le \frac{C\e^{-2I}}{Mv}\exp(-2(X-x)\sinh v).
+\]
+当 $x<X/2$ 时，固定平移即可得到关于 $n$ 的指数衰减。最后一个指数因子的期望为 $O(\sqrt D)$。事实上由引理 \ref{localtime}，$A-a\le D$ 的质量为 $O(\sqrt D)$。当 $2^{k-1}D<A-a\le2^kD$，$k\ge1$ 时，同一引理或平凡界给出质量为 $O(\sqrt{2^kD})$，且指数因子至多为 $\exp(-c2^k W)$。故平均尾部为
+\[
+ O\big(\sqrt D\,(M v)^{-1}\e^{-2I}\big)+O(\e^{-cn})=o(d_*/n)
+\]
+这里使用式 \eqref{modtail} 及 $Mv\asymp d_*$。在环上，每个格点至多需要合并两个阶数绝对值小于 $n$ 的项，其余指数小。因此 $|k|<j$ 以外的质量至多为直线两尾之和的两倍加上指数小误差。计数其余格点得到重叠量上界 $A+2(1+\epsilon)d_*/n+o(d_*/n)$。
+
+\paragraph{怎样在末端附近放置足够的质量。}
+若 $A$ 固定，在近似均匀区间之外加一个质量为 $D$ 的时间原子就已足够。但在 $D$ 缩小时，需要与 $\sqrt D$ 同阶的质量。在位置坐标 $y=2k/n$ 下置
+\[
+ \gamma=\sqrt{AD}/4,\qquad P(y)=\frac{\gamma}{\pi\sqrt{A^2-y^2}},
+ \qquad f(y)=(1/2-P(y))_+\quad (|y|<A)
+\]
+区间外将两函数置零。其和仅在 $A-|y|\le4\gamma^2/(\pi^2 A)$ 时可能超过 $1/2$。在该区域积分上界 $P(y)\le\gamma/(\pi\sqrt{A(A-|y|)})$，得
+\[
+ \gamma+\int f\le A+8\gamma^2/(\pi^2 A)\le1.
+\]
+偶函数 $f$ 在正半轴上单调不增。它是区间 $[-r,r]$ 上均匀密度的混合，混合质量为 $(0,A)$ 上的 $\dd m(r)=-2r f'(r)\dd r$。每一分量按 $N=\lfloor rn\rfloor$ 运行平滑球面构造。当 $nr\ge3$ 时，其在 $n$ 环上的分布与采样向量 $(\ind_{|2k/n|\le r}/(nr))_k$ 的 $\ell^1$ 误差为 $O((nr)^{-2/3})$，这由式 \eqref{mass}、$N$ 环的估计及 $O((nr)^{-1})$ 的取整代价得到。当 $nr<3$ 时改用任意允许的时刻，代价为 $O(1+(nr)^{-1})$。因为 $r<a_0/2$ 时 $\dd m(r)\le C r^2\dd r$，且 $m$ 的质量至多为一，实现 $(2 f(2k/n)/n)_k$ 的总代价为 $O(n^{-2/3})$。
+
+
+质量为 $\gamma$ 的分量采用 $a=A-n^{-2/3}Z$，其中 $Z$ 为式 \eqref{construct} 的光滑随机变量。剩余质量放在零时刻。下面证明此分量在内部区域补足 $f$ 所需的余量，缺失的重叠量为 $O(n^{-2/3})$。由式 \eqref{mass}，去掉干涉的总代价至多为 $C\gamma n^{-1/3}\e^{-c W}=O(n^{-2/3})$。对 $\rho=A-|y|\ge K n^{-2/3}$，其中 $K$ 充分大，有
+\begin{equation}\label{fill}
+ \gamma\,\mathbb E_Z J_{|k|}(x)^2\ge
+ \frac2n P(y)\left(1-C(n^{2/3}\rho)^{-3/2}\right).
+\end{equation}
+为此，置 $b=\sqrt{x^2-k^2}$，$\theta=\arccos(|k|/x)\asymp\sqrt{\rho}$。在 $\pm\theta$ 处用驻相法得
+\[
+ J_{|k|}(x)=\sqrt{\frac2{\pi b}}
+ \left(\cos\big(b-|k|\theta-\pi/4\big)+O((n\rho^{3/2})^{-1})\right).
+\]
+为了使 $\theta$ 较小时的估计一致，在 Bessel 积分中取支撑于 $|u|\le3\theta$ 且在 $|u|\le2\theta$ 为一的光滑截断，缩放 $u=\theta v$。将相位除以 $x\theta^3$ 后，驻点 $\pm1$ 处的二阶导数绝对值有正下界，且各固定阶导数有界。故可一致应用带一阶余项的通常驻相公式 \cite{Stein}。在 $|u|\asymp l\ge2\theta$ 的二进壳层上，一阶导数绝对值至少为 $cxl^2$，经缩放后两次分部积分每层给出 $O(l(xl^3)^{-2})$。在 $\pm\pi$ 附近使用光滑周期截断。$\theta$ 有正下界时无需缩放。
+
+相位关于 $Z$ 的导数为 $-n^{1/3}b/(2x)$，绝对值与 $(n^{2/3}\rho)^{1/2}$ 同阶。由 $b^2=x^2-k^2$，该导数再求至多三次导数仍受同阶上界控制，而 $1/b$ 至三阶的各导数为 $O(1/(n\sqrt\rho))$。故平方后关于 $Z$ 三次分部积分将振荡项控制在 $C(n\sqrt\rho)^{-1}(n^{2/3}\rho)^{-3/2}$ 以内。常数项 $1/(\pi b)$ 至少为 $2/(\pi n\sqrt{A^2-y^2})$，式 \eqref{fill} 得证。
+
+当 $\rho\le cD$ 且 $c$ 足够小时，$P(y)\ge1$，故只要 $\rho\ge K n^{-2/3}$，式 \eqref{fill} 单独就已足够。丢弃的更薄层的目标质量为 $O(n^{-2/3})$。当 $\rho\ge cD$ 时，对上界 $C\gamma/(n^2\rho^2)$ 求和可知，式 \eqref{fill} 的总亏损至多为 $C\gamma/(nD)=O(n^{-2/3})$。这就证明了内侧格点的重叠量至少为 $A-O(n^{-2/3})$。
+
+最后，在 $\epsilon d_*\le |k|-X\le(1-\epsilon)d_*$ 时，由式 \eqref{modtail}--\eqref{modj}，$n\gamma J_{|k|}(x)^2$ 关于 $Z$ 一致趋于无穷，因为 $n\gamma/M\asymp\sqrt W/(\log W)^{1/3}$。这些格点互异且都在内部区间以外，因为 $d_*=o(nD)$。故该分量提供这些格点的完整重叠量，只需计入前述总干涉代价。将上界中的 $1+\epsilon$ 换成 $1-2\epsilon$ 就得到相应下界。令 $\epsilon\downarrow0$ 即可。
+\end{proof}
+
+
+\section{越过临界时刻后的误差变化}\label{transition}
+\begin{theorem}\label{after}
+当 $0\le\delta\le1/4$ 时，一致地有
+\begin{align}
+ \err_n(1+\delta)&\asymp \frac1{n\sqrt{\delta+n^{-2/3}}}
+                 &&(n\ \text{\both{even}{为偶数}}), \label{nearafter}\\
+ \err_n(1+\delta)&\le \frac{C}{n^2(\delta+n^{-2/3})^2}
+                 &&(n\ \text{\both{odd}{为奇数}}). \nonumber
+\end{align}
+因此对任意 $A_n'\ge1$，无论奇偶，都有
+\[
+ \err_n(A_n')=o(n^{-2/3})\quad\Longleftrightarrow\quad
+ n^{2/3}(A_n'-1)\longrightarrow+\infty .
+\]
+\end{theorem}
+最后一条用到了单调性及定理 \ref{profile}。此处奇环的上界来自一个简单的显式方案。第 \ref{analytic} 节用另一构造使每个固定的 $\delta>0$ 都达到指数精度。
+
+\subsection{跨越临界时间的平滑}
+只需处理 $n^{-2/3}\le\delta\le1/4$。设 $g$ 为支撑在 $[-1,1]$ 上的光滑偶概率密度，特征函数为 $\psi$，并令 $g_\delta(t)=g(t/\delta)/\delta$。独立于式 \eqref{sphere} 中的 $R$，按密度 $B g_\delta(B-1)$ 取 $B$。置 $a=BR$，则
+\begin{equation}\label{wide}
+ \mathbb E J_0(ya)=\sinc y\,\psi(\delta y),\qquad
+ f_\delta(a)=a\int_a^\infty\frac{g_\delta(B-1)}{\sqrt{B^2-a^2}}\dd B
+ \quad(a>0),
+\end{equation}
+其中 $f_\delta$ 为 $a$ 的密度。额外因子 $B$ 保持归一化且消去 $\sinc(B y)$ 分母中的 $B$。
+
+对式 \eqref{response} 中的 $J_0$ 项，再用式 \eqref{holder} 的论证，这次取
+\[
+ d(u)=\frac{\sin(y_u-\pi u)}{y_u}\psi(\delta y_u),\quad d(0)=0,\qquad
+ M_0=\frac1{n^2\delta^2}.
+\]
+对 $|u|\le n/2$，有 $|d(u)|+\delta^{-1}|d'(u)|\le C M_0(1+\delta|u|)^{-2}$。事实上，直接求导知分式及其导数的绝对值分别至多为 $C u^2/n^2$ 及 $C|u|/n^2$，而 $\psi,\psi'$ 快速衰减。于是式 \eqref{holder} 的两界变为 $O(M_0^2/(n\delta))$ 及 $O(M_0^2\delta/n)$，因 $n\delta\ge n^{1/3}$，已计及首尾衔接处。$J_0$ 的所有非常数模式的 $\ell^1$ 贡献为 $O(M_0)$。由式 \eqref{contour}，$q\ge2$ 时 $qn$ 阶的贡献指数小。这就证明了奇环的界，偶环只剩 $n$ 阶需要处理。
+
+\paragraph{第一次绕环。}
+令 $n$ 为偶数。置 $F_n(s)=\int f_\delta(a) J_n(nas)\dd a$ 及周期为一的 $h(u)=F_n(\sin\pi u)$。令 $M_1=1/(n\sqrt\delta)$，下面证明
+\begin{equation}\label{twohs}
+ \|h\|_{L^2[0,1]}\le C M_1\delta^{1/4},\qquad
+ \|h'\|_{L^2[0,1]}\le C M_1\delta^{-1/4}.
+\end{equation}
+为此，用在 $a\ge1/2$ 等于一、在 $a\le1/3$ 等于零的光滑截断 $\chi$ 去掉小半径。去掉部分的影响即使求导后仍指数小。当 $a\ge1/3$ 时，
+\[
+ |f_\delta^{(k)}(a)|\le C_k(\delta+|1-a|)^{-k-1/2}.
+\]
+对 $a\le1-2\delta$ 直接对核求导。在 $1$ 附近令 $B=a+t$，提取可积因子 $t^{-1/2}$，在 $0\le t\le3\delta$ 上对余下部分求导。以 $1$ 为中心，按 $l=\delta,2\delta,\ldots$ 作光滑二进分割，使截断的 $k$ 阶导数由 $C_k l^{-k}$ 控制。于是对 $j=0,1$ 有
+\[
+ |\widehat{a^j\chi f_\delta}(t)|\le
+ C_N\sum_l l^{1/2}(1+l|t|)^{-N-1}
+ \le C'_N(1+|t|)^{-1/2}(1+\delta|t|)^{-N}.
+\]
+这里的变换使用 $\exp(-\ii ta)$。对 $s$ 求 $j$ 阶导数后，将此界代入 $J_n$ 的角积分。对 $1/2\le s\le1$，$|F_n^{(j)}(s)|$ 的上界为
+\[
+ C_N\int_{-\pi}^{\pi}\frac{(n|\sin v|)^j\dd v}
+ {(1+n|\sin v|)^{1/2}(1+\delta n|\sin v|)^N}
+ \le \frac{C}{n\delta^{j+1/2}} ,
+\]
+这里用到 $|\sin v|$ 与到 $\pi\Z$ 的距离同阶，且 $N\ge4$。在 $1-s\le2\delta$，$s=\sin\pi u$ 的区域，$|s'|\le C\sqrt\delta$，区域长度为 $O(\sqrt\delta)$。这就在该区域证明了式 \eqref{twohs}。
+
+
+在此区域之外，当 $a\le1+\delta$ 时有 $1-as\ge(1-s)/2+s(1+\delta-a)$。对 $s\ge1/2$，$a\ge1/3$，将 Bessel 积分平移 $\ii n^{-1/3}$ 得
+\[
+ |J_n^{(j)}(nas)|\le C n^{-(j+1)/3}\e^{-c n^{2/3}(1-as)}\qquad(j=0,1).
+\]
+因为求导附加的正弦因子在高斯控制 $C\e^{-c n^{2/3}v^2}$ 下为 $O(|v|+n^{-1/3})$。又 $f_\delta(a)\le C(1+\delta-a)^{-1/2}$，积分得
+\[
+ |F_n(s)|+n^{-2/3}|F'_n(s)|
+ \le C n^{-2/3}\exp(-c n^{2/3}(1-s)).
+\]
+当 $s<1/2$ 时固定平移使所有贡献指数小。在 $[0,1]$ 上，$1-s\asymp(u-1/2)^2$ 且 $|s'|\le C|u-1/2|$，故补集上的两个范数分别由 $C n^{-5/6}$ 和 $C n^{-1/2}$ 乘以 $\exp(-c n^{2/3}\delta)$ 控制。因 $n^{2/3}\delta\ge1$，这就给出了式 \eqref{twohs}。
+
+由 Parseval 等式及带权 $1+\delta j^2$ 的 Cauchy--Schwarz 不等式，$h$ 的 Fourier 系数绝对值和为 $O(M_1)$，这里用了 $\sum_j(1+\delta j^2)^{-1}=O(\delta^{-1/2})$。在 $r/n$ 采样只将这些系数按同余类求和，再乘以 $(-1)^r$ 仅使同余类平移 $n/2$。故 $2(-1)^r F_n(s_r)$ 的离散逆变换的 $\ell^1$ 范数为 $O(M_1)$。因为 $M_0\le M_1$，上界证毕。
+
+\subsection{偶环上概率偏低的格点区间}
+记 $n=2m$，取 $n^{-2/3}\le\delta\le\delta_0$，其中绝对常数 $\delta_0$ 充分小。设误差 $e$ 至多为 $M_1\le\delta$，否则下界已成立。对奇数 $1\le k\le\delta^{-1/2}$，由式 \eqref{alias}，格点 $m+k$ 的振幅在忽略一个模为一的因子和指数小余项后等于
+\[
+ J_{m+k}(ma)-J_{m-k}(ma)
+ =-2\sum_{l=0}^{k-1}J'_{m-k+2l+1}(ma).
+\]
+对 $|j-m|\le n^{1/3}$，我们采用一致估计
+\begin{align}
+ |J'_j(ma)|&\le C n^{-1/2}\delta^{1/4}
+       &&(1-2\delta\le a\le1+\delta),\label{smallprime}\\
+ |J'_j(ma)|&\le C n^{-2/3}\e^{-c n^{2/3}(1-a)}
+       &&(0\le a<1-2\delta). \nonumber
+\end{align}
+第二个界由前述平移围道法得到，额外的阶数偏移仅产生一个常数。对第一个界，求导后积分的振幅在零点附近壳层 $l\le|u|\le2l$ 上的大小和变差均为 $O(l)$。在 $K\sqrt\delta$ 以内用相位二阶导数，它在每一层上绝对值至少为 $c n l$，由 van der Corput 估计得 $O(\sqrt{l/n})$。在 $K\sqrt\delta$ 以外，取充分大的 $K$，两侧区间上的一阶导数各自单调，绝对值至少为 $c n l^2$，故得 $O(1/(n l))$。离开零点的部分由分部积分知为 $O(1/n)$。将两个几何级数求和，并用 $(n\sqrt\delta)^{-1}\le n^{-1/2}\delta^{1/4}$，即得式 \eqref{smallprime}。
+
+引理 \ref{localtime} 给出第一区域的质量至多为 $C\sqrt\delta$，而 $2^l\delta<1-a\le2^{l+1}\delta$，$l\ge1$ 的质量至多为 $C\sqrt{2^l\delta}$。因此在所述阶数范围内一致有
+\[
+ n\,\mathbb E_\mu |J'_j(ma)|^2
+ \le C\delta+C n^{-1/3}\sqrt{\delta}\sum_{l\ge1}2^{l/2}\e^{-c2^l}
+ \le C'\delta .
+\]
+从而 $n\bar p_{m+k}\le C k^2\delta+O(\e^{-cn})$。取小常数 $c_0$，对奇数 $k\le c_0/\sqrt\delta$，此界至多为 $1/2$。只要 $\delta_0$ 充分小，就至少有 $c_1/\sqrt\delta$ 个这样的格点。它们的亏损给出 $e\ge c/(n\sqrt\delta)$。对 $\delta_0\le\delta\le1/4$，下界由第 \ref{interference} 节的式 \eqref{growth} 得出，其证明独立于这里的论证。
+
+
+\subsection{显式方案的首项常数}
+现在固定 $\delta\in(0,1/4]$，将式 \eqref{wide} 的实际总变差记为 $e_n$。定义周期为一的函数
+\[
+ H(u)=\frac{f_\delta(1/|\sin\pi u|)}{|\sin\pi u|},\qquad H(j)=0\quad(j\in\Z).
+\]
+对采用相位 $\exp(-2\pi\ii ju)$ 的 Fourier 系数有
+\begin{equation}\label{constants}
+ \lim_{n\ {\rm even}} n e_n=\sum_{j\in\Z}|\widehat H_j|,
+ \qquad
+ \lim_{n\ {\rm odd}} n^2 e_n=\frac1{12}\int_\R|g_\delta''(x)|\dd x.
+\end{equation}
+这些常数针对给定的分布，未声称最优。
+
+对偶环，有 $nF_n(s)\to f_\delta(1/s)/s$，收敛在 $C^2[0,1]$ 中成立，零点处按零延拓。可如前截去 $a$ 靠近零的部分。对 $s\ge1/2$，将角积分分为 $0$ 及 $\pi$ 的邻域和其余部分。由光滑性，其余部分迅速衰减。在圆周上分别令 $u=v/n$ 或 $u=\pi+v/n$。因 $n$ 为偶数，因子 $\e^{\ii n u}$ 都变为 $\e^{\ii v}$。在 $a$ 积分内另一相位趋于 $\e^{\mp\ii a s v}$。对 $a$ 分部积分后，零至二阶的三个被积函数均由 $C_N(1+|v|)^{2-N}$ 控制。由 Fourier 反演，零点邻域给出所述极限，另一项取截断密度在 $-1/s$ 的值，故为零。同一控制给出一致收敛。对 $s<1/2$ 用指数衰减。故由证明式 \eqref{twohs} 后的 Parseval 论证，$n h\to H$ 的 Fourier 系数在绝对和范数下收敛。由于任意固定有限个下标最终模 $n$ 互异，且尾部一致小，采样后的 $\ell^1$ 范数趋于完整绝对和。第一次绕环的因子二消去了总变差中的 $1/2$。其余非常数模式造成的总误差为 $O(n^{-2})$。
+
+对奇数 $n$，在每个固定的非零整数 $r$ 处，由 Taylor 展开得到
+\[
+ n^2\mathbb E S_r\longrightarrow(-1)^{r+1}\pi^2r^2\psi(\pi\delta r)/6.
+\]
+减去目标并在居中代表元之外补零后，关于 $d$ 的估计及指数尾界给出 $\ell^1$ 收敛。极限系数恰是 $G''(u-1/2)/24$ 的系数，其中 $G$ 是 $2g_\delta(2u)$ 的周期化。故逆变换所得三角多项式一致收敛。在离散网格上取其绝对值的平均再乘以 $1/2$，由 $\|G''\|_{L^1[0,1]}=4\|g_\delta''\|_1$ 得式 \eqref{constants}。

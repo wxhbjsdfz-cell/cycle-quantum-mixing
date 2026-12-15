@@ -1,0 +1,228 @@
+\section{Odd cycles admit exact mixing in linear time}\label{analytic}
+We now give a positive construction. It will be useful to record the constants
+\begin{equation}\label{diskparams}
+ R=1.3584,\qquad A_*=1.343,\qquad r_*=1.225 .
+\end{equation}
+We use planar radial densities with Fourier convention $\widehat f(\xi)=\int_{\R^2} f(y)\e^{\ii y\cdot\xi}\dd y$. Write $r=|y|$. For a radial probability density, the law of the radius $a$ satisfies $\mathbb E J_0(nsa)=\widehat f(ns,0)$. We first arrange exact zeros of this continuous angular average at all the required $s_j$. We then truncate to the disk $r\le A_*$ and correct the small errors, including the distinction between the discrete and continuous angles. We show that the correction can be confined to $r\le r_*$, where there is enough positive mass pointwise.
+
+\subsection{A polynomial multiplier on a disk}
+For an integer $\nu>n+1$, put $b=\nu/n$ and
+\[
+ f_{\nu,n}(y)=\frac{\nu}{\pi b^2}\left(1-\frac{r^2}{b^2}\right)_+^{\nu-1},
+ \qquad B_\nu(w)=\nu!\left(\frac{2}{\nu w}\right)^\nu J_\nu(\nu w).
+\]
+This density has mass one and transform $B_\nu(|\xi|/n)$, with the removable value one at the origin. To verify this, expand $J_0(|\xi|r)$ in its power series and integrate $r^{2k}$, whose mean is $b^{2k}k!\nu!/(\nu+k)!$. For any even polynomial $L$ of degree at most $n-1$ the multiplier $L(|\xi|/n)$ acts by a polynomial in $-\Delta/n^2$ on this density. In particular the result is continuous and supported on the same disk. The boundary produces no distributional terms, by the order of vanishing.
+
+For complex $w$ take $s=\sqrt{1-w^2}$ with $\Re s\ge0$, and put
+\[
+ \ell(s)=s-1+\log\frac{2}{1+s},\qquad
+ g_b(\beta)=\asinh\beta+b\,\ell(\sqrt{1+\beta^2}) .
+\]
+The generating function of Bessel functions \cite[Section 10.12]{DLMF}, extracting its $\nu$th coefficient on the circle $z=((1+s)/w)\e^{\ii u}$, gives
+\begin{equation}\label{diskcontour}
+ B_\nu(w)=\frac{\nu!}{\nu^\nu}
+  \left(\frac{2}{1+s}\right)^\nu
+  \int_{-\pi}^{\pi}\exp\!\big(\nu(s\cos u+\ii(\sin u-u))\big)\frac{\dd u}{2\pi}.
+\end{equation}
+Thus $|B_\nu(w)|\le C\sqrt{\nu}\exp(\nu\Re\ell(s))$. Uniformly for $s$ in compact subsets of $\Re s>0$,
+\begin{equation}\label{diskasy}
+ B_\nu(w)=s^{-1/2}\exp(\nu\ell(s))(1+o(1)).
+\end{equation}
+Indeed, set $u=v/\sqrt\nu$, remove the factor $\exp(\nu s)$ and apply dominated convergence using a real Gaussian bound. The complex Gaussian integral and Stirling's formula give \eqref{diskasy}, with the square root positive on the positive real axis. Uniformity also follows by taking convergent subsequences.
+
+Consider odd $n$, $\nu=\lceil Rn\rceil$, $b=\nu/n$. Let $\rho_n$ be the signed density with
+\begin{equation}\label{diskbase}
+ \widehat\rho_n(\xi)=P_n(|\xi|/n)B_\nu(|\xi|/n),
+\end{equation}
+where $P_n$ is defined by \eqref{poly}. Its integral is one. To control its sign we need a strict inequality off the imaginary axis.
+
+\subsection{A complex-variable inequality}
+\begin{lemma}\label{complexbound}
+Let $w=p-\ii q$ with $q\ge0$ and take the principal inverse sine by continuity from the lower half-plane. For $b\ge R$,
+\begin{equation}\label{cline}
+ |\Im\arcsin w|+b\Re\ell(\sqrt{1-w^2})\le g_b(q),
+\end{equation}
+with equality only at $p=0$. On bounded intervals of $q$ and $b$, the deficit is at least a fixed positive multiple of $p^2$ for sufficiently small $|p|$.
+\end{lemma}
+\begin{proof}
+By symmetry let $p\ge0$. Write $\arcsin w=x-\ii v$, $0\le x\le\pi/2$, $v\ge0$. Set $c=\cos x$, $z=\sinh v$, $y=\sqrt{1+z^2}$, $h=\sqrt{1+c^2 z^2}$. Then $q=cz$, $p=y\sin x$ and $|1+\sqrt{1-w^2}|=c+y$. The right side minus the left side of \eqref{cline} is
+\[
+ \asinh(cz)-\asinh z+b\left(h-cy+\log\frac{c+y}{1+h}\right).
+\]
+It suffices to prove strict positivity for $b=R$ whenever $c<1$, since the first difference is nonpositive. If $z=0$ this follows from $1-c+\log((1+c)/2)>0$. If $z>0$, put
+\[
+ t=\exp(\asinh(cz)-\asinh z),\qquad k=\exp(-\asinh(cz)).
+\]
+For $0<t<1$ and $0<k\le1$ the expression becomes
+\begin{align*}
+ M(k,t)&=\log t+R\,K(k,t),\\
+ K(k,t)&=\frac{k(1-t^2)}{1-k^2t^2}
+   +\log\frac{V}{t(1+k)^2(1-k^2t^2)},\qquad
+ V=1+2kt^2-2k^3t^2-k^4t^4 .
+\end{align*}
+Here $V>0$. For fixed $t$, the derivative $K_k$ is
+\[
+ -\frac{(1-k)(1-t^2)(1+k^2t^2)}
+ {(1+k)(1-k^2t^2)^2V}
+ \left((1-k^2t^2)^2-2k(1+k)^2t^2\right).
+\]
+The bracket is strictly decreasing in $k$. Up to $t_0=\sqrt3-\sqrt2$ the minimum is at $k=1$, where
+\[
+ M(1,t)=\log t+R\left(1+\log((1+t^2)/(4t))\right).
+\]
+This decreases to a value greater than $0.016$ at $t_0$, since $1-R(1-t_0^2)/(1+t_0^2)<0$. On $t_0<t<1$ the minimizing $k$ is determined by the vanishing bracket, equivalently
+\[
+ t=T(k)=\frac{\sqrt2}{\sqrt k(1+k+\sqrt{1+4k+k^2})},
+ \qquad 2-\sqrt3<k<1 .
+\]
+Along this minimum, differentiation with respect to $\log t$ gives $1-R/U(k)$ where
+\[
+ U(k)=\frac{(1+k)(1+k^3t^2)}{(1+k^2)(1-k^2t^2)}
+     =\frac{(1+k)(1-k+\sqrt{1+4k+k^2})}{2(1+k^2)} .
+\]
+Indeed $K_k=0$ and substitution of $(1-k^2t^2)^2=2k(1+k)^2t^2$ gives $1+U(k)tK_t=0$. Every stationary value therefore occurs at a root of
+\[
+ 2(1+k^2)^2R^2+2(k^4-1)R-3k(1+k)^2 .
+\]
+There are just two positive roots by the two sign changes and the endpoint signs in the following intervals. The last column gives strict lower bounds for $M(k,T(k))$.
+\[
+ \begin{array}{cc}
+ k &\text{\both{lower bound}{下界}}\\ \hline
+ {[0.38114301,0.38114302]}& 0.005\\
+ {[0.68037778,0.68037779]}& 0.00005
+ \end{array}
+\]
+Direct interval substitution suffices. These comparisons and subsequent numerical inequalities are certified by \texttt{code/disk.py}. The limiting minimum at $t=1$ is zero. Positivity at all the interior critical points, and at $t_0$, proves strict positivity throughout $0<t<1$.
+
+For the local quadratic statement, put $h=\sqrt{1+q^2}$. Then
+\begin{equation}\label{gpp}
+ g_b'(q)=1/h+bq/(1+h),\qquad
+ g_b''(q)=\frac{b}{h(1+h)}-\frac{q}{h^3}>0 ,
+\end{equation}
+since the maximum of $q(1+h)/h^2$ is $3\sqrt3/4<R$ by differentiation. Near $-\ii q$ use the analytic function $\ii\arcsin w+b\,\ell(\sqrt{1-w^2})$. Its real part is the left side of \eqref{cline}, its first derivative there is imaginary, and its second derivative is $-g_b''(q)$. The Taylor bound is uniform on compact parameter intervals.
+\end{proof}
+
+\subsection{Positivity and the two error exponents}
+\begin{lemma}\label{diskpositive}
+For all sufficiently large odd $n$, $\rho_n$ is positive on $r\le A_*$, and
+\begin{align}
+ \inf_{r\le r_*}\rho_n(y)&\ge\exp(-0.0492n),\label{floor}\\
+ |\rho_n(y)|&\le C\,n^C\exp(n(g_b(\beta)-r\beta))
+       \qquad(0\le\beta\le23).\label{radbound}
+\end{align}
+\end{lemma}
+\begin{proof}
+\textbf{A shifted inversion formula.}
+Evaluate at $y=(r,0)$, rescale $\xi=n z$ and shift $z_1$ to $\R-\ii\beta$. Put $z=(u_1-\ii\beta,u_2)$, $u\in\R^2$, and $w^2=z_1^2+z_2^2$. Choose $w=p-\ii q$ with $q\ge0$. Then
+\begin{align}
+ \rho_n(r,0)&=\frac{n^2}{(2\pi)^2}\int_{\R^2}
+       P_n(w) B_\nu(w)\exp(-\ii n r z_1)\dd u ,\label{shift}\\
+ 0\le q&\le\beta,\quad |p|\le |u|,\quad pq=\beta u_1,\quad
+ (\beta^2-q^2)(\beta^2+p^2)=\beta^2 u_2^2 .\label{complex}
+\end{align}
+Indeed both factors are entire functions of $w^2$. To justify the shift and the bounds, note that $|P_n(w)|\le C\exp(n|\Im\arcsin w|)$, using the integral of the cosine near zero. In the notation of Lemma~\ref{complexbound}, $\Re s=cy=\sqrt{c^2+q^2}\le\sqrt{1+\beta^2}$ and $|\Im\arcsin w|\le\asinh |w|$. At large $|u|$ we have $|w|\asymp |u|$ and $|1+s|\ge |w|/2$. Thus in absolute value the product is bounded by
+\[
+ C\sqrt n \exp(Cn)|u|^{-(b-1)n}.
+\]
+This yields absolute decay on the entire strip and makes the integral outside a sufficiently large fixed disk exponentially small after division by $\exp(n(g_b(\beta)-r\beta))$. On compact sets apply \eqref{cline} and $g_b(q)\le g_b(\beta)$. This proves \eqref{radbound}. In fact on any fixed compact set the deficit in the exponent of the product relative to $g_b(\beta)$ is at least
+\begin{equation}\label{deficit}
+ c_3(p^2+\beta-q),\qquad c_3>0 ,
+\end{equation}
+by the strict and local estimates of the lemma and $g_b'\ge1$. We use $R\le b\le R+1/n$.
+
+\paragraph{The interior and the first front.}
+Replace $P_n(|\xi|/n)$ in \eqref{diskbase} by $\sinc(|\xi|)$. The resulting density $\rho_n^0$ is the convolution of $f_{\nu,n}$ with the sphere projection density $\ind_{r<1}/(2\pi\sqrt{1-r^2})$. We claim $\|\rho_n-\rho_n^0\|_\infty=o(1)$. By radial inversion the difference equals, up to an exponentially small tail,
+\begin{equation}\label{interior}
+ \frac1{2\pi}\int_0^{n/2}J_0(ru)
+ \left[\sin(u+\delta(u))-\sin u\right] B_\nu(u/n)\dd u,\qquad
+ \delta(u)=n\arcsin(u/n)-u .
+\end{equation}
+The tail bound for $P_n B_\nu$ follows from \eqref{deficit} at $\beta=0$ and large-radius decay. For $B_\nu$ alone the same bound follows from \eqref{diskcontour} since the nonnegative inverse-sine term can be dropped. In \eqref{interior} one has $0\le\delta'\le C u^2/n^2$, $\delta\le C u^3/n^2$, and $0<B_\nu(u/n)\le C\e^{-c u^2/n}$ by \eqref{diskasy}. For the last bound use $\ell(\sqrt{1-w^2})\le-w^2/4$ on $0\le w\le1/2$ by differentiation. Also $B_\nu$ decreases there, by the derivative recurrence for $w^{-\nu}J_\nu(\nu w)$ and positivity of $J_{\nu+1}$ below its order.
+
+For $r\ge1/2$ the bound $|J_0(ru)|\le C(1+u)^{-1/3}$ gives an error $O(n^{-1/6})$. For $r<1/2$ insert the angular integral for $J_0$. Each term has linear frequency of modulus at least $1/2$ and amplitude $(\e^{\pm\ii\delta(u)}-1) B_\nu(u/n)$. Its total variation is $O(n^{-1/2})$. Indeed one derivative costs at most $\int \delta' B_\nu\,\dd u=O(n^{-1/2})$, and the other at most $\int\delta\,|\dd B_\nu|\le\int \delta'B_\nu\,\dd u$ by monotonicity. Integration by parts proves the claim.
+
+For every fixed $K$, $\rho_n^0$ is bounded below by a positive constant depending only on $K$ on $r\le1+K/\sqrt n$. There is a disk of radius $1/\sqrt n$ inside the unit disk within distance $(K+4)/\sqrt n$ of any such point. On it the sphere projection density is bounded below by $1/(2\pi)$ almost everywhere and the translated disk kernel is at least $c_K n$. This proves positivity with room to spare in this region.
+
+\paragraph{The outer part of the disk.}
+It remains to treat arbitrary sequences $1<r\le A_*$ with $\sqrt n(r-1)\to\infty$. By \eqref{gpp} and $g_R'(23)>A_*$ there is a unique $\beta\in(0,23)$ satisfying $g_b'(\beta)=r$, and $\sqrt n\,\beta\to\infty$. Use this shift in \eqref{shift} and divide the integrand by $\exp(n(g_b(\beta)-r\beta))$. Outside a small fixed neighborhood of $u=0$ the integral is exponentially small by \eqref{deficit} and large-radius decay, since $|u|^2=p^2+\beta^2-q^2$. Inside this neighborhood \eqref{diskasy} is uniform, as $\Re s$ stays bounded away from zero.
+
+When $q<\beta/2$, \eqref{deficit} gives exponential decay in $n\beta$, sufficient even after polynomial factors. When $q\ge\beta/2$, multiply the divided integrand by $2n\beta$ and change variables to $X=\sqrt n\,u_1$, $Y=\sqrt{n/\beta}\,u_2$. The denominator of $P_n$ is now harmless since $|w|\ge\beta/2$. Equations \eqref{complex} imply $|u_1|\le |p|\le2|u_1|$ and
+\[
+ n(\beta-q)\ge\frac{Y^2}{2(1+4X^2/(n\beta^2))}.
+\]
+An integrable majorant is therefore $C\exp(-c(X^2+Y^2/(1+4X^2)))$ eventually.
+
+At fixed $X,Y$ one has $w/(-\ii\beta)\to1$. Only $\exp(\ii n\arcsin w)/(2\ii n w)$ from the sine contributes to leading order. Use
+\[
+ w=z_1+\frac{u_2^2}{2z_1}+O(u_2^4/\beta^3),\qquad
+ \left.\frac{\dd}{\dd w}\left(\ii\arcsin w+b\ell(\sqrt{1-w^2})\right)
+ \right|_{w=-\ii\beta}=\ii r .
+\]
+The linear term cancels. From \eqref{diskasy} the rescaled integrand equals
+\[
+ (1+\beta^2)^{-1/4}
+ \exp\!\left(-\tfrac12g_b''(\beta)X^2-\tfrac12 rY^2\right)+o(1).
+\]
+Indeed $n u_2^4/\beta^3=O((n\beta)^{-1})$, replacing $z_1$ by $-\ii\beta$ in the denominator costs $O((\sqrt n\,\beta)^{-1})$ in the exponent, and the ordinary third-order Taylor remainder is $O(n^{-1/2})$. Along every subsequence on which $\beta$ converges, dominated convergence now gives a strictly positive Gaussian integral. Restoring the Jacobian and the prefactors proves, on these sequences,
+\[
+ \rho_n(r,0)=
+ \frac{(1+\beta^2)^{-1/4}+o(1)}
+      {4\pi\sqrt{\beta r g_b''(\beta)}}\,
+       \exp(n(g_b(\beta)-r\beta)).
+\]
+For $r\le r_*$ the exponent loss per $n$ is at most $\sup_{v\ge0}(r_*v-g_R(v))<0.0491$, since $b\ge R$. For the last inequality the maximizer lies between $0.549$ and $0.55$ by \eqref{gpp}. Use the tangent lower bound for $g_R$ at $0.549$. Every counterexample sequence would have a subsequence either with $\sqrt n(r-1)$ bounded above or of the type just treated. This proves \eqref{floor} and positivity.
+\end{proof}
+
+\subsection{Correcting all the discrete responses}
+For any integrable real radial function $f$ on the plane, write
+\[
+ (\mathcal D f)_j=\int_{\R^2} S_j(|y|)f(y)\dd y,\qquad
+ (\mathcal J f)_j=\widehat f(ns_j,0),\qquad 1\le j\le (n-1)/2 .
+\]
+The response notation uses the scaled time $a=|y|$. All vector norms here are maximum norms. We use the difference $\mathcal D-\mathcal J$ only on compactly supported functions. For odd $n$ it consists precisely of orders $2n,4n,\ldots$ in \eqref{response}.
+
+Let $f_*=\rho_n\ind_{r\le A_*}$. We have $\mathcal J\rho_n=0$. Equation \eqref{radbound} with $\beta=21$ and $21A_*-g_R(21)>0.52315$ controls the discarded tail, so $\int f_*=1+O(\e^{-0.5231n})$. For the winding terms on the retained disk use \eqref{contour} with $v=\asinh 1$ and \eqref{radbound} with $\beta=1$. The exponents involving $r$ have sum at most zero since $s_j\le1$. As $2\asinh 1-g_R(1)>0.57$, the sum is smaller than the truncation bound. Here $g_b-g_R=O(1/n)$ at both fixed arguments. Absorbing polynomial factors and using strict margins, we obtain for sufficiently large $n$
+\begin{equation}\label{tailR}
+ \|\mathcal D f_*\|_\infty\le \e^{-0.5231n}.
+\end{equation}
+Already this gives an exponentially accurate protocol with any fixed $A>1$. If $A<A_*$ truncate instead at $A$ and normalize. The additional tail is exponentially small by \eqref{radbound} with a sufficiently small fixed $\beta>0$, since $g_R'(0)=1$. The responses have modulus at most one. Fourier inversion and \eqref{tv} cost at most a polynomial factor when converting the response bound to total variation.
+
+\paragraph{A right inverse supported in the smaller disk.}
+Put $\lambda=\lfloor r_* n\rfloor$ and $d=\lambda/n\le r_*$. For each positive node $s_j$ set
+\[
+ L_j(w)=\frac{2 w^2 P_n(w)}
+                 {s_j P_n'(s_j)(w^2-s_j^2)} .
+\]
+These are even polynomials of degree $n-1$ and satisfy $L_j(0)=0$, $L_j(s_k)=\ind_{j=k}$. For a real vector $u$ define $\mathcal R u$ by
+\[
+ \widehat{\mathcal R u}(\xi)=B_\lambda(w)
+       \sum_j\frac{u_j L_j(w)}{B_\lambda(s_j)},\qquad w=|\xi|/n .
+\]
+It is a real radial function supported on $r\le d$ by the polynomial multiplier argument, $\int\mathcal R u=0$ and $\mathcal J\mathcal R=I$. We give detailed norm bounds since interpolation too close to the origin can destroy positivity.
+
+For $0\le w\le1$, $B_\lambda(w)$ is positive and decreasing by the Bessel recurrence. We have $B_\lambda(1)=\lambda!(2/\lambda)^\lambda J_\lambda(\lambda)$ and $J_\lambda(\lambda)\asymp\lambda^{-1/3}$ by \eqref{airy}. Thus the inverse denominators cost at most $n^{O(1)}\exp(n r_*(1-\log 2))$. On the same interval $L_j$ is bounded by a polynomial in $n$, uniformly in $j$. Indeed $P_n$ is bounded by one there by the multiple-angle formula. One can bound $P_n'$ by $O(n^3)$ by expanding $P_n$ in the Chebyshev basis, with coefficients bounded by two by cosine orthogonality, and using $\|T'_k\|_\infty\le k^2$. Now cancel $w-s_j$, use $|s_jP'_n(s_j)|\ge1$ and $s_j\ge2/n$. Also $|B_\lambda(w)|\le1$ as a probability transform.
+
+For $w\ge1$, $|L_j(w)|\le n^{O(1)}\exp(n\acosh w)$ since $1-s_j^2\ge n^{-2}$. Equation \eqref{diskcontour} bounds the product with $B_\lambda$ by a polynomial factor times the exponential of $n$ times
+\[
+ E_d(w)=\acosh w+d(\log(2/w)-1).
+\]
+This has maximum at $w_d=d/\sqrt{d^2-1}$. The unbounded interval in radial Fourier inversion costs only polynomial factors beyond this exponential. Indeed for large $w$ the function is at most $C-(d-1)\log w$, with $d-1$ bounded away from zero. Split at a large fixed radius and integrate the power tail. Since
+\[
+ E_{r_*}(w_{r_*})>0,\qquad
+ E_{r_*}(w_{r_*})+r_*(1-\log2)<0.4734 ,
+\]
+Fourier inversion and $d\to r_*$ give
+\begin{equation}\label{interp}
+ \|\mathcal R u\|_\infty\le \e^{0.4736n}\|u\|_\infty .
+\end{equation}
+For functions supported on the smaller disk the difference between the two response operators has norm at most $C\exp(-0.56n)$ from the function supremum norm. Indeed choose $v=\acosh(2/r_*)$ in \eqref{contour} and use $2v-r_*\sinh v>0.56$, then sum a geometric tail and multiply by the disk area. Thus $\mathcal D\mathcal R=I+(\mathcal D-\mathcal J)\mathcal R$ is invertible with inverse norm at most two for large $n$, by the geometric series.
+
+Finally take
+\[
+ f=f_*-\mathcal R(\mathcal D\mathcal R)^{-1}\mathcal D f_* .
+\]
+It has $\mathcal D f=0$ and the positive total mass of $f_*$. On $r\le r_*$ the change is bounded by $2\exp(-0.0495n)$ by \eqref{tailR} and \eqref{interp}. This is less than the density floor \eqref{floor} for all sufficiently large $n$. Elsewhere there is no change. Normalize $f$ and take the radius as $a$. This proves
+\begin{equation}\label{oddlinear}
+ T_n\le1.343\,n/4\qquad\text{\both{for all sufficiently large odd}{对所有充分大的奇数}}\ n .
+\end{equation}
+The argument gives strict positivity throughout the open disk after correction. Thus the origin is interior in the finite-dimensional response hull on this interval. Any supporting functional would vanish on an interval and hence identically by analyticity, contradicting the distinct maximal frequencies in \cite{Main}. This last independence also follows directly from \eqref{response}, since the largest frequency for shift $j$ is proportional to $s_j$ for odd $n$. In particular one can smooth the time law inside the interval by the finite perturbation argument of \cite{Main}. No numerical solution of an ill-conditioned linear system is needed for the asymptotic existence proof.

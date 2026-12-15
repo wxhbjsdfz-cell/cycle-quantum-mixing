@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\newif\ifcn\cnfalse
+\input{layout}
+\newcommand{\shorttitle}{Exact average mixing on cycles}
+\begin{document}
+\front{Every cycle admits uniform average mixing at a random observation time}{Every cycle admits uniform average mixing\\[3pt]at a random observation time}
+\summary{%
+For the adjacency walk on the simple cycle $C_n$, we prove that a common law of observation time makes all averaged transition probabilities exactly $1/n$. Except on $C_4$, the uniform point is interior in the $\lfloor n/2\rfloor$ independent coordinates. It can be realized by a smooth compactly supported density after any delay or on any tail of an arithmetic progression with positive algebraic step. Among nonnegative algebraic times, exactly $\lfloor n/2\rfloor+1$ atoms are necessary and sufficient, and the weights of every such minimal rule are linearly independent over the algebraic numbers. The main proof combines a short-relation count, a cubic moment bound and a degree-eight nonnegative polynomial. A complementary finite calculation uses integer certificates for 9,040 cycle lengths. We give explicit, very large bounds on the windows needed by the construction, extend the theorem to certain Cartesian products and certify first grid horizons.}
+{continuous-time quantum walk, mixing matrix, cyclotomic relations, positive quadrature}
+
+\section{A family for the random-time question}
+Write $A$ for the adjacency matrix of the simple undirected cycle $C_n$, $n\ge3$, on $\Z/n\Z$. Put
+\[
+ U(t)=\exp(\ii t A),\qquad M(t)_{ab}=|U(t)_{ab}|^2,\qquad h=\lfloor n/2\rfloor .
+\]
+One draws $t$ from a Borel probability $\mu$ on $[0,\infty)$ and measures position once. We ask for \emph{uniform average mixing} (UAM),
+\begin{equation}\label{goal}
+ \int M(t)\dd\mu(t)=\frac{1}{n}\ind\ind^{\mathsf T}.
+\end{equation}
+The same law must work for every initial vertex. Unitarity conserves total probability. Coherent superpositions of starting vertices are outside this specification. A Hamiltonian $JA$, with hopping energy $J\ne0$, gives the dimensionless time $t=|J|t_{\rm lab}/\hbar$ because $M$ is even. The change to $2I-A$ adds a global phase and reverses the sign of time, leaving $M$ unchanged.
+
+Baptista, Coutinho and Marques \cite{BCM} studied the averaging in \eqref{goal}. Coutinho and Guo \cite[Open Problem 4.6]{CG} asked for a spectral theory for arbitrary observation laws. In December 2026 Viren \cite[Section 7, p.~12]{V} asked which further graph families admit UAM. We take up the cycle family. This is our specialization of that question. The separate parity conjecture in \cite{V} is about paths.
+
+\begin{theorem}\label{main}
+Every $C_n$ admits \eqref{goal}. For $n=4$ the successful laws are precisely those supported on $\pi/4+(\pi/2)\Z$ in the allowed time domain. For every other $n$ the following assertions hold.
+\begin{enumerate}
+\item The uniform row lies in the interior of the convex hull of the rows $M(t)_{0,\cdot}$ in the affine space of reflection-symmetric rows of sum one. This holds even with $t$ restricted to $b+\alpha\Z_{\ge0}$ for any real $b\ge0$ and any positive algebraic $\alpha$.
+\item At most $h+1$ times suffice on that grid. For any $b\ge0$ there is also a $C^\infty$ probability density of compact support in $(b,\infty)$ satisfying \eqref{goal}.
+\item Among nonnegative algebraic times the minimum support size is $h+1$. For each successful list of that size the weights are unique and linearly independent over $\overline{\Q}$. In particular, each weight is transcendental.
+\end{enumerate}
+\end{theorem}
+
+The distinction between choices of averaging matters. The infinite Cesàro average \cite{Godsil,Adam} fails here, as the equal eigenvalues in \eqref{mean} show. Instantaneous uniform mixing asks for a single point mass. The classical cycle question in \cite{ABTW,GMR,CZ} concerns that stronger requirement. Neither it nor the classification of all graphs is settled by Theorem~\ref{main}. For example, $C_6$ has no instantaneous uniform mixing \cite{GMR}, yet our companion study \cite{Time} gives a two-time law and a distinct three-time law with an earlier last observation.
+
+\paragraph{Scope of the contribution.}
+Several members were already covered. $C_3$ and $C_4$ mix instantaneously, and Kang's results for strongly regular graphs \cite{KS} cover $C_5$ and the density obstruction on $C_4$. Kang \cite{KP} and Viren \cite{V} develop convex and computational methods on paths. We also located public candidate proofs about paths, including the positive Fourier approach in \cite{Q} and integer observations in \cite{PathWeb}. We credit these precedents without assuming their proposed classifications. Our proof uses the cyclic autocorrelations, a signed count in the real cyclotomic field and unit orbits particular to the cycle problem. The full-family claim, the sharp algebraic-clock theorem and the certificates below are proposed for scrutiny. No priority assertion follows from a search.
+
+\paragraph{Proof structure.}
+The main task is to exclude a nonzero nonnegative linear functional on the moment curve. On a short list of size regimes we do this by a finite orbit calculation. For the unbounded regimes we compare formal Fourier coefficients with their values after imposing exact spectral relations. Positivity would first cap a coefficient norm. A second, nonnegative polynomial would then have negative pairing with the purported functional. The finite part uses exact integer arithmetic. The tail uses only bounded enumerations and rational arithmetic, with all estimates uniform beyond the displayed cutoffs.
+
+\section{The Fourier test and the size of a rule}
+Write $\lambda_j=2\cos(2\pi j/n)$, with subscripts taken modulo $n$. The characters of the cycle diagonalize $A$. With $p_k(t)=M(t)_{0k}$ this gives
+\begin{align}
+ p_k(t)&=\frac1{n^2}\left|\sum_j \e^{\ii t\lambda_j+2\pi\ii jk/n}\right|^2,\nonumber\\
+ \sum_k p_k(t)\e^{-2\pi\ii kr/n}
+ &=\frac{\beta_r(t)}n,\qquad
+ \beta_r(t)=\sum_j\cos\big(t(\lambda_{j+r}-\lambda_j)\big).
+ \label{fourier}
+\end{align}
+The substitution $j\mapsto-j-r$ cancels imaginary parts. We have $\beta_0=n$ and $\beta_r=\beta_{-r}$. By Fourier inversion and translation, \eqref{goal} is equivalent to
+\[
+ \int \beta(t)\dd\mu(t)=0,\qquad \beta=(\beta_1,\ldots,\beta_h).
+\]
+These are affine coordinates on the row space in Theorem~\ref{main}. On $C_4$ the two responses are $4\cos(2t)$ and $4\cos^2(2t)$. The latter has zero expectation exactly when $\cos(2t)=0$ almost surely, which proves the exceptional assertion.
+
+Let $\E$ denote the operation of extracting the constant coefficient after combining equal \emph{real} frequencies. It is the long-time average of a finite exponential sum. Write $g=\gcd(n,2)$ and $m=n/g$. The solutions of $2j=-r\bmod n$ give
+\begin{equation}\label{mean}
+ \E\beta_r=d_r=g\,\ind_{g\mid r}\qquad (1\le r<n).
+\end{equation}
+Call $r$ active if $g\mid r$. For $1\le r,s\le h$ allow every pair when $n$ is odd, and pairs of the same parity when $n$ is even. Set
+\[
+ w_s=\begin{cases}2&n\text{ \both{odd}{为奇数}}\ \text{\both{or}{或}}\ 2s=n,\\4&\text{\both{otherwise}{其余情形}},\end{cases}
+ \qquad G_{rs}=4\sin(\pi r/n)\sin(\pi s/n).
+\]
+Folding $2j+r$ modulo $n$ up to sign in the cosine of \eqref{fourier} yields
+\begin{equation}\label{gaps}
+ \beta_r=d_r+\sum_{s\ \mathrm{allowed}} w_s\cos(tG_{rs}).
+\end{equation}
+The largest positive frequency $\gamma_r$ increases strictly with $r$. For odd $n$ the maximizing $s$ is always $h$. For even $n$ it alternates between $h$ and $h-1$. In a step losing the factor $\sin(\pi h/n)=1$, the increase divided by $4$ is $\cos((r+1)\pi/n)\sin(\pi/n)>0$, since then $r+1<h$. Thus $\beta_1,\ldots,\beta_h$ are linearly independent.
+
+\begin{lemma}\label{lw}
+For $1\le k\le h$ and distinct nonnegative algebraic $t_1<\cdots<t_k$, the first $k$ rows of $(\beta_r(t_j))$ form a nonsingular matrix. With $h+1$ such times, augmenting the $h$ rows by \emph{any} nonzero algebraic row gives a nonsingular square matrix.
+\end{lemma}
+\begin{proof}
+Expand the determinant in exponentials $\e^{\ii u}$ with $u$ real algebraic. Its largest exponent parameter is $\sum_r \gamma_r t_r$ in the first case. Strict rearrangement forces that permutation, and all contributions there have the same sign. This includes a zero first time, for which all frequencies in that column coalesce with positive coefficients. In the second case, expand along the extra row. Of the columns bearing nonzero entries, deleting the earliest leaves the strictly largest maximal parameter. Hence in either case a nonzero coefficient survives. The Lindemann--Weierstrass theorem \cite{Baker} gives the result.
+\end{proof}
+This excludes any algebraic-time rule with at most $h$ atoms. With $h+1$ atoms, the row of ones proves uniqueness. Any algebraic linear relation on their weights would give a nonzero extra row annihilating the same weight vector, which is impossible. Since the weights sum to one and $h+1\ge2$, even one algebraic weight would give such a relation. The time set of $C_4$ contains no algebraic number.
+
+\section{From finite averages to actual clocks}\label{clocks}
+We make the passage to real times explicit. Take $M=\lcm(n,2)$ and $L=\lceil M/4\rceil$. Select the following representatives $x_i$ of the nonzero modes up to sign.
+\begin{equation}\label{modes}
+ x_i=\begin{cases}
+ 2\cos(2\pi i/m) & 4\nmid n\quad(\cC),\\
+ 2\cos(2\pi i/n) & 4\mid n\quad(\cR),
+ \end{cases}
+ \qquad 0\le i<L.
+\end{equation}
+In $\cC$ we have $m=2L-1$. When $n=2m$ the even indices give the modes $x_i$ and the odd indices their negatives, with the usual repetitions. When $n$ is odd the modes are the $x_i$. In $\cR$, $n=4L$ and there are also zeros at $L,3L$. The letters refer to the complex and real sums used later. Each $x_i$ occurs among the $\lambda_j$.
+
+Write $\cF_B=\{v\cdot x:v\in\Z^L,\ \norm{v}_1\le B\}$, counting each real value once. A quadrature of order $B$ is a finite time probability whose Fourier transform vanishes on $\cF_B\setminus\{0\}$. It computes $\E$ on these frequencies. For each positive $\omega\in\cF_B$, convolve a fair choice of $0,\pi/\omega$. An arbitrary translation can then be added. For an arithmetic progression use $\{0,k\alpha,2k\alpha\}$ with probabilities proportional to $1,-2\cos(k\alpha\omega),1$, choosing the first $k\ge1$ for which $\cos(k\alpha\omega)<0$. Such $k$ exists since $\alpha\omega/(2\pi)$ is irrational by transcendence of $\pi$. All the convolutions together still lie on the grid before the final shift by $b$.
+
+For continuous time the unshifted window has width at most
+\begin{equation}\label{window}
+ \pi(2L+1)^B(2B)^{\varphi(n)/2-1}.
+\end{equation}
+Indeed the frequencies are algebraic integers in the maximal real subfield of $\Q(\e^{2\pi\ii/n})$. Every conjugate has modulus at most $2B$. The nonzero integer norm gives the stated bound on reciprocal frequencies, and words of length $B$ over $0,\pm x_i$ cover $\cF_B$. On the grid the construction instead gives the width $2\alpha\sum_\omega k(\omega)$ over positive frequencies.
+
+\begin{lemma}\label{sep}
+Let $B\ge4$. To put the origin in the interior of the convex hull of the response vectors at the positive-weight nodes of a quadrature of order $B$, it suffices to rule out
+\begin{equation}\label{separate}
+ H=\sum_{r=1}^h w_r u_r\beta_r,\qquad u_r\in\R,\qquad
+ \E H=1,\qquad H\ge0\ \text{\both{on the nodes}{在节点上}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If the origin is outside or on the boundary, separation gives a nontrivial linear functional nonnegative at the nodes. Its mean is nonnegative. A zero mean would make it zero on all nodes, so the mean of its square would vanish too. Every squared term has frequencies in $\cF_4$. Its true mean square is the sum of the squared moduli of the combined coefficients. This cannot vanish by strict ordering of the $\gamma_r$. Normalize the positive mean to one.
+\end{proof}
+
+Once interiority holds, Carathéodory's theorem gives at most $h+1$ nodes. Also, replacing each node strictly after $b$ by a sufficiently narrow smooth probability bump preserves interiority. Indeed, a ball of radius $\rho$ around zero in the hull gives support at least $\rho$ in every unit direction. Perturbing each response by less than $\rho/2$ retains at least $\rho/2$. A convex combination of the bumps then works. This justifies exact smoothing with adjusted weights and shows robustness to small perturbations of the entire node list.
+
+We split the proof by the following thresholds. In each row $s_0$ is the cutoff on $\sqrt L$. For $L\ge s_0^2$ we use order $10$. For $L<s_0^2$ we use Section~\ref{finite}, omitting $C_4$.
+\begin{equation}\label{cuts}
+\begin{array}{c|ccc}
+ &3\nmid n&3\mid n,\ 4\nmid n&12\mid n\\ \hline
+ s_0&32&48&128
+\end{array}
+\end{equation}
+
+\section{Integer orbit certificates for the finite range}\label{finite}
+\subsection{Characters and a compressed linear system}
+Let $\Gamma=\sum_i\Z x_i=\sum_j\Z\lambda_j$. A character $y$ here means a homomorphism $\Gamma\to\{z\in\C:|z|=1\}$. We evaluate an exponential sum at $y$ by replacing $\e^{\ii t\omega}$ by $y(\omega)$. With $z_j=y(\lambda_j)$ the formula $\beta_k(y)=\sum_j z_{j+k}\overline z_j$ remains real, since $z_{-j}=z_j$. This step involves no assertion about the orbit visiting $y$ at an actual time.
+
+Start with any integer vector $b\in\Z^n$. Let $(T_a b)_j=b_{j-a}$, and put
+\begin{equation}\label{phase}
+ b'=\prod_{p\mid n,\ p\ {\rm prime}}(I-T_{n/p})b,\qquad
+ c_j=b'_j+b'_{-j},\qquad z_j=\e^{2\pi\ii c_j/6}.
+\end{equation}
+These values define a character. Each difference kills the Fourier modes divisible by $p$, so the real even vector $c$ is a real linear combination of the vectors $(\lambda_{uj})_j$ for units $u\bmod n$. Every integer relation among the $\lambda_j$ holds among the $\lambda_{uj}$ by the automorphisms of the cyclotomic field \cite{Washington}. It therefore annihilates $c$, proving compatibility with all relations. Reindexing $z_j$ by a unit also yields a character.
+
+For each positive proper divisor $d$ of $n$, take
+\begin{align}
+ A_d(y)&=\sum_{r=0}^{d-1}\left|\sum_{j\equiv r\bmod d}z_j\right|^2-n
+ =\sum_{\substack{1\le k<n\\d\mid k}}\beta_k(y),\label{Ad}\\
+ H_d&=\E A_d=\gcd(d,2)n/d-g. \nonumber
+\end{align}
+Here $\E A_d$ means evaluation along the time character followed by the true constant term. The first equality with the sum of responses follows by expanding the squares. The mean counts $j$ with $d\mid2j$ but $n\nmid2j$. For \eqref{phase} the entries are integers, since in the basis $1,\e^{\pi\ii/3}$ the squared modulus is $a^2+ab+b^2$.
+
+\begin{lemma}\label{cert}
+Suppose characters $y_j$ and positive integers $D_0,v_j$ satisfy
+\begin{equation}\label{certificate}
+ \sum_j v_j A_d(y_j)=-D_0 H_d\quad(d\mid n,\ d<n),\qquad
+ 125D_0>D_0+\sum_jv_j .
+\end{equation}
+For every $H$ in \eqref{separate} there is a character $y$ with $H(y)<-1/124$.
+\end{lemma}
+\begin{proof}
+Average each column over the reindexings by units. They permute responses by $k\mapsto uk$ and preserve $A_d$. The orbits of nonzero $k$ are exactly the classes of fixed $\gcd(k,n)$, by the Chinese remainder theorem. Thus the divisor sums determine all averaged coordinates. Indeed, descending through the proper divisors, subtract the classes for strict multiples and divide by the nonzero class size. Applying this inversion to \eqref{certificate} gives the weighted average response $-D_0(d_r)_r/\sum_j v_j$. The mean of $H$ over this finite mixture is $-D_0/\sum_j v_j<-1/124$. Some member has at most this value.
+\end{proof}
+
+\subsection{A nonnegative kernel to transfer the margin}
+For the finite range take $N=64n$ and $B=L(N-1)+2$. Define $\theta=\pi/(N+1)$ and
+\[
+ p(z)=\sum_{k=1}^N \sin(k\theta)z^{k-1},\qquad
+ K(t)=\prod_{i=0}^{L-1}|p(\e^{\ii t x_i})|^2
+      =\sum_\omega \eta(\omega)\e^{\ii t\omega}.
+\]
+Each combined coefficient is real nonnegative, and $\eta(0)>0$. If $a_l$ is the coefficient of $z^l$ in $|p(z)|^2$ on the circle, then
+\[
+ \tfrac12(a_{l+1}+a_{l-1})\ge \cos\theta\,a_l.
+\]
+Indeed, the sine vector extended by zeros satisfies the same inequality under averaging the two neighbors, with equality inside $1,\ldots,N$. Correlating with that nonnegative vector preserves the inequality. Summing over the fiber $v\cdot x=0$ in the product of coefficients gives $\eta(x_i)\ge\cos\theta\,\eta(0)$ by symmetry. The normalized kernel defines a probability on any order-$B$ quadrature by reweighting its nodes. Its characteristic function on $\cF_2$ equals $\eta(\omega)/\eta(0)$. Under this probability the $L^2$ distance from $\e^{\pm\ii t x_i}$ to $1$ is at most $\theta$. The triangle inequality for a product of two unit phases gives
+\begin{equation}\label{kernel}
+ 0\le1-\eta(\omega)/\eta(0)\le 2\theta^2\qquad(\omega\in\cF_2).
+\end{equation}
+Now replace each phase in $K$ by $\e^{\ii t x_i}\overline{y(x_i)}$ for the character of Lemma~\ref{cert}, giving $K_y$. Its coefficients acquire the factors $\overline{y(\omega)}$. If \eqref{separate} holds, every combined coefficient $\widehat H(\omega)$ has modulus at most one. Indeed it is the node average of $H(t)\e^{-\ii t\omega}$, and $H$ has node mean one and is nonnegative there. There are at most $n^2$ different frequencies in $H$. Products with $K_y$ stay within order $B$. Thus
+\[
+ 0\le \frac{\E(HK_y)}{\eta(0)}
+ =\sum_\omega \widehat H(\omega)y(\omega)\frac{\eta(\omega)}{\eta(0)}
+ \le H(y)+2n^2\theta^2 < -1/124+2\pi^2/64^2<0.
+\]
+This contradiction transfers the finite certificates to the claimed real and grid windows.
+
+\subsection{The finite computation}
+\begin{prop}\label{finitecheck}
+All $n\ge3$ below the cutoffs \eqref{cuts}, other than $4$, have certificates \eqref{certificate}.
+\end{prop}
+\begin{proof}[{\both{Computer-assisted proof}{计算机辅助证明}}]
+The file \texttt{data/orbits.txt} has one line per $n$. Its remaining tokens index the initial vectors $b$ of \eqref{phase}. The precise deterministic map is \texttt{phases} in \texttt{code/check\_orbits.py}, through the assignment to \texttt{a} before the prime loop. It uses unsigned mixing modulo $2^{64}$ and entries in $\{0,\ldots,5\}$. Randomness has no role in acceptance. The checker regenerates the full required size list, reconstructs \eqref{Ad} by \texttt{reference.cpp} and solves the rectangular integer systems by fraction-free elimination. The test ends by substituting integers into every equation of \eqref{certificate}, including any unused rows, and checking all strict inequalities. Thus the pivot strategy and the floating-point search are immaterial.
+
+The run checked 9,040 lengths, largest $65\,532$, and 193,019 columns. At most 119 columns were used for one length. These counts describe characters, not observation times. The smallest $D_0/(D_0+\sum v_j)$ occurred at $n=106$ and rounded to $0.00813464235624$. The largest bit length of $D_0+\sum v_j$ was 1,784. The accelerator stores twice-real and scaled imaginary coordinates. The energy before division by four is at most $4n^2$, well within signed 64-bit arithmetic. The pure Python route uses the other basis in \eqref{Ad}. The search routine groups the sums recursively, independently of the direct checker.
+
+For $k$ columns and $q$ proper divisors, direct scoring needs $O(kn(q+1+\omega_0(n)))$ elementary operations, where $\omega_0$ counts distinct prime factors. Elimination takes $O(qk^2)$ integer operations. Minors of order $j$ have $O(j\log(jn))$ bits by the determinant bound from row norms. The small data file records only column choices. The computation can be checked without the solver used for discovery.
+\end{proof}
+
+\section{Free coefficients and their norms}\label{free}
+From now on $L\ge s_0^2$. Suppose \eqref{separate} holds on the nodes of an order-ten quadrature. Replace $x_i$ by the formal basis vector $e_i$ and $\e^{\ii t x_i}$ by $Z_i$. Negatives correspond to inverses. This gives $H=1+f$, where in formal variables
+\[
+ f=\sum_{1\le |v|\le2}c_v Z^v,\qquad
+ Z^v=\prod_i Z_i^{v_i},\qquad c_v=c_{-v}\in\R,\qquad |v|=\norm{v}_1 .
+\]
+Other $c_v$, including $c_0$, are set to zero. Let $\E_0$ take the formal constant term. The true $\E$ sums over all $v$ with $v\cdot x=0$. For $1\le |v|\le2$ such a relation is impossible, since each $x_i$ is nonzero and their absolute values are distinct. In particular $\E f=\E_0 f=0$. Write $D^2=\sum_v c_v^2$, $s=\sqrt L$, and $b=1.01/s$. These local letters no longer denote a clock offset or the second gap index.
+
+\subsection{Unordered gaps}
+Temporarily use $r,l$ as the two indices in \eqref{gaps}, $r\le l$. A formal representative for $G_{rl}$ is the difference of the labels of $\lambda_j,\lambda_k$, where
+\[
+ l'=\begin{cases}
+ l&r\equiv l\pmod 2,\\
+ n-l&r\not\equiv l\pmod2,
+ \end{cases}
+ \qquad j=(l'-r)/2,\qquad k=(l'+r)/2 .
+\]
+These representatives are different even up to sign. For odd $n$ the inverse map on $0\le j<k\le h$ takes $r=k-j$ and $l=\min(j+k,n-j-k)$, so it records every unordered pair of different labels once. For even $n$, one uses $0\le j<k\le h$ and $j+k\le h$. The symmetry $(j,k)\mapsto(h-k,h-j)$ negates the two labels and interchanges them. For two different nonzero absolute labels this is the only duplication up to sign, since a formal sum records both signed endpoints. Opposite labels give a double $2e_i$ with $j+k=h$. A zero occurs only in $\cR$ at $k=L$, giving a singleton precisely for $r+l=2L$. This also explains why the two orders of $r,l$ in \eqref{gaps} give the same formal gap up to sign. Alternatively, the indices $2j+r\equiv\pm l$ differ by reflection and, for even $n$, a half turn, both of which preserve the gap up to sign.
+
+On either sign of the corresponding gap the coefficient is
+\begin{equation}\label{coeff}
+ c_{\pm G_{rl}}=
+ \begin{cases} w_rw_l(u_r+u_l)/2&r<l,\\
+ w_r^2u_r/2&r=l.
+ \end{cases}
+\end{equation}
+Here the gap in a subscript always means its formal label. Call a coefficient active when its row indices are active. The active formal pairs in $\cC$ are balanced, with one positive and one negative endpoint. The inactive pairs have two signs alike. In $\cR$ activity of a pair means its two coordinate indices have the same parity, since reflecting $k$ to $2L-k$ preserves parity. A singleton may also be active. Summing the active terms before grouping them, and using \eqref{mean} and $\E H=1$, gives
+\begin{equation}\label{act}
+ \sum_{v\ {\rm active}}c_v=(n-g)\sum_{g\mid r} w_ru_r=m-1 .
+\end{equation}
+
+\subsection{Norm bounds}
+Within a class $J$ of mutually allowed indices (one class for odd $n$ and two parity classes otherwise), the contribution to $D^2$ is
+\begin{equation}\label{frame}
+ \frac12\left[
+ \Big(\sum_J w_r^2\Big)\Big(\sum_J w_r^2u_r^2\Big)
+ +\Big(\sum_J w_r^2u_r\Big)^2-\sum_J w_r^4u_r^2
+ \right] .
+\end{equation}
+This follows by squaring \eqref{coeff} and counting both signs. If $w_*=2$ for odd $n$ and $4$ for even $n$, every class contains at least $L-1$ indices of weight $w_*$. Thus \eqref{frame} is at least $(L-2)w_*^2\sum_J w_r^2u_r^2/2$.
+
+With $c^{(j)}$ denoting the restriction to $|v|=j$, we obtain
+\begin{equation}\label{sizes}
+ \max_v |c_v|\le bD,\quad
+ \norm{c^{(1)}}_2\le\sqrt2\,bD,\quad
+ \norm{c^{(1)}}_1\le2sbD,\quad
+ \norm{c^{(2)}}_1\le\sqrt2\,LD .
+\end{equation}
+Indeed, Cauchy--Schwarz in \eqref{coeff} gives the first bound with $1/\sqrt{L-2}\le b$. The pairs $r+l=2L$ for singletons have disjoint index sets. Summing that same squared estimate, counting both signs, gives the second bound. There are $2L$ possible singletons and $2L^2$ formal frequencies of length two. Finally put $E=\{\pm e_i\}$ and
+\begin{equation}\label{rows}
+ R_i^2=\sum_{j\in E}|c_{i+j}|^2 \quad(i\in E),\qquad
+ \sum_{i\in E}R_i^2\le 2D^2 .
+\end{equation}
+Indeed a pair can be ordered in at most two ways.
+
+\section{Short relations in the real cyclotomic field}\label{relation}
+A vector $v$ has a unique expression as an unordered multiset of $|v|$ signed labels in $E$ without opposite pairs. A nonzero relation $v\cdot x=0$ is \emph{minimal} here if no nonempty proper submultiset is a relation. We count both orientations. This convention concerns sums with no sign cancellation and differs from just requiring relatively prime coefficients.
+
+\begin{lemma}\label{inventory}
+The number of minimal relations of length $d$ is at most $a_d=u_d L+v_d$, where
+\begin{equation}\label{atoms}
+\begin{array}{c|rrrrrrrr}
+d&3&4&5&6&7&8&9&10\\ \hline
+u_d&2/3&0&2/5&2&30/7&8&18&51\\
+v_d&4&8&20&50&190&736&2226&8086
+\end{array}
+\end{equation}
+If $3\nmid n$ one can use $a_3=a_4=0,\ a_6=50$. The number of all relations of length $d\le10$ is bounded by
+\begin{equation}\label{allrel}
+ N_d=[X^d]\prod_{i=3}^{10}(1-X^i)^{-a_i}.
+\end{equation}
+\end{lemma}
+
+\subsection{Descent to two kinds of counts}
+We give the details of the finite enumeration. We use the elementary cyclotomic degree formula and the prime-slice argument familiar in the study of vanishing sums \cite{Washington,Mann}. In particular we need to count relations between \emph{folded} roots, where minimality after unfolding is not automatic.
+
+Write $\zeta_j=\e^{2\pi\ii/j}$, let $P$ be the odd squarefree radical of $M$ and put $D_1=M/(2P)$. A signed label is the value $z+\overline z$ with $z$ an $M$th root, excluding zero. Such a label determines $z$ up to conjugacy. The $D_1$ powers $1,\zeta_M,\ldots,\zeta_M^{D_1-1}$ form a basis over $\Q(\zeta_{2P})$, since the field degree is $D_1$. Thus the exponents modulo $D_1$ give independent slices. Each label uses only one pair of slices $\{\rho,-\rho\}$ and minimality forces a single such pair in the whole relation.
+
+If $\rho\ne-\rho$, one side is an ordinary minimal vanishing sum of $d$ roots, disjoint from its conjugate. Folding it recovers the relation. We call this the moving count. At $\rho=0$ the labels are signed copies of $\zeta_P^i+\zeta_P^{-i}$. At $\rho=D_1/2$, when available, divide throughout by $\ii$ to obtain signed copies of $\zeta_P^i-\zeta_P^{-i}$, omitting $i=0$. In both cases identify $i$ and $-i$ up to the indicated sign. These are the symmetric and antisymmetric centered counts, of types $\epsilon=1,-1$.
+
+Use the Chinese remainder theorem to write a signed squarefree root as $\zeta_p^r$ times a signed lower-order root. For each odd prime $p$ in the conductor, vanishing is equivalent to equality of the $p$ lower sums, since the minimal polynomial of $\zeta_p$ over the remaining field is $1+\cdots+X^{p-1}$. In a centered relation take the largest prime $p$ actually used outside index zero. With $l=(p-1)/2$ there is one centered row of sum $B$ at zero, and $l$ ordinary rows of the same sum $B$. The other rows are determined by $B=\epsilon\overline B$ and by conjugation of each individual term with sign $\epsilon$. Each centered term costs one label, as does each term in the $l$ chosen rows together with its forced mate.
+
+If $B=0$, minimality permits just a single pair of nonzero rows, giving again the moving count. Unused primes are simply removed. When no odd prime is left, the only possible nonzero centered label up to sign is $2$, so there is no relation. When $B\ne0$, all the rows must be nonempty. This is the remaining centered case.
+
+\subsection{The moving count}
+Remove common factors by rotating an ordinary minimal sum. For each prime occurring in ratios of its terms the $p$ common row sums are nonzero, since otherwise distinct occupied rows split the sum. Thus the largest such prime is $p\le d\le10$. There must be such an odd prime, since an opposite pair cannot occur here. The $p$ rows have a singleton. This is immediate for $p=7$. For $p=5$ the only alternative has five rows of size two, and the same nonzero sum of two unit complex numbers determines the unordered pair. This would split into two pentagons. For $p=3$ the lower roots are just signs and minimality gives a single triangle.
+
+Rotate to make the common value $1$. Each of the $p$ ordered rows represents $1$ by signed roots of order dividing $m_p=1,3,15$ for $p=3,5,7$, respectively. We may count all representations of length at most $11-p$ without an immediate opposite pair, even if some are reducible. Taking the $p$th power of their weight generating polynomial gives these counts of ordered patterns.
+\begin{equation}\label{moving}
+\begin{array}{c|rrrrrrrr}
+p\backslash d&3&4&5&6&7&8&9&10\\\hline
+3&1&0&0&0&0&0&0&0\\
+5&0&0&1&5&10&15&30&51\\
+7&0&0&0&0&1&7&21&105
+\end{array}
+\end{equation}
+Each admissible pattern allows at most $M$ rotations. Each actual folded relation counted this way has at least $2p$ descriptions. One may cyclically shift the $p$ rows while compensating the prefactor by $\zeta_p^{-1}$ for each step. The prefactors are distinct. Taking the conjugate side doubles this number since the sides are disjoint. This argument applies also to the moving sums obtained from a centered split with $B=0$. Thus multiply each row by $M/(2p)\le2L/p$ and add. This gives $u_dL$ in \eqref{atoms}, rounding $252/5$ up to $51$ for $d=10$. The length-six patterns here use $p=5$ with a row of two signed third roots, so they require $3\mid n$.
+
+\subsection{The centered count}
+For a finite unsigned alphabet $\cA$ let $T(\cA,j,B)$ count multisets of weight $j$ and sum $B$ choosing at most one sign at any letter. Its recursion on removing a letter $a$ is
+\begin{equation}\label{recurrence}
+ T(\cA,j,B)=\sum_{k=-j}^j T(\cA\setminus\{a\},j-|k|,B-ka),
+ \qquad T(\varnothing,j,B)=\ind_{j=0,\ B=0}.
+\end{equation}
+For $p=3,5,7$ use the full lower alphabet of $m_p$th roots in ordinary rows and the corresponding folded one in the centered row. For every $B\ne0$ multiply the centered weight polynomial by the $l$th power of the ordinary polynomial and add. Ordinary rows need at least two terms in the antisymmetric case because no signed root of odd order is purely imaginary. Keeping degrees through ten gives
+\begin{equation}\label{center}
+\begin{array}{c|rrrrrrrr}
+(p,\epsilon)\backslash d&3&4&5&6&7&8&9&10\\ \hline
+(3,+)&2&0&0&2&0&0&2&0\\
+(3,-)&0&0&0&0&0&0&0&0\\
+(5,+)&2&6&8&14&28&36&46&76\\
+(5,-)&0&0&2&8&8&0&8&18\\
+(7,+)&0&2&10&24&124&540&1556&5332\\
+(7,-)&0&0&0&0&14&96&324&1294
+\end{array}
+\end{equation}
+
+If $p\ge11$, then $5\le l\le9$ and at least one ordinary row is a singleton. Thus only the symmetric case occurs and $B=\pm1$. Normalize to $1$, remembering a factor two. Each row has weight at most $10-l\le5$. An ordinary representation of $1$ with $j$ letters cannot use a prime $q>j+1$ in a nonzero slice. Subtracting $1$ would leave an empty slice, forcing all slice sums to vanish and giving a forbidden zero subsum. For a centered representation replace $j+1$ by $2j+1$ and take a nonzero slice with its conjugate. This argument applies to rows of an actual minimal relation. Consequently the ordinary alphabet needs at most $3,5$. The centered one needs at most $3,5,7$, since for $p=11$ only smaller primes occur, and for $p>11$ we have $j\le4$.
+
+For the centered representations with a genuine $7$-slice let the zero slice have sum $S$ and weight at most two, possibly zero. Each of the three ordinary rows must sum to $S-1\ne0$ and has length at most three. If $S=1$ a nonempty nonzero-index slice and its conjugate would give a zero subsum. This reduces everything to \eqref{recurrence} on orders dividing $15$. For weights $1,\ldots,5$ the centered and ordinary polynomials for $1$ have coefficient lists $(1,2,4,13,20)$ and $(1,1,0,10,15)$. Their products as above give
+\[
+\begin{array}{c|rrrrr}
+p\backslash d&6&7&8&9&10\\ \hline
+11&2&14&48&226&1050\\
+13&0&2&16&62&294\\
+17&0&0&0&2&20\\
+19&0&0&0&0&2
+\end{array}
+\]
+Adding the centered rows gives $v_d$. Without the factor $3$, at $p=5$ the lower alphabet consists only of signs, so a symmetric anchor has even nonzero sum and total weight is at least five. At $p=7$ weight four would require a single lower folded root of value $\pm1$, which requires a third root. This proves the improved entries. Every relation decomposes into a multiset of minimal ones, proving \eqref{allrel} by overcounting. For real upper bounds on counts the coefficients $\binom{a+j-1}{j}$ are nondecreasing in $a\ge0$. This completes the proof of Lemma~\ref{inventory}.
+
+All enumeration tables are reproduced by \texttt{code/relations.py}. It uses the tensor basis with the last power in each prime factor replaced by the negative sum of the others. Packing its integer coordinates in base 128 is injective on the sums compared here, since their coordinate differences have modulus at most 40. Complexity for alphabet size $a$ and length cap $b$ is bounded, apart from polynomial overhead, by $\sum_{i=0}^{\min(a,b)}2^i\binom ai\binom bi$ choices of signed multiplicities. All alphabets and length caps in these tables are absolute constants.
+
+\subsection{Incidences at lengths three and four}
+\begin{lemma}\label{triple}
+The oriented triples are disjoint in their signed labels apart from at most two opposite exceptional triples. Each signed label lies in at most two triples and at most four length-four relations. In $\cC$ every nonexceptional triple has all signs alike. In $\cR$ its indices have a common parity, and each parity contains at most $(L+4)/3$ nonexceptional triples.
+\end{lemma}
+\begin{proof}
+The moving triples come from folding $z,z\zeta_3,z\zeta_3^2$. The two entries in the centered $(3,+)$ row are also of this form, arising from $1$ and its negative. The two centered $(5,+)$ entries in \eqref{center} are exhausted by the identity
+\[
+ (\zeta_5+\zeta_5^{-1})+(\zeta_5^2+\zeta_5^{-2})-(\zeta_3+\zeta_3^{-1})=0
+\]
+and its negative. Call these exceptional when present. A signed label determines $z$ up to conjugation, hence determines its folded triangle uniquely. A repeated label requires the triangle to be conjugation invariant, so it contains $1$ or $-1$. There are at most two such triples, each having two distinct labels. In $\cC$, multiplying by $\zeta_3$ keeps the sign in $\{\pm1\}\cdot\langle\zeta_m\rangle$. In $\cR$ it shifts by the even number $n/3$ when the triangle exists. Reflection and adding $n/2$ also preserve parity. Each parity class has at most $L+1$ signed labels, giving the claimed bound even with the two possible repetitions. Finally there are at most eight length-four relations, in opposite pairs, so a fixed signed label occurs in at most four.
+\end{proof}
+
+\section{How positivity limits the free norm}\label{cubic}
+Let $\delta=\ind_{4\mid n}$ and $\tau=\ind_{3\mid n}$. On the order-ten quadrature write $X=\E f^2$ and $Y=\E f^3$. Since $1+f$ is nonnegative on the nodes,
+\begin{equation}\label{variance}
+ 0\le\E[(1+f)(f-X)^2]=Y+X-X^2.
+\end{equation}
+\begin{lemma}\label{mom}
+We have $X\ge p D^2$ and $Y\le K D^3$, where
+\begin{align}
+ p&=1-6N_4 b^2-6\delta\tau b,\nonumber\\
+ K&=2\sqrt2+90a_6 b^3+
+ \tau\left(96b+32b+3\sqrt2(1+\sqrt6\,b)^2\right)\nonumber\\
+ &\qquad+\delta\left((6N_3+36N_4+90N_5)b^3+60\tau b\right).\label{K}
+\end{align}
+\end{lemma}
+\begin{proof}
+All estimates below sum absolute products over ordered factors. The signed letters of a single coefficient never contain an opposite pair. A relation refers to the sum after cancelling such pairs across factors. We count choices of submultisets, never requiring the copies of a repeated letter to be distinguishable. Whenever we use an upper bound such as a factorial, distinguishing copies can only enlarge the count.
+
+\paragraph{Second moment.}
+Formal cancellation contributes $D^2$. A residual length four has at most six ordered splittings into two pairs. A residual triple must come from a singleton and a pair. Join $i$ to $v-i$ for each signed label $i$ in a triple $v$. Both sides of this bipartite incidence have degree at most two by Lemma~\ref{triple}. Cauchy--Schwarz, allowing two orders of the factors, bounds the latter error by $4\norm{c^{(1)}}_2D\le6bD^2$. It requires both singletons and triples. This proves the assertion for $X$.
+
+\paragraph{Formal cubic term.}
+On $E\cup\{0\}$ form the symmetric matrix $B_{ij}=|c_{i-j}|$. Its squared Frobenius norm is at most $2D^2$. Each ordered triple of exponents with formal sum zero is represented by a directed triangle $i-j,j-k,k-i$. To see this, pad each singleton with a zero. Match letters to their opposites across factors and match the zeros. The resulting loopless multigraph on the three factors has degree two at every vertex, hence is a triangle. Orient it in the given order. Thus the absolute contribution is at most $\tr(B^3)\le\norm{B}_F^3\le2\sqrt2D^3$.
+
+\paragraph{No cancelled pair.}
+For the patterns of lengths $(1,1,1),(1,1,2),(1,2,2),(2,2,2)$ the counts per fixed total relation are at most $6,36,90,90$. For instance, the third has at most $3\cdot5\binom42=90$ orders and the fourth has at most $6!/(2!)^3=90$. Each product is at most $b^3 D^3$. For length six apply this first only to minimal relations. The remaining length-six relations are sums of two triples, handled below.
+
+\paragraph{One cancelled pair, leaving a triple.}
+Only the pattern $(1,2,2)$ is possible. First suppose the singleton $i$ survives in $v=i+j+k$. Summing over the cancelling letter and using \eqref{rows} gives at most $R_jR_k$ for the two pair factors. There are three positions for the singleton and at most two orders for the remaining letters. Thus the contribution is at most
+\[
+ 6bD\sum_v\sum_{i\in\supp_\pm(v)} R_j R_k\le36bD^3 ,
+\]
+where $\supp_\pm$ lists distinct signed labels. In fact $R_jR_k\le(R_j^2+R_k^2)/2$. In one triple each distinct label contributes at most $3/2$ times its square, even for $j=k$, and belongs to at most two triples. This gives the bound by \eqref{rows}.
+
+If the singleton cancels, summing it against the incident pair costs at most $\norm{c^{(1)}}_2 R_i$. The other pair is $v-i$. Allowing the six orders, the total is at most
+\[
+ 6\norm{c^{(1)}}_2\sum_v\sum_{i\in\supp_\pm(v)}R_i |c_{v-i}|
+ \le 6\sqrt2 bD\,(2D)(\sqrt2D)=24bD^3 .
+\]
+Here we used the same bipartite incidence as for the second moment. These two cases give $60b$ in \eqref{K}.
+
+\paragraph{One cancelled pair, leaving length four.}
+All factors are pairs. Choose the two surviving letters $i,j$ of the factors involved in the cancellation as an unordered submultiset. The third pair is determined. After summing the cancelling letter the cost is at most $6bD R_iR_j$, including the three choices of unaffected factor and the two orders. In a given relation the coefficient of $R_i^2$ in the sum after the arithmetic--geometric mean bound is at most two. There are at most three other distinct letters if $i$ occurs once. If $i$ repeats there are at most two others and one possible self-pair. Lemma~\ref{triple} gives at most four relations per label. Hence this part costs at most $6bD\cdot2\cdot4\cdot2D^2=96bD^3$. Two or more cancellations cannot leave a nonzero relation.
+
+\paragraph{Two triples without cancellation.}
+In a partition of their six letters into three pairs, either every pair crosses between the triples or just one does. In the first case fix one ordered factor slot and order its endpoints $i,j$. Each lies in at most two triples. For each choice of the two triples there are at most four ways to distribute their remaining letters to the other two ordered slots. Thus the sum of the squared coefficients in the fixed slot, with these multiplicities, is at most $16\sum_{i,j}|c_{i+j}|^2\le32D^2$. For three nonnegative coefficients $a,b',c\le bD$, the product is bounded by $bD(a^2+(b')^2+c^2)/3$ by averaging three pairwise bounds. The crossed case costs at most $32bD^3$.
+
+For one crossing put $l_i=\sum_{v:\,i\in\supp_\pm(v)}|c_{v-i}|$, summing over triples. Its nonexceptional part has norm at most $D$ by disjointness in Lemma~\ref{triple}, since the remaining pairs are distinct. The two exceptional triples have disjoint signed supports and add at most $\sqrt6\, bD$ to the norm. The crossing factor has three possible slots, and the other two slots order the two triples. Hence the total is bounded by
+\[
+ 3\sum_{i,j\in E}l_i|c_{i+j}|l_j
+ \le3\sqrt2D\norm{l}_2^2\le 3\sqrt2(1+\sqrt6\,b)^2 D^3 .
+\]
+These cases exhaust the terms. Possible multiple decompositions only enlarge the upper bounds.
+\end{proof}
+
+\section{A nonnegative polynomial with negative pairing}\label{tilt}
+We require a nonnegative test with a sufficiently negative coefficient at every active pair. On the free torus $|Z_j|=1$ define
+\begin{align}
+ T_{\cC}&=L^{-1}\left|\sum_{j=0}^{L-1} Z_j\right|^2,\qquad
+ S_l=\sum_{j\equiv l\bmod 2}(Z_j+Z_j^{-1}),\qquad
+ T_{\cR}=(S_0^2+S_1^2)/(2L),\nonumber\\
+ P&=(100-60T+7T^2)^2/4136=\sum_v p_v Z^v ,
+ \label{test}
+\end{align}
+using the relevant $T$. The polynomial $(100-60T+7T^2)^2$ and its complex-variable version occur in Part I, Section 2 of the path manuscript \cite{Q}. We use this earlier polynomial as a dual test and normalize it by the limiting free constant term. The real version here couples both parity groups through $S_0^2+S_1^2$. Our argument needs only a strict sign for one pairing and does not prescribe the individual gap moments of a path. In $\cC$ only balanced exponents occur, and in $\cR$ each parity group has even length. In particular all nonzero lengths are even and at most eight.
+
+\begin{lemma}\label{caps}
+Let $\kappa=302/517$. We have $p_0\le1$. On the active pairs,
+\[
+ \left|p_v+\frac{\kappa}{L}
+ \begin{cases}1/2&v=\pm2e_i,\\1&\text{\both{otherwise}{其余情形}}\end{cases}
+ \right|\le C/L^2 .
+\]
+For $|v|=j>0$ put $|p_v|\le B_j$, with $B_j=0$ for $j>8$ or odd $j$. The constants may be taken as follows.
+\begin{equation}\label{tableB}
+\begin{array}{c|rrrrr}
+ &C& LB_2& L^2B_4& L^3B_6& L^4B_8\\ \hline
+ \cC&0.83&0.59&0.95&0.55&7\\
+ \cR&1.72&0.59&1.42&1.50&30
+\end{array}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The file \texttt{code/coefficients.py} uses the following rational calculation. For a group of $q$ variables and absolute exponents $v_1,\ldots,v_q$ of total $2j$, form
+\[
+ F(q,v,k)=[u^{k-j}]\prod_{i=1}^q\sum_{d=0}^4\frac{u^d}{d!(d+v_i)!},
+ \qquad 0\le k\le4,
+\]
+taking negative-degree coefficients as zero. The multinomial theorem gives $(k!)^2F(L,v,k)$ for the numerator of $T_{\cC}^k$ at a balanced exponent. For $\cR$ let $(q_0,q_1)=(\lceil L/2\rceil,\lfloor L/2\rfloor)$, and split $v$ accordingly. The coefficient of $L^kT_{\cR}^k$ is
+\[
+ 2^{-k}\sum_{a=0}^k\binom ka(2a)!(2k-2a)!\,
+ F(q_0,v^{(0)},a) F(q_1,v^{(1)},k-a).
+\]
+Multiply by $L^{4-k}$ and by the respective coefficients $(10000,-12000,5000,-840,49)/4136$ and sum over $k$ to get $L^4p_v$. It is a polynomial of degree at most $4-j$ in $L$ on each parity class. Indeed at most $k-j$ of the zero coordinates can contribute a positive power of $u$, and choosing them is polynomial in the number of zeros.
+
+Enumerate partitions of $2j\le8$ into nonzero absolute exponents, splitting into two even totals in $\cR$. Interpolate at $L=24,26,\ldots,32$ for $\cC$ and the even case of $\cR$, adding one for the odd case of $\cR$. This determines all coefficients exactly. If $p_v=\sum_{i=j}^4 A_i L^{-i}$, the constant case has $A_0=1$ and $A_1+\sum_{i\ge2}|A_i|1024^{1-i}<0$. At $j=1$ the leading term is the one displayed and $\sum_{i\ge2}|A_i|1024^{2-i}\le C$. At $j\ge2$ bound $\sum_{i\ge j}|A_i|1024^{j-i}$ by the corresponding entry of \eqref{tableB}. The script checks each inequality and a sixth interpolation value. All apply since $L\ge1024$.
+\end{proof}
+
+\subsection{Free pairing}
+We will bound $\E HP$ by $U+VD$. Start the two constants at
+\begin{align}
+ U_0&=1-0.584(2-2/L),\nonumber\\
+ V_0&=\sqrt2\, C/L+\delta\big(0.293\sqrt2/s+0.585\cdot 2b/s\big).
+ \label{freebound}
+\end{align}
+Then $\E_0 HP\le U_0+V_0D$. Indeed, if all active coefficients received $-\kappa/L$, their contribution would be $-\kappa(m-1)/L$ by \eqref{act}. We have $(m-1)/L\ge2-2/L$ and $0.584<\kappa<0.585$. Bound the errors in Lemma~\ref{caps} by \eqref{sizes}. In $\cR$, restore the missing half on at most $2L$ doubles by Cauchy--Schwarz, and allow for the omitted singletons using their $\ell^1$ bound. Inactive pairs never contribute at the formal constant term.
+
+\subsection{Additional contributions from relations}
+A nonzero relation $v$ adds $p_v+\sum_e c_e p_{v-e}$ to the constant term. The cancellation count in this subsection means the number of signed letters removed from $v$ by subtracting the exponent $e$. A single cancellation removes one from each side of the subtraction and reduces the resulting length by two. The following rules define the upper bounds $U,V$ by addition to \eqref{freebound}.
+
+For odd $3\le d\le9$ only singletons can contribute. Add to $V$
+\begin{equation}\label{odd}
+ \delta(2sbN_d B_{d+1}+ d b N_d B_{d-1}),
+ \quad\text{\both{replacing}{当}}\quad
+ d b N_d\ \longrightarrow\ 4sb \quad (d=3,\ \tau=1).
+\end{equation}
+The first term uses all singletons. The second uses at most $d$ choices in $v$ for the cancelled letter. At $d=3$ the total over all relations uses each signed singleton at most twice by Lemma~\ref{triple}, giving the replacement.
+
+For even $4\le d\le10$ add $N_d B_d$ to $U$. The terms from pairs add to $V$, in order of zero, one and two cancellations,
+\begin{equation}\label{even}
+ \sqrt2\,L N_d B_{d+2},\qquad
+ d\sqrt2\,s N_d B_d,\qquad
+ \binom d2 b N_d B_{d-2},
+\end{equation}
+subject to the refinement below. The first follows from \eqref{sizes}. In the second, one letter is in $v$ and the other ranges freely, giving an absolute row sum at most $\sqrt{2L}\,R_i\le\sqrt{2L}\,D$. The last uses all ways of removing a subpair and the maximum coefficient.
+
+\paragraph{Length six when $3\mid n$.}
+Replace the last two terms of \eqref{even}, respectively, by
+\begin{equation}\label{exception}
+ 5L^2 B_6,\qquad
+ \left(2L+15(a_6+2a_3+1)b+
+       \delta\,\sqrt{2L}(L+4)/3\right)B_4 .
+\end{equation}
+For the first replacement let $d_i$ count length-six relations containing $i$, once per relation. We have $\sum_i d_i\le6N_6$ and $\max_i d_i\le a_6+2(a_3+1)$ since a nonminimal relation is a pair of triples and at most two triples contain $i$. In the regimes in question $a_6+2(a_3+1)\le4L$ and $N_6\le L^2/4$, directly from \eqref{atoms}--\eqref{allrel} at $L\ge48^2$. Hence
+\[
+ \sqrt{2L}\sum_i d_i R_i
+ \le 2\sqrt L\,(4L\cdot6N_6)^{1/2}D \le 5L^2D .
+\]
+
+For two cancellations, the minimal relations and the pairs involving an exceptional triple account for at most $a_6+2a_3+1$ relations. Charge each at most $15bD$. For the remaining pairs of triples choose a decomposition for each relation. If the extracted letters come one from each triple, the unordered pair of signed letters determines the parent triples uniquely by Lemma~\ref{triple}. Consequently the cost summed over such choices is at most $\norm{c^{(2)}}_1\le2LD$. If both extracted letters come from one triple, the remaining four consist of one singleton and the other triple. In $\cC$ they cannot be balanced. In $\cR$ the singleton has to be in the parity class of the other triple. For each possible singleton its own original triple is unique, so the removed pairs are distinct as the singleton varies. Summing their absolute coefficients costs at most $\sqrt{2L}D$ and there are at most $(L+4)/3$ choices of the other triple in the required class. This proves \eqref{exception}, including the case of a repeated triple.
+
+\subsection{Closing the separation argument}
+Collecting the estimates gives $0\le\E HP\le U+VD$. For the lower bound it is crucial that $P$ is a square and that order ten covers the product. The following table rounds the bounds outwards. The columns headed $p_*,K_*,U_*,V_*$ are respectively a lower bound on $p$ and upper bounds on $K,U,V$.
+\begin{equation}\label{finaltable}
+\begin{array}{cc|r|rrrr|r}
+\delta&\tau&s_0&p_*&K_*&U_*&V_*&W\\\hline
+1&1&128&0.949&11&-0.167&0.0105&13\\
+0&1&48&0.978&15&-0.167&0.0050&16\\
+1&0&32&1&4.3&-0.166&0.0180&5\\
+0&0&32&1&4.3&-0.166&0.0180&5
+\end{array}
+\end{equation}
+For reproducibility, use $\sqrt2\le1.415$, $\sqrt6\le2.45$, $s=s_0$ and rational operations in \eqref{atoms}, \eqref{allrel}, \eqref{K}, \eqref{tableB}, \eqref{freebound}--\eqref{exception}. This is \texttt{code/bounds.py}. Checking the endpoint suffices. Indeed $N_d$ is a polynomial in $L$ with nonnegative coefficients and degree at most $\lfloor d/3\rfloor$. Substituting $L=s^2$ leaves $1-p,K,U+0.168,V$ as sums of nonnegative multiples of nonpositive powers of $s$. In particular the internal extraction term in \eqref{exception} decays as $s^{-1}$.
+
+In every row $0<p_*\le1$ and
+\begin{equation}\label{last}
+ p_*^2 W^2>K_* W+1,\qquad U_*+V_*W<0 .
+\end{equation}
+If $D\ge W$, Lemma~\ref{mom} would give $X\ge p_*D^2>1$. Since $x^2-x$ increases there, \eqref{variance} yields $p_*^2D^4-p_*D^2\le K_*D^3$, or $p_*^2D^2\le K_*D+1$. This contradicts \eqref{last}, as $p_*^2D-K_*-1/D$ increases. Thus $D<W$, forcing the impossible inequality $0\le\E HP<0$. This excludes \eqref{separate} in every unbounded regime. Together with Proposition~\ref{finitecheck}, Lemmas~\ref{sep} and \ref{lw}, and the four-cycle computation, it proves Theorem~\ref{main}.
+
+\section{A shared clock on Cartesian products}\label{cartesian}
+The existence theorem extends to some unweighted periodic lattices. The issue is that the coordinates run for exactly the same time. Even coprime cyclotomic fields have the rational numbers in common.
+
+For cyclotomic separation and distinct primes on Cartesian products of paths, see the public notes \cite{Grid}. Here we condition on the phase at the rational generator and construct a separate law in each prime cycle.
+
+\begin{theorem}\label{product}
+Let $n\ge3$ and let $p_1,\ldots,p_d$ be distinct primes at least five, none dividing $n$. Then
+\[
+ C_n\,\square\, C_{p_1}\,\square\cdots\square\, C_{p_d}
+\]
+admits UAM with one observation time shared by all coordinates. For $n\ne4$ the conclusions of Theorem~\ref{main} hold with reflection in each coordinate and with $h+1$ replaced throughout by
+\[
+ D_*=(\lfloor n/2\rfloor+1)\prod_{i=1}^d (p_i+1)/2 .
+\]
+For $n=4$, a finite rule on $\pi/4+2\pi\Z_{\ge0}$ suffices and every successful law must satisfy the four-cycle support restriction.
+\end{theorem}
+\begin{proof}
+The adjacency matrix is a sum of commuting coordinate operators, so the transition matrix is the tensor product of the coordinate transition matrices at the same $t$. The Fourier responses are products of those in \eqref{fourier}. We need every product except the all-zero-index product to have mean zero.
+
+For one prime $p=2l+1\ge5$, let $y_j=2\cos(2\pi j/p)$ for $1\le j\le l$. These numbers are a rational basis of the real subfield, with $\sum y_j=-1$. Indeed a rational relation would give a polynomial of degree at most $p-1$ vanishing at $\zeta_p$ with zero constant term, hence zero. Leave out $y_l$ and adjoin the remaining $l-1$ numbers to the base frequency group generated by $1$ and the $\lambda_j$ of the first cycle. These are free integer generators even after adjoining the other prime blocks. To see this, extend any rational relation across the fields by an automorphism acting on just one prime block and subtract. Such automorphisms exist by the Chinese remainder theorem. The part coming from this block must be rational. The basis identity then forces all of its coefficients to vanish.
+
+Given a base character with value $\xi$ at $1$, the phases $z_j$ at $y_j$ therefore have the sole constraint $\prod_{j=1}^l z_j=\overline\xi$. The phase at the zero mode index is $\xi^2$. Use the following conditional law independently in each prime block.
+\begin{enumerate}
+\item With probability $1/2$, sample uniformly on this product fiber. Equivalently, take the first $l-1$ phases independently and uniformly on the circle, then determine the last.
+\item With probability $1/2$, rotate a regular $l$-gon on the unit circle to have product $\overline\xi$, and permute its vertices uniformly among the $l$ indices. Any of the possible rotations gives the same unordered set.
+\end{enumerate}
+Both choices have zero individual means. In the uniform choice distinct phases have zero expected quotient, also for $l=2$ by integrating the square of a uniform phase. In the polygon choice that expectation is $-1/(l-1)$ by squaring the zero sum. For a nonzero shift in the prime cycle, the response has one equal-label term, two terms involving the zero index and $p-3$ other terms. Its conditional mean is
+\[
+ 1-\frac{p-3}{2(l-1)}=0 .
+\]
+
+For $n\ne4$, the base time law can be chosen on the compact character group with a positive Haar component. Indeed the base response hull contains a ball around zero by Theorem~\ref{main}. Give Haar measure a small positive mass and compensate its mean by a point of the ball, realized as a finite convex combination of actual times. The resulting joint law, after including the prime blocks, still has a positive Haar component by the first choice in each block. All required responses have mean zero by conditional independence.
+
+The largest frequencies of the product responses are the sums of the coordinate maxima, taking the maximum at index zero to be zero. All these sums are distinct. In a prime block, apart from zero, the maxima are differences of two $y_j$ or $2-y_l$. No two distinct maxima differ by a rational number. In the basis $(y_j)$, the first kind has coefficient sum zero, while $2-y_l$ has sum $-2l-1$. A rational difference has constant integral coordinates, so its coefficient sum is divisible by $l$. Within the zero-sum class it would have to vanish. Now apply the same automorphisms as above, followed by the strict ordering of the base maxima. Each maximal coefficient is positive, so the products are linearly independent.
+
+Any nonnegative separating functional on the group would vanish by full support, contradicting independence. The real time orbit and every grid tail in the theorem are dense in the character group. In a free integer basis this is the torus density criterion \cite{KN}, since each nonzero combination is a nonzero real algebraic frequency and no such frequency times $\alpha$ belongs to $2\pi\Z$. Thus no separator exists even on the grid. To see explicitly that finitely many nodes suffice, cover the unit sphere of directions by the open sets on which a particular node has negative scalar product, and use compactness. The smoothing argument and the determinant proof of Lemma~\ref{lw} apply verbatim with the ordered product maxima.
+
+For $n=4$ fix $\xi=\e^{\ii\pi/4}$. The allowed arithmetic progression is dense in the remaining free coordinates by the same criterion, because no nontrivial integral combination of the retained prime generators is rational. The conditional law has full support in these coordinates. Work in the linear span of the restricted response vectors, where a nonzero functional cannot vanish identically, and apply the finite-cover argument again. Necessity of the four-cycle restriction follows by taking the marginal.
+\end{proof}
+
+\begin{corollary}\label{primeproducts}
+For any nonempty Cartesian product of cycles whose lengths are primes or four, UAM holds exactly when no prime at least five is repeated and the list does not contain both a four and two threes.
+\end{corollary}
+\begin{proof}
+Two identical factors would force each nonconstant response of that factor to have zero mean square, hence instantaneous mixing almost surely, as in the Cartesian-square argument of \cite{KP}. Prime cycles of order at least five have no such time \cite{GMR}. On $C_3$ the condition is $\cos(3t)=-1/2$, which is incompatible with the four-cycle times. These facts prove necessity.
+
+For sufficiency one may fix $t$ modulo $2\pi$ at $2\pi/9$ for any number of threes alone, or at $\pi/4$ for any number of fours alone. For a single three with fours use $\pi/4$ and $3\pi/4$ with probabilities $(1+1/\sqrt2)/2$ and $(1-1/\sqrt2)/2$. This makes the three-cycle response zero in expectation while all fours mix at both times. If there are no such small factors, fix any residue. For each fixed residue use the last paragraph of the proof above to mix the remaining prime factors jointly. A mixture over the selected residues completes the proof.
+\end{proof}
+
+\section{First integer horizons through 256 sites}\label{integer}
+Write $T_{\Z}(n)$ for the least integer $H$ permitting \eqref{goal} on $\{0,\ldots,H\}$. It is infinite at $4$ and at least $h$ elsewhere by Theorem~\ref{main}. These units correspond to the adjacency generator. The numerical value of a fixed clock step matters. A rescaling of the Hamiltonian requires the inverse rescaling of the physical step.
+
+\begin{prop}\label{integerresult}
+For every $3\le n\le256$, $n\ne4$, the entry in the second column of \texttt{data/horizons.csv} equals $T_{\Z}(n)$. In particular,
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+n&3&6&8&12&21&60&105&127&128&210&255&256\\ \hline
+T_{\Z}(n)&1&3&15&10&11&48&66&80&122&217&164&268
+\end{array}
+\]
+\end{prop}
+\begin{proof}[{\both{Interval-certified computation}{区间认证计算}}]
+Set $V(t)=(np_j(t)-1)_{1\le j\le h}$. The target is zero by reflection and conservation of mass. Each row of \texttt{data/integer.txt} gives $n$, then $h+1$ increasing times $I$ with maximum $H$, then $h$ indices $J$ less than $H$. Define the weights and the separating vector by the exact systems
+\[
+ \begin{pmatrix}1\\ V(t)\end{pmatrix}_{t\in I}\!w=
+ \begin{pmatrix}1\\0\end{pmatrix},\qquad
+ V(t)^{\mathsf T}y=1\quad(t\in J),
+\]
+where the first matrix has one column per time. The checker \texttt{code/grid\_check.py} forms $V$ by spectral summation in \eqref{fourier}, grouping the two modes at $\pm k$. With Arb ball arithmetic \cite{Arb} at 384 bits it verified nonsingular solves, $w_i>0$ for every $i$, and $V(t)^{\mathsf T}y>0$ at \emph{every} integer $0\le t<H$. The latter inequality prevents even a convex combination using all earlier times from reaching zero. All 253 cases passed. The exact weights are specified by the systems. The displayed decimals printed by the program are for inspection only.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{../figures/integer.pdf}
+\caption{First feasible integer horizon (left) and its ratio to $n$ for $n\ge24$ (right). The dashed reference is the lower bound $\lfloor n/2\rfloor$, scaled accordingly. Colors and symbols indicate parity. Each marker is certified. The figure does not determine an asymptotic slope.}
+\label{gridfig}
+\end{figure}
+
+\paragraph{Discovery algorithm.}
+In the coordinates $\beta(t)$, start with the first $h$ columns as a basis and their sum as a fixed right-hand side. Maintain a nonnegative representation of this sum while maximizing the sum of its coefficients on successive prefixes. For an entering column with basis coordinates $d$, the reduced cost is $1-\sum_i d_i$. Positive cost permits a ratio pivot. If no $d_i>0$ there is a positive dependence after moving the nonpositive coordinates to the other side. At a bounded optimum the functional taking value one on the basis is at least one on the prefix. These two situations supply candidates for $I,J$. The search uses approximate midpoint pivots and a cosine recurrence. It may fail on a new instance, but no search property enters the interval proof. A single verification uses $O(n^2(H+1)+n^3)$ arithmetic operations and $O(n(H+1)+n^2)$ storage with ordinary matrix multiplication, at a precision that can depend on conditioning. No polynomial bound on $T_{\Z}$ is asserted.
+
+\input{half}
+
+\section{Verification boundaries and open directions}
+The proof of Theorem~\ref{main} uses the finite integer dataset and three bounded computations for the relation counts, polynomial coefficients and endpoint inequalities. Proposition~\ref{integerresult} is independent of the tail estimates. The archive \archive\ contains the source, certificates, verification instructions and a second integer implementation. The Lean files derive the Fourier test for Borel probability laws from the adjacency matrix exponential. They check the four-cycle criterion, probability conservation, the extremal six-cycle laws in \cite{Time}, a linear certificate implication and the final contradiction given the moment estimates. The cyclotomic descent, coefficient estimates, program correctness and global theorem have not been formalized end to end.
+
+Three questions remain particularly concrete. Is there a polynomial upper bound for the first feasible horizon on the unit grid? What is the minimum number of observations when times are allowed to be transcendental? Which Cartesian products with overlapping composite conductors share a successful clock? The companion study \cite{Time} addresses the first real-time horizon and the distinct behavior of approximate mixing. The very large bound \eqref{window} leaves a substantial gap.
+
+\input{references-main}
+\end{document}

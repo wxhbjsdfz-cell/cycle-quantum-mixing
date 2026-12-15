@@ -1,0 +1,69 @@
+\subsection{A stronger bound from positivity}\label{positivecut}
+The preceding disk test used only exponential type and small values. Positivity of the law gives a further constraint on every horizontal line. In fact $G$ is the characteristic function of a symmetric real variable in $[-nA,nA]$. Hence
+\[
+ |G(x+\ii y)|\le G(\ii |y|),\qquad
+ m(h)=Ah-n^{-1}\log G(\ii h)\quad(h\ge0)
+\]
+defines a nonnegative, increasing in the weak sense, concave function $m$ with $m(0)=0$. This follows from the bound on the variable and log convexity of its moment generating function. Also $G(\ii h)\ge1$.
+
+Use $K=1823/2000>\sin1$ and the analytic disk map
+\[
+ z(w)=\arcsin\frac{2Kw}{1+w^2},\qquad
+ C_h=\sqrt{K^2+\sinh^2h},\qquad w_h=\frac{\ii\sinh h}{K+C_h}.
+\]
+The argument of the inverse sine avoids its two cuts, since $2Kw/(1+w^2)$ maps into the plane slit outside $[-K,K]$. We have $z(w_h)=\ii h$. The real nodes $x_j$ now have preimages $\xi_j=\sin x_j/(K+\sqrt{K^2-\sin^2x_j})$. Write
+\begin{align}
+ L_n(h)&=\frac1n\sum_j\log\left|\frac{1-\xi_j w_h}{w_h-\xi_j}\right|
+      =\frac2n\sum_{j=1}^{(n-1)/2}F_h(\pi j/n),\label{greens}\\
+ F_h(u)&=\log\frac{C_h+\sqrt{K^2-\sin^2(\sin u)}}{\sqrt{\sinh^2 h+\sin^2(\sin u)}},
+ \qquad
+ L(h)=\frac2\pi\int_0^{\pi/2}F_h(u)\dd u .\nonumber
+\end{align}
+The first sum uses both signs. The second equality follows by taking squared moduli. As before $L_n(h)\to L(h)$ for fixed $h$, including $h=0$ where there is an integrable logarithm.
+
+Sample a point on the unit circle according to harmonic measure viewed from $w_h$. Let $Y$ be the absolute imaginary part of its image under $z$. Its survival function for $v\ge0$ is
+\begin{equation}\label{surv}
+ S_h^*(v)=\Pr_h\{Y>v\}=\frac2\pi\arctan
+             \frac{C_h}{\sqrt{\cosh^2v-K^2}} .
+\end{equation}
+Indeed the boundary point $\exp(\ii\theta)$ gives $Y=0$ for $|\cos\theta|\ge K$, and $\acosh(K/|\cos\theta|)$ otherwise. For angular distance $u$ from the imaginary axis, folding the Poisson kernel onto $[0,\pi/2]$ gives density
+\[
+ \frac2\pi\frac{C_h/K}{1+(\sinh h/K)^2\sin^2u}.
+\]
+Integrate up to $\arcsin(K/\cosh v)$ to obtain \eqref{surv}.
+
+For exact mixing the function $G(z(w))$ vanishes at every $\xi_j$. Divide by the corresponding Blaschke factors as in \eqref{blaschke} and use the subharmonic mean inequality for the log modulus at $w_h$. This gives
+\begin{equation}\label{feedback}
+ A(\mathbb E_h Y-h)+m(h)-\mathbb E_h m(Y)\ge L_n(h).
+\end{equation}
+For detail, the value on the left before taking boundary averages is $n(Ah-m(h)+L_n(h))$, and the boundary upper bound is $n(AY-m(Y))$. Use concentric circles of radius increasing to one. The Blaschke moduli converge uniformly to one for each fixed $n$. The imaginary parts of $z$ are bounded by a constant plus an integrable logarithm of the inverse angular distance to $\pm\ii$, uniformly near the boundary. This follows from $|\Im\arcsin u|\le\asinh |u|$ and the two simple poles. Thus the upper bounds can be integrated in the limit.
+
+If $\epsilon\le\e^{-4n}$, the same inequality holds with an $o(1)$ subtraction from the right. Indeed the derivative of the inverse node map on $[-1,1]$ is at least $\cos(1)/(2K)$. The argument at \eqref{poly} gives $\sum_j d_j^{-1}\le(8K/\cos1)^n\le16^n$ for the new nodes. Subtract the disk interpolant before division as in \eqref{blaschke}. Its norm is at most $2\epsilon\,16^n$. Since $G(\ii h),G(\ii Y)\ge1$, the log modulus at the interior point decreases by at most $o(1)$ and the logarithm of the boundary majorant increases by at most $o(1)$.
+
+\paragraph{A positive combination.}
+Set $\Delta=1/20$, $h_j=j\Delta$ for $0\le j\le50$. Below $h_{50}$ replace $m$ by linear interpolation, and above by its terminal value. The resulting minorant gives
+\begin{align}
+ \mathbb E_{h_i}m(Y)&\ge
+  \sum_{j=1}^{50} (u_{ij}-u_{i,j+1})m(h_j),\label{minor}\\
+ u_{ij}&=\Delta^{-1}\int_{h_{j-1}}^{h_j}S^*_{h_i}(v)\dd v
+ \quad(1\le j\le50),\qquad u_{i,51}=0 .\nonumber
+\end{align}
+Indeed integrate the slope on each interval against the survival function. Form a matrix with rows indexed by $i=0,\ldots,50$, whose entries are
+\[
+ M_{i0}=\int_0^\infty S^*_{h_i}(v)\dd v-h_i,\qquad
+ M_{ij}=\ind_{i=j}-u_{ij}+u_{i,j+1}\quad(1\le j\le50).
+\]
+The computation below verifies
+\begin{equation}\label{slitresult}
+ M^{\mathsf T}\lambda=e_0,\qquad
+ \lambda_i>0,\qquad
+ A_{\rm o}:=\sum_{i=0}^{50}\lambda_i L(h_i)>1.24965 ,
+\end{equation}
+where $e_0$ is the first coordinate vector. Multiplying \eqref{feedback} after \eqref{minor} by these positive numbers eliminates all values of $m$. It follows for every exact law that $A\ge\sum_i\lambda_i L_n(h_i)$. For $\epsilon\le\e^{-4n}$ it gives $A\ge A_{\rm o}-o(1)$. This proves the odd lower bounds of Theorem~\ref{beyond}.
+
+\paragraph{Rigorous integration details.}
+The file \texttt{code/slit.py} uses 144-bit Arb balls \cite{Arb}. On each panel it uses the four-point Gauss rule, with nodes on $[-1,1]$ given by $\pm\sqrt{(3\pm 2\sqrt{6/5})/7}$ and weights $(18\mp\sqrt{30})/36$ according to the inner sign. Direct summation gives exact moments through degree seven. If the integrand is analytic and bounded by $B$ on the disk about a panel center of radius $r$ and the panel half-width is $qr$, the error per unit length is at most $2Bq^8/(1-q)$ by the Taylor remainder and positive weights.
+
+For $L(h)$ we use 2,048 equal panels, $r=1/64$, $B=12$. For $h=0$ remove $-\log\sin u$ analytically, adding its mean $\log2$, and use $\sinc(\sin u)$ in the remaining denominator. To check the bounds on the strip $|\Im u|\le1/64$, put $v=\sin u$ and $w=\sin v$. Then $|\Re v|\le1.001$, $|\Im v|<0.016$, $|\Re w|<0.85$ and $|\Im w|<0.017$. Thus $\Re(K^2-w^2)>0.1$, and for $h\ge1/20$, $\Re(\sinh^2h+w^2)>0.002$. Moreover $\Re\sinc v\ge\cos(1.001)>1/2$ by integrating the cosine. These bounds, $h\le2.5$ and the principal branches bound the absolute value of the analytic integrands by 12, using the difference of logs.
+
+For the survival integrals use panels of length $1/200$ through $v=30$, $r=1/16$, $B=4$. On $|\Im v|\le1/16$ the real part of $\cosh^2 v-K^2$ exceeds $0.16\cosh^2(\Re v)$ and the imaginary part has modulus at most $0.125\cosh^2(\Re v)$. The argument $z$ of the arctangent therefore lies inside $|\arg z|<\pi/8$. The formula $\arctan z=\int_0^1 z/(1+s^2 z^2)\dd s$ gives modulus at most $\pi$, which suffices. The real tail is bounded in integral by $8\exp(2.5-30)$ using \eqref{surv}. The enclosure solve for \eqref{slitresult} gives minimum multiplier above $0.005$ and the scalar in $(1.249653,1.249654)$. All the panel errors are included before solving.

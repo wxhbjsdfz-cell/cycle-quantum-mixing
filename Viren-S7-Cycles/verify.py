@@ -1,0 +1,54 @@
+"""Reproduce the proof checks. Run python3 verify.py --help for modes."""
+
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+
+
+def run(module, *args):
+    command = [sys.executable, "-u", module + ".py", *args]
+    print("\n>>>", module, *args, flush=True)
+    subprocess.run(command, cwd=BASE, check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "mode",
+        nargs="?",
+        choices=["quick", "existence", "horizons", "extra", "full"],
+        default="quick",
+        help="quick is a smoke test. Full includes --extra.",
+    )
+    args = parser.parse_args()
+    for name in ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"]:
+        os.environ[name] = "1"
+    if args.mode in {"quick", "existence", "full"}:
+        for module in ("relations", "coefficients", "bounds"):
+            run("code/" + module)
+        run("code/check_orbits", *(["--quick"] if args.mode == "quick" else []))
+    if args.mode in {"quick", "full"}:
+        run("tests/second_orbits", *(["--quick"] if args.mode == "quick" else []))
+    if args.mode in {"quick", "horizons", "full"}:
+        for module in ("time_exact", "slit", "disk"):
+            run("code/" + module)
+        if args.mode == "quick":
+            run("code/grid_check", "--case", "12")
+            run("code/grid_check", "--half", "--case", "21")
+            run("code/readout")
+        else:
+            run("code/grid_check")
+            run("code/grid_check", "--half")
+            run("code/readout", "--all")
+        run("tests/checks", "-v")
+    if args.mode in {"extra", "full"}:
+        run("code/grid_check", "--extra")
+    print("\nCompleted", args.mode, "mode. Lean is a separate replay.", flush=True)
+
+
+if __name__ == "__main__":
+    main()

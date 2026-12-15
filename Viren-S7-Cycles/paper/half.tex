@@ -1,0 +1,19 @@
+\subsection{Half steps and a finite rounding pattern}
+Let $H_{1/2}(n)$ denote the least integer $H$ for which \eqref{goal} is feasible on $\{j/2:0\le j\le H\}$. Thus the last available time is $H/2$.
+\begin{prop}\label{halfgrid}
+For every odd $3\le n\le255$ and for the additional lengths
+\[
+\begin{gathered}
+257,259,261,263,303,305,319,321,337,351,377,383,385,\\
+401,415,417,447,449,479,481,511,513,801,1025,1537,2049,
+\end{gathered}
+\]
+one has
+\begin{equation}\label{rounding}
+ H_{1/2}(n)=\left\lfloor\frac{5n+4}{8}\right\rfloor .
+\end{equation}
+\end{prop}
+\begin{proof}
+Use the two systems above with $V(j/2)$ in place of $V(j)$. The files \texttt{data/half.txt} and \texttt{data/half-extra.txt} give the integer indices. All 153 primal and dual sign tests pass, using respectively 768, 1,552, 2,550 and 3,200 bits for the ranges $n\le255$, $257\le n\le1025$, $n=1537$ and $n=2049$. The verifier checks \eqref{rounding} on the listed sizes. For example at $n=2049$ it checks positivity of all 1,025 weights, the smallest roughly $5.59\cdot10^{-75}$, and separates all 1,281 earlier grid points. For large cases \texttt{code/half\_search.py} starts with columns distributed across a prefix close to the observed threshold. It updates only nonbasic coordinates and periodically solves again. The certificate test uses the whole earlier prefix regardless of initialization.
+\end{proof}
+We have no proof of \eqref{rounding} beyond these sizes. The additional list is a targeted sample including neighbors of multiples of eight. It leaves gaps. If the formula were to persist for all large odd $n$, it would give an asymptotic upper bound $5/4$ on four times the minimum continuous horizon divided by $n$. The independent analytic upper bound in \cite{Time} is $1.343$. The denominator two in the definition of the grid is essential when comparing these statements.

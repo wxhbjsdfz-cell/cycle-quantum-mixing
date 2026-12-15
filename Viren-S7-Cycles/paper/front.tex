@@ -1,0 +1,228 @@
+\paragraph{Extension beyond the turning point.}
+Here is a different contradiction that works for every fixed $L\ge0$. Put $\sigma=\lambda^2(s\mapsto\lambda s/2)_*\nu$ and
+\[
+ U(x)=\int F(x+t)\dd\sigma(t),\qquad U(x)+U(-x)=1 .
+\]
+The measure $\sigma$ is supported on a half-line bounded below and has uniformly bounded mass on unit intervals. Thus $U(x)=O(\e^{-cx^{3/2}})$ as $x\to+\infty$, by Airy decay. The function $V(x)=U(x)-\ind_{x<0}$ is odd almost everywhere and has this decay at both ends. For $\Im z>0$, absolute convergence gives
+\begin{equation}\label{airtrans}
+ H(z)=\int_{\R}\e^{-\ii zx}U(x)\dd x
+ =\widehat F(z)\int\e^{\ii zt}\dd\sigma(t)
+ =\frac{\ii}{z}+\int_{\R}\e^{-\ii zx}V(x)\dd x .
+\end{equation}
+The Airy equation implies $F'''=4xF'+2F$. Integrating by parts gives $4z\widehat F'=(\ii z^3-2)\widehat F$ and hence
+\[
+ \widehat F(z)=c_0(-\ii z)^{-1/2}\exp(\ii z^3/12),\qquad c_0>0 ,
+\]
+with the branch positive at $z=\ii$. The boundary terms vanish by exponential damping at $-\infty$ and Airy decay at $+\infty$.
+
+The last expression in \eqref{airtrans} continues $H$ to an odd meromorphic function, bounded on $|\Im z|\le1$ outside a neighborhood of zero. The product representation at $\Im z=1$ and oddness give $|H(x\pm\ii)|\le C\e^{-x^2/4}$. On this strip apply the maximum principle to
+\[
+ z H(z)\exp(z^2/8-\epsilon z^4),\qquad 0<\epsilon<1 .
+\]
+The pole is removable. The horizontal boundaries are uniformly bounded since $\Re (x\pm\ii)^4\ge-8$, and the vertical ends at $\Re z=\pm T$ tend to zero for each $\epsilon$ as $T\to\infty$. Letting $\epsilon\downarrow0$ gives $|zH(z)|\le C\exp(-\Re(z^2)/8)$. On $\Im z=1/4$ divide by $\widehat F(z)$, whose modulus there is a positive constant times $|z|^{-1/2}\e^{-x^2/16}$. The finite measure $\e^{-t/4}\dd\sigma(t)$ now has a Fourier transform with Gaussian decay. By Fourier inversion it has a density extending to an entire function, since the inversion integral converges locally uniformly on $\C$. This density vanishes on a half-line and hence identically. That contradicts $Q\equiv1$.
+
+We have proved the lower bound for the entire window $|A-1|\le L n^{-2/3}$. The upper bound follows from the construction with $N=\min(n,\lfloor An\rfloor)$. Indeed \eqref{mass} on the original cycle still averages to $O(n^{-2/3})$ since $a\le R$. This also gives the upper bound $1-A+O(n^{-2/3})$ uniformly for $A$ in any fixed interval $[a_0,1]$ with $a_0>0$.
+
+
+\subsection{Local control of time mass}
+We record an estimate used on both sides of the critical time. Here and below $\mu$ of a condition in $a$ denotes its probability under the scaled law.
+\begin{lemma}\label{localtime}
+Suppose $0\le a\le2$ and the averaged law has total variation error $e$. For $n^{-2/3}\le D\le1$,
+\[
+ \mu\{|1-a|\le 2D\}\le C(\sqrt D+e/\sqrt D).
+\]
+\end{lemma}
+\begin{proof}
+Use an even smooth bump of height one centered at $1$ modulo two, equal to one within $W/2$ and zero beyond $W$, with $W=K D$ for a large fixed $K$. It suffices to consider $W\le1/8$. Its Fourier coefficients at $\pi r$ are $O_N(W(1+W|r|)^{-N})$ by scaling. For $|r|\le c n$ with a small absolute $c$, \eqref{response} equals $J_0(a y_r)+O(\e^{-c'n})$ by \eqref{contour}. It differs from the characteristic function $J_0(\pi ar)$ of $a\cos\Theta$ by at most
+\[
+ C n^{-2}|r|^{5/2}+O(\e^{-c'n}),
+\]
+using $|J'_0(z)|\le C(1+|z|)^{-1/2}$ on the real axis by stationary phase, and $|y_r-\pi r|\le C|r|^3/n^2$. All higher frequencies have bounded response. Summing against the coefficients gives a comparison error $O(n^{-2}W^{-5/2})$ for the bump expectation, including the high-frequency tail by taking $N$ large. For $|1-a|\le2D$ the classical expectation is at least $c_1\sqrt W$ by taking $|\Theta|\le c_2\sqrt W$. Since $n^{-2}W^{-3}\le K^{-3}$, the quantum expectation is at least half this bound for sufficiently large $K$. The averaged expectation is at most $C W+e$ by the uniform target and the error assumption. This proves the lemma.
+\end{proof}
+
+\section{The next term before the critical time}
+\begin{theorem}\label{before}
+Let $a_0>0$, $a_0\le A<1$, $D=1-A$, and $W=n^{2/3}D\to\infty$. Put
+\[
+ d_*=\left(\tfrac3{16}\sqrt{An}\log W\right)^{2/3}.
+\]
+Then
+\[
+ \err_n(A)=1-A-(2+o(1))d_*/n .
+\]
+In particular for fixed $0<A<1$ the improvement over $1-A$ is asymptotic to $\tfrac12 A^{1/3}(\log n/n)^{2/3}$.
+\end{theorem}
+\begin{proof}
+The overlap with the uniform law is $\sum_k\min(\bar p_k,1/n)=1-\norm{\bar p-\ind/n}_{\tv}$. Write $X=An/2$. For $j=X+d$ with $d/d_*$ in a compact subinterval of $(0,\infty)$ let $v=\acosh(j/X)$, $M=X\sinh v$, $I=jv-M$. Then
+\begin{equation}\label{modtail}
+ v\sim\sqrt{2d/X},\quad M\sim\sqrt{2Xd},\quad
+ 2I\sim\frac{4\sqrt2}{3}\frac{d^{3/2}}{\sqrt X}
+     =\tfrac12(d/d_*)^{3/2}\log W .
+\end{equation}
+The expansion of $I$ follows by integrating $\acosh(1+d/X)$ in $d$. Moreover
+\begin{equation}\label{modj}
+ J_j(X)\sim\frac{\e^{-I}}{\sqrt{2\pi M}} .
+\end{equation}
+Indeed on the shifted contour the remaining integrand is $\exp(-M(1-\cos u)+\ii j(u-\sin u))$. Scale $u=w/\sqrt M$ and use Gaussian domination and $j M^{-3/2}=O((\log W)^{-1/2})$. This gives a uniform asymptotic, also with $X$ replaced throughout by any $x=X+O(n^{1/3})$, since $n^{1/3}=o(d_*)$.
+
+
+\paragraph{Upper bound on overlap.}
+We may assume $e\le D$, since otherwise there is nothing to prove in this direction. Fix $0<\epsilon<1/2$, take $j=\lceil X+(1+\epsilon)d_*\rceil$ and use its $v$ in \eqref{contour} at all orders $j+\ell$, $\ell\ge0$. For $x\ge X/2$ this gives
+\[
+ \sum_{\ell\ge0}J_{j+\ell}(x)^2
+ \le \frac{C\e^{-2I}}{Mv}\exp(-2(X-x)\sinh v).
+\]
+For $x<X/2$ a fixed shift suffices for exponential decay in $n$. The expectation of the last exponential is $O(\sqrt D)$. In fact $A-a\le D$ has mass $O(\sqrt D)$ by Lemma~\ref{localtime}. On $2^{k-1}D<A-a\le2^kD$, $k\ge1$, the mass is $O(\sqrt{2^k D})$ by the same lemma or trivially, and the exponential is bounded by $\exp(-c2^k W)$. Hence the averaged tail is
+\[
+ O\big(\sqrt D\,(M v)^{-1}\e^{-2I}\big)+O(\e^{-cn})=o(d_*/n)
+\]
+by \eqref{modtail}, since $Mv\asymp d_*$. On the cycle at most two terms of order $|k|<n$ per site have to be combined, and higher ones are exponentially small. Thus outside $|k|<j$ the mass is at most twice the sum of both line tails up to an exponentially small error. Counting the remaining sites bounds the overlap by $A+2(1+\epsilon)d_*/n+o(d_*/n)$.
+
+\paragraph{How to place enough mass near the last time.}
+Simply adding an atom of mass $D$ to an approximately uniform interval already works for fixed $A$. For shrinking $D$ we need mass comparable to $\sqrt D$. On the position scale $y=2k/n$ set
+\[
+ \gamma=\sqrt{AD}/4,\qquad P(y)=\frac{\gamma}{\pi\sqrt{A^2-y^2}},
+ \qquad f(y)=(1/2-P(y))_+\quad (|y|<A)
+\]
+and set both functions to zero outside the interval. The sum exceeds $1/2$ only where $A-|y|\le4\gamma^2/(\pi^2 A)$. Integrating the bound $P(y)\le\gamma/(\pi\sqrt{A(A-|y|)})$ there gives
+\[
+ \gamma+\int f\le A+8\gamma^2/(\pi^2 A)\le1.
+\]
+The even function $f$ decreases on the positive half-axis. It is a mixture of uniform densities on $[-r,r]$ with mixing mass $\dd m(r)=-2r f'(r)\dd r$ on $(0,A)$. Run the smoothed sphere construction at $N=\lfloor rn\rfloor$ for each such component. Its law on the $n$-cycle differs in $\ell^1$ by $O((nr)^{-2/3})$ from the sampled vector $(\ind_{|2k/n|\le r}/(nr))_k$. For $nr\ge3$ this follows from \eqref{mass}, the estimate at $N$ and an $O((nr)^{-1})$ rounding cost. For $nr<3$ use any time, with cost $O(1+(nr)^{-1})$ instead. Since $\dd m(r)\le C r^2\dd r$ for $r<a_0/2$ and $m$ has mass at most one, the total cost of realizing $(2 f(2k/n)/n)_k$ is $O(n^{-2/3})$.
+
+
+For the component of mass $\gamma$ take $a=A-n^{-2/3}Z$ with the smooth variable $Z$ in \eqref{construct}. Fill any unused mass at zero. We show that in the inner region this component supplies the required complement of $f$ at cost $O(n^{-2/3})$ in missing overlap. By \eqref{mass} removing interference costs at most $C\gamma n^{-1/3}\e^{-c W}=O(n^{-2/3})$ in total. For $\rho=A-|y|\ge K n^{-2/3}$, with $K$ sufficiently large, we have
+\begin{equation}\label{fill}
+ \gamma\,\mathbb E_Z J_{|k|}(x)^2\ge
+ \frac2n P(y)\left(1-C(n^{2/3}\rho)^{-3/2}\right).
+\end{equation}
+To see this, put $b=\sqrt{x^2-k^2}$ and $\theta=\arccos(|k|/x)\asymp\sqrt{\rho}$. Stationary phase at $\pm\theta$ gives
+\[
+ J_{|k|}(x)=\sqrt{\frac2{\pi b}}
+ \left(\cos\big(b-|k|\theta-\pi/4\big)+O((n\rho^{3/2})^{-1})\right).
+\]
+For uniformity when $\theta$ is small, rescale $u=\theta v$ in the Bessel integral with a smooth cutoff on $|u|\le3\theta$ equal to one on $|u|\le2\theta$. After division of the phase by $x\theta^3$ the critical points $\pm1$ have second derivatives bounded away from zero and all fixed-order derivatives are bounded. Ordinary stationary phase with one remainder term applies uniformly \cite{Stein}. On dyadic shells $|u|\asymp l\ge2\theta$ two integrations by parts cost $O(l(xl^3)^{-2})$ per shell, by the derivative bound $cxl^2$ and rescaling. Use smooth periodic cutoffs across $\pm\pi$. For $\theta$ bounded away from zero no rescaling is needed.
+
+The phase derivative with respect to $Z$ equals $-n^{1/3}b/(2x)$, comparable in magnitude to $(n^{2/3}\rho)^{1/2}$. Its derivatives up to order three are bounded by the same scale, and derivatives of $1/b$ up to that order are $O(1/(n\sqrt\rho))$, by $b^2=x^2-k^2$. Thus after squaring, three integrations by parts in $Z$ bound the oscillatory term by $C(n\sqrt\rho)^{-1}(n^{2/3}\rho)^{-3/2}$. The constant term $1/(\pi b)$ is at least $2/(\pi n\sqrt{A^2-y^2})$, proving \eqref{fill}.
+
+For $\rho\le cD$ with small $c$, $P(y)\ge1$, so \eqref{fill} suffices by itself when $\rho\ge K n^{-2/3}$. The discarded thinner layer has target mass $O(n^{-2/3})$. For $\rho\ge cD$, the integrated deficit in \eqref{fill} is bounded by $C\gamma/(nD)=O(n^{-2/3})$ by summing the bound $C\gamma/(n^2\rho^2)$. This proves overlap at least $A-O(n^{-2/3})$ on the inner sites.
+
+Finally on $\epsilon d_*\le |k|-X\le(1-\epsilon)d_*$, equations \eqref{modtail}--\eqref{modj} give $n\gamma J_{|k|}(x)^2\to\infty$ uniformly in $Z$, since $n\gamma/M\asymp\sqrt W/(\log W)^{1/3}$. These sites are distinct and outside the inner interval because $d_*=o(nD)$. Thus the component supplies their full overlap up to the same aggregate interference cost. The resulting lower bound has $1-2\epsilon$ in place of $1+\epsilon$. Let $\epsilon\downarrow0$.
+\end{proof}
+
+
+\section{How the error changes just after the critical time}\label{transition}
+\begin{theorem}\label{after}
+Uniformly for $0\le\delta\le1/4$,
+\begin{align}
+ \err_n(1+\delta)&\asymp \frac1{n\sqrt{\delta+n^{-2/3}}}
+                 &&(n\ \text{\both{even}{为偶数}}), \label{nearafter}\\
+ \err_n(1+\delta)&\le \frac{C}{n^2(\delta+n^{-2/3})^2}
+                 &&(n\ \text{\both{odd}{为奇数}}). \nonumber
+\end{align}
+Consequently, for any $A_n'\ge1$ and without a parity restriction,
+\[
+ \err_n(A_n')=o(n^{-2/3})\quad\Longleftrightarrow\quad
+ n^{2/3}(A_n'-1)\longrightarrow+\infty .
+\]
+\end{theorem}
+The last assertion uses monotonicity and Theorem~\ref{profile}. The odd upper bound here describes an explicit, simple protocol. A different construction gives exponential accuracy at each fixed $\delta>0$ in Section~\ref{analytic}.
+
+\subsection{Smoothing across the critical time}
+It suffices to work with $n^{-2/3}\le\delta\le1/4$. Let $g$ be an even smooth probability density supported on $[-1,1]$, with characteristic function $\psi$, and let $g_\delta(t)=g(t/\delta)/\delta$. Independently of $R$ in \eqref{sphere}, draw $B$ with density $B g_\delta(B-1)$. With $a=BR$ one has
+\begin{equation}\label{wide}
+ \mathbb E J_0(ya)=\sinc y\,\psi(\delta y),\qquad
+ f_\delta(a)=a\int_a^\infty\frac{g_\delta(B-1)}{\sqrt{B^2-a^2}}\dd B
+ \quad(a>0),
+\end{equation}
+where $f_\delta$ denotes the density of $a$. The extra factor $B$ preserves normalization and cancels the denominator in $\sinc(B y)$.
+
+For the $J_0$ contribution to \eqref{response} use again the argument of \eqref{holder}, now with
+\[
+ d(u)=\frac{\sin(y_u-\pi u)}{y_u}\psi(\delta y_u),\quad d(0)=0,\qquad
+ M_0=\frac1{n^2\delta^2}.
+\]
+For $|u|\le n/2$, $|d(u)|+\delta^{-1}|d'(u)|\le C M_0(1+\delta|u|)^{-2}$. Indeed the fraction and its derivative are bounded by $C u^2/n^2$ and $C|u|/n^2$ respectively by direct differentiation, and $\psi,\psi'$ decrease rapidly. Thus the two bounds of \eqref{holder} become $O(M_0^2/(n\delta))$ and $O(M_0^2\delta/n)$, including the wrap since $n\delta\ge n^{1/3}$. The $\ell^1$ contribution of all nonconstant modes from $J_0$ is $O(M_0)$. Higher orders $qn$ with $q\ge2$ contribute exponentially little by \eqref{contour}. This proves the odd bound and leaves only the order $n$ for even cycles.
+
+\paragraph{The first winding.}
+Let $n$ be even. Set $F_n(s)=\int f_\delta(a) J_n(nas)\dd a$ and $h(u)=F_n(\sin\pi u)$, which is one-periodic. We claim that with $M_1=1/(n\sqrt\delta)$,
+\begin{equation}\label{twohs}
+ \|h\|_{L^2[0,1]}\le C M_1\delta^{1/4},\qquad
+ \|h'\|_{L^2[0,1]}\le C M_1\delta^{-1/4}.
+\end{equation}
+To prove this, discard $a\le1/3$ with a smooth cutoff $\chi$ equal to one for $a\ge1/2$ and zero for $a\le1/3$. The removed part has exponentially small effect, also after differentiation. For $a\ge1/3$,
+\[
+ |f_\delta^{(k)}(a)|\le C_k(\delta+|1-a|)^{-k-1/2}.
+\]
+For $a\le1-2\delta$ differentiate the kernel directly. Near $1$ substitute $B=a+t$ and differentiate under the integrable factor $t^{-1/2}$ over $0\le t\le3\delta$. On dyadic scales $l=\delta,2\delta,\ldots$ about $1$, a smooth partition with derivatives of order $k$ bounded by $C_k l^{-k}$ thus gives for $j=0,1$
+\[
+ |\widehat{a^j\chi f_\delta}(t)|\le
+ C_N\sum_l l^{1/2}(1+l|t|)^{-N-1}
+ \le C'_N(1+|t|)^{-1/2}(1+\delta|t|)^{-N}.
+\]
+Here the transform uses $\exp(-\ii ta)$. Insert this bound in the angular integral for $J_n$, after $j$ derivatives in $s$. For $1/2\le s\le1$ it bounds $|F_n^{(j)}(s)|$ by
+\[
+ C_N\int_{-\pi}^{\pi}\frac{(n|\sin v|)^j\dd v}
+ {(1+n|\sin v|)^{1/2}(1+\delta n|\sin v|)^N}
+ \le \frac{C}{n\delta^{j+1/2}} ,
+\]
+using comparability of $|\sin v|$ to distance from $\pi\Z$ and $N\ge4$. In $1-s\le2\delta$, $s=\sin\pi u$, we have $|s'|\le C\sqrt\delta$ over length $O(\sqrt\delta)$. This proves \eqref{twohs} on this band.
+
+
+Outside the band, $1-as\ge(1-s)/2+s(1+\delta-a)$ for $a\le1+\delta$. For $s\ge1/2$, $a\ge1/3$, shifting the Bessel integral by $\ii n^{-1/3}$ gives
+\[
+ |J_n^{(j)}(nas)|\le C n^{-(j+1)/3}\e^{-c n^{2/3}(1-as)}\qquad(j=0,1).
+\]
+Indeed the additional sine factor from a derivative is $O(|v|+n^{-1/3})$ under a Gaussian bound $C\e^{-c n^{2/3}v^2}$. Now $f_\delta(a)\le C(1+\delta-a)^{-1/2}$, so integration gives
+\[
+ |F_n(s)|+n^{-2/3}|F'_n(s)|
+ \le C n^{-2/3}\exp(-c n^{2/3}(1-s)).
+\]
+For $s<1/2$ all contributions are exponentially small by a fixed shift. Since $1-s\asymp(u-1/2)^2$ and $|s'|\le C|u-1/2|$ on $[0,1]$, the two norms on the complement are bounded respectively by $C n^{-5/6}$ and $C n^{-1/2}$ times $\exp(-c n^{2/3}\delta)$. This implies \eqref{twohs} because $n^{2/3}\delta\ge1$.
+
+By Parseval and Cauchy--Schwarz with weights $1+\delta j^2$, the absolute sum of the Fourier coefficients of $h$ is $O(M_1)$. Indeed $\sum_j(1+\delta j^2)^{-1}=O(\delta^{-1/2})$. Sampling at $r/n$ merely sums these coefficients in residue classes, and multiplying by $(-1)^r$ shifts the classes by $n/2$. Hence the inverse discrete transform of $2(-1)^r F_n(s_r)$ has $\ell^1$ norm $O(M_1)$. Since $M_0\le M_1$, this completes the upper bounds.
+
+\subsection{An interval of depleted sites on even cycles}
+Write $n=2m$ and $n^{-2/3}\le\delta\le\delta_0$ for a sufficiently small absolute $\delta_0$. Suppose the error $e$ is at most $M_1\le\delta$, as otherwise the lower bound holds already. For odd $1\le k\le\delta^{-1/2}$, by \eqref{alias} the amplitude at site $m+k$ equals, up to a unit scalar and an exponentially small remainder,
+\[
+ J_{m+k}(ma)-J_{m-k}(ma)
+ =-2\sum_{l=0}^{k-1}J'_{m-k+2l+1}(ma).
+\]
+Uniformly for $|j-m|\le n^{1/3}$ we use
+\begin{align}
+ |J'_j(ma)|&\le C n^{-1/2}\delta^{1/4}
+       &&(1-2\delta\le a\le1+\delta),\label{smallprime}\\
+ |J'_j(ma)|&\le C n^{-2/3}\e^{-c n^{2/3}(1-a)}
+       &&(0\le a<1-2\delta). \nonumber
+\end{align}
+The second bound is the shifted-contour argument above, with the extra order displacement costing only a constant. For the first, the differentiated integral has amplitude of size $O(l)$ and variation $O(l)$ on a shell $l\le |u|\le2l$ near zero. Up to $K\sqrt\delta$ use the second derivative of the phase, of magnitude at least $c n l$ on each shell, obtaining $O(\sqrt{l/n})$ by van der Corput. Beyond $K\sqrt\delta$ use the monotone first derivative of magnitude at least $c n l^2$ on each half interval for large $K$, obtaining $O(1/(n l))$. The region away from zero costs $O(1/n)$ by integration by parts. Summing the two geometric bounds proves \eqref{smallprime} since $(n\sqrt\delta)^{-1}\le n^{-1/2}\delta^{1/4}$.
+
+Lemma~\ref{localtime} bounds the first region's mass by $C\sqrt\delta$, and the mass on $2^l\delta<1-a\le2^{l+1}\delta$, $l\ge1$, by $C\sqrt{2^l\delta}$. Thus uniformly in the indicated orders,
+\[
+ n\,\mathbb E_\mu |J'_j(ma)|^2
+ \le C\delta+C n^{-1/3}\sqrt{\delta}\sum_{l\ge1}2^{l/2}\e^{-c2^l}
+ \le C'\delta .
+\]
+It follows that $n\bar p_{m+k}\le C k^2\delta+O(\e^{-cn})$. For odd $k\le c_0/\sqrt\delta$ with small $c_0$, this is at most $1/2$. For small enough $\delta_0$ there are at least $c_1/\sqrt\delta$ such sites. Their deficits give $e\ge c/(n\sqrt\delta)$. For $\delta_0\le\delta\le1/4$ the lower bound follows from \eqref{growth} in Section~\ref{interference}, whose proof is independent of this one.
+
+
+\subsection{Leading constants for the explicit protocol}
+Let $\delta\in(0,1/4]$ now be fixed, and denote by $e_n$ the actual total variation of \eqref{wide}. Define the one-periodic function
+\[
+ H(u)=\frac{f_\delta(1/|\sin\pi u|)}{|\sin\pi u|},\qquad H(j)=0\quad(j\in\Z).
+\]
+For the Fourier coefficients with phases $\exp(-2\pi\ii ju)$ we have
+\begin{equation}\label{constants}
+ \lim_{n\ {\rm even}} n e_n=\sum_{j\in\Z}|\widehat H_j|,
+ \qquad
+ \lim_{n\ {\rm odd}} n^2 e_n=\frac1{12}\int_\R|g_\delta''(x)|\dd x.
+\end{equation}
+These are constants for a specified law, with no claim of optimality.
+
+For the even limit, $nF_n(s)\to f_\delta(1/s)/s$ in $C^2[0,1]$, with zero extension at zero. Indeed one can cut off $a$ near zero as before. For $s\ge1/2$ split the angular integral into neighborhoods of $0$ and $\pi$ and the rest. The rest is rapidly decreasing by smoothness. Write $u=v/n$ or $u=\pi+v/n$ on the circle. The factors $\e^{\ii n u}$ become $\e^{\ii v}$ for even $n$. Under the $a$ integral the other phase tends to $\e^{\mp\ii a s v}$. After integration in $a$, all three integrands for orders zero through two are dominated by $C_N(1+|v|)^{2-N}$ by integration by parts. Fourier inversion gives the asserted limit from zero, while the other term samples the cut-off density at $-1/s$ and vanishes. The convergence is uniform by the same bounds. For $s<1/2$ use exponential decay. Hence $n h\to H$ with absolutely summable convergence of the Fourier coefficients by the Parseval argument following \eqref{twohs}. The $\ell^1$ norm after sampling tends to the full absolute sum since any fixed finite set of indices is eventually distinct modulo $n$, and tails are uniformly small. The factor two of the first winding cancels the $1/2$ of total variation. All other nonconstant modes have aggregate error $O(n^{-2})$.
+
+For odd $n$, at fixed nonzero integer $r$ Taylor expansion gives
+\[
+ n^2\mathbb E S_r\longrightarrow(-1)^{r+1}\pi^2r^2\psi(\pi\delta r)/6.
+\]
+The estimates for $d$ and the exponential tails give convergence in $\ell^1$ over centered representatives, after subtracting the target and padding with zeros. These limiting coefficients are those of $G''(u-1/2)/24$, where $G$ is the periodization of $2g_\delta(2u)$. Thus the inverse trigonometric polynomials converge uniformly. Averaging their absolute values on the discrete grid and multiplying by $1/2$ gives \eqref{constants}, since $\|G''\|_{L^1[0,1]}=4\|g_\delta''\|_1$.

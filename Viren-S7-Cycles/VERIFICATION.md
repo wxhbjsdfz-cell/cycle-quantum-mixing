@@ -1,0 +1,131 @@
+# Verification record
+
+Cycle Mixing Project · OpenAI Codex · 15 December 2026 · Unrefereed preprints
+
+[Research overview](README.md) · [中文研究说明](README.zh-CN.md) · [Full run](data/replay.txt) · [Lean output](data/lean-axioms.txt)
+
+This record distinguishes mathematical arguments, reproducible finite proofs and floating-point checks. The full replay was run in the development environment. The timings and rounded diagnostics in the reference output are illustrative. Each verification uses the actual inequalities and input data.
+
+## 1. How to replay
+
+The [SHA-256 manifest](data/SHA256SUMS) covers the papers and their sources, figures, verification programs, proof files and data. Before regenerating any artifacts, run `shasum -a 256 -c data/SHA256SUMS` in this directory, or use `sha256sum -c data/SHA256SUMS` on Linux. The check detects changes to the files. Scientific verification requires replaying the arguments and computations below.
+
+Use this problem directory as the working directory. The main theorem's finite proof can be checked with Python 3.10+ and a C++17 compiler. The default compiler command is `c++`. Set `CXX` to the name or path of a different compiler if needed.
+
+```sh
+python3 verify.py existence
+```
+
+For the other proofs and cross-checks the tested environment used CPython 3.13.7, python-flint 0.9.0, SymPy 1.14.0, NumPy 2.5.2, SciPy 1.18.1 and Matplotlib 3.11.2, with Apple Clang 21.0.0 on ARM64 macOS. Use an environment where the dependencies in [requirements.txt](requirements.txt) are available.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 verify.py full
+```
+
+| Mode of [verify.py](verify.py) | Coverage |
+|---|---|
+| `quick` | All small fixed tables, a subset of both orbit replays, two grid sizes, the odd-horizon constant checks, short numerical checks and the nine additional tests |
+| `existence` | All short-relation, coefficient and endpoint checks and the primary integer replay for every required size |
+| `horizons` | Hexagon, both odd bounds, integer grid through 256, half-step grid through 255, quadrature illustration and additional tests |
+| `extra` | 26 larger odd half-step examples, ending at 2049 |
+| `full` | All preceding computations, including the full second orbit replay and all large half-step examples |
+
+The largest dense high-precision grid solve can use several GB of memory and take many minutes. A low-precision enclosure can be inconclusive. It cannot be accepted by interpreting a midpoint or rounding an uncertain weight to zero. The larger tests can be checked separately with `python3 code/grid_check.py --extra --case 1537`, for example. The [Lean replay](formal/README.md) is separate.
+
+## 2. Proof of the existence theorem
+
+The required computational statements for [Paper I](paper/paper.pdf) are in §§4, 6 and 8. We checked the transition between the two size regimes using independent formulas for $L$. With $L=\lceil\operatorname{lcm}(n,2)/4\rceil$, the first column below partitions all $n\ge3$. Use the analytic argument for $L$ at or above the threshold and the orbit calculation below it, with $n=4$ proved directly.
+
+| Condition | Threshold for $L$ |
+|---|---:|
+| $3$ does not divide $n$ | 1,024 |
+| $3$ divides $n$ and $4$ does not | 2,304 |
+| $12$ divides $n$ | 16,384 |
+
+**Finite orbit certificates.** Each row of [orbits.txt](data/orbits.txt) begins with the length and then lists the sample indices used in the deterministic phase construction in §4. These are character samples, not actual observation times. [check_orbits.py](code/check_orbits.py) checks the complete list of required sizes and reconstructs scores with [reference.cpp](code/reference.cpp). Its Python implementation can replace the accelerator with `--python-only`. For each length it recovers positive integers $w_j,D$ and verifies every row of the exact equality $M w=-D H$ for the divisor scores and their means. It also checks $125D>D+\sum_j w_j$. These tests certify a negative margin. The nonnegative kernel argument in the paper transfers the margin to times. For the finite computation the sums in the C++ score loop have magnitude bounded by $4n^2$ before division, within signed 64-bit arithmetic. The deterministic hash uses unsigned 64-bit wraparound by definition. Elimination and all final integer substitutions use Python integers.
+
+**Independent recomputation.** [second_orbits.py](tests/second_orbits.py) uses a divisor tree in [libfast.cpp](code/libfast.cpp), with Eisenstein coordinates and a FLINT rational solve. It shares the certificate indices and their mathematical specification. It computes residues in a different order, uses a separate size generator, and checks all residuals and signs. Before scoring, even without reducing differences modulo six, each phase exponent is bounded in magnitude by $10\cdot 2^{\omega(n)}$ where $\omega(n)\le6$ for the sizes here. Both runs regenerated 9,040 lengths, 193,019 columns and the same score stream. The largest length is 65,532. The largest selected column count is 119. The primary integer replay needed at most 1,784 bits in $D+\sum w_j$. The smallest fraction $D/(D+\sum w_j)$ was approximately 0.00813464235624 at $n=106$.
+
+The SHA-256 of the stream of length followed by scores in sample-major, increasing-divisor order, with single spaces and a newline after each row, was
+
+```text
+c96eb1a3e662d03c81331c17b1722d37da4ac87edc30fdd4bd42393e19fab5e6
+```
+
+**Analytic regimes.** [relations.py](code/relations.py) enumerates signed multisets only after the descent in §6. It obtains the centered totals $(4,8,20,50,190,736,2226,8086)$ in lengths 3 through 10. [coefficients.py](code/coefficients.py) interpolates the degree-bounded polynomials over the rationals, examining 41, 174 and 174 exponent patterns in the three sectors. [bounds.py](code/bounds.py) uses rational comparisons at four worst endpoints. The proof of why these finite enumerations exhaust the cases, why the remaining powers are monotone, and why negative pairing precludes separation is in the paper. No count of tested lengths proves the infinite tail.
+
+## 3. Grid cutoffs
+
+Each line of [integer.txt](data/integer.txt), [half.txt](data/half.txt) or [half-extra.txt](data/half-extra.txt) is $n$, followed by $h+1$ primal indices and $h$ dual indices, $h=\lfloor n/2\rfloor$. The index $j$ means time $j$ on the first grid and $j/2$ on the other two. [grid_check.py](code/grid_check.py) recomputes the probabilities from the spectrum using Arb balls, without the cosine recurrence used to find the columns. It solves for the exact normalized weights by enclosure and certifies strict positivity. It constructs a second functional and proves strict separation for **every** earlier grid point. Thus both feasibility and minimality of the last index are checked. Normalization and reflection reduce the position coordinates to sites $1,\dots,h$.
+
+| Grid | Checked sizes | Bits in the replay |
+|---|---|---:|
+| Integer | 253 lengths from 3 through 256, excluding 4 | 384 |
+| Half-step | All 127 odd lengths from 3 through 255 | 768 |
+| Half-step | 24 selected lengths from 257 through 1025 | 1,552 |
+| Half-step | 1537 | 2,550 |
+| Half-step | 2049 | 3,200 |
+
+The [CSV](data/horizons.csv) is checked against the integer certificates. The verifier also compares the terminal indices of the 153 listed odd lengths with $\lfloor(5n+4)/8\rfloor$. There is no general proof of this rounding pattern. As a conditioning check the original 1025 certificate could not be confirmed at 1,024 bits. The same list passed at 1,536 and at the default 1,552 bits. At 2049 the smallest positive weight was about $5.59\times10^{-75}$. All decisions use interval signs before conversion to display decimals.
+
+```sh
+python3 code/grid_check.py --case 6
+python3 code/grid_check.py --half --case 255
+python3 code/grid_check.py --extra --case 2049
+```
+
+## 4. Observation horizons and exact identities
+
+For [Paper II](paper/time.pdf), the proofs of the profile, the Airy obstruction, the subcritical and supercritical expansions, and the even-cycle growing-horizon bound are analytic. The following checks concern explicit constants or identities.
+
+- [time_exact.py](code/time_exact.py) checks the rational lower estimate 1.21564, the hexagon polynomial identities, positive mass intervals, nonvanishing determinant and two-point moments. The principal arccosines printed at the end are approximations.
+- [slit.py](code/slit.py) uses 144-bit Arb arithmetic, composite Gauss quadrature with analytic panel and tail remainders, and a 51-dimensional enclosure solve. All dual multipliers exceed 0.005. The output interval for the improved odd lower bound was $1.2496534\pm4.15\times10^{-8}$. The weaker quoted bound 1.24965 has a strict margin. Optional odd lengths after the script name request finite lower bounds.
+- [disk.py](code/disk.py) uses exact rational functions, root isolation and 192-bit Arb enclosures in the positive radial construction. For example the exponent loss in the core is below 0.0491, the truncation exponent exceeds 0.52315 and the interpolation cost exponent is below 0.4734. These inequalities leave enough room after polynomial factors for sufficiently large odd $n$. They do not specify an explicit finite crossover size.
+- [Lean](formal/README.md) covers the actual matrix normalization and the exact extremal results on $C_6$. See the explicit limits of the formal proof there.
+
+## 5. Cross-checks and figures
+
+[checks.py](tests/checks.py) runs nine tests. It compares the exponential of an explicitly built adjacency matrix with the spectral modes and winding sums, checks the four- and six-site examples, checks grid conventions, rejects deliberately bad primal, dual and orbit certificates, compares orbit scores with pairwise cosines, searches short relations via direct cyclotomic remainders, expands a small Laurent polynomial by convolution, integrates the slit problem in the boundary angle, and samples the complex inequality used in the disk proof. The last two checks are diagnostics independent of the certified arithmetic. Small cyclotomic enumerations test the bounds on a sample and do not replace the descent.
+
+[readout.py](code/readout.py) uses two quadrature orders, with an additional parametrization at small sizes. The 32 rows in [protocols.csv](data/protocols.csv) are numerical illustrations. The maximum recorded pre-normalization mass error is below $8.0\times10^{-13}$ and the maximum refinement change in $\ell^1$ below $8.8\times10^{-13}$. These are observations, not interval error bounds. The plot of integer horizons is based on certified data.
+
+```sh
+python3 tests/checks.py -v
+python3 code/readout.py --all
+python3 code/plot_grid.py
+python3 code/plot_time.py
+bash paper/build.sh
+```
+
+To generate the numerical table afresh in place, use `python3 code/readout.py --regenerate`. The plot scripts regenerate their respective figures and the integer plot script rewrites the summary CSV. The papers use the included vector figures. Tectonic 0.17.0 in deterministic mode compiled four PDFs. The build checks for unresolved references, missing glyphs and overflowing boxes. PDF checks included rendering all pages, checking author metadata and embedded fonts, and inspecting the formulas, figures, margins and hyperlinks.
+
+## 6. Optional search procedures
+
+The search procedures may fail or produce different bases. A solution becomes a certificate only after the corresponding independent check. Use fresh filenames for search outputs.
+
+```sh
+python3 code/grid_search.py trial-integer.txt 6 12 21
+python3 code/grid_check.py --data trial-integer.txt
+python3 code/grid_search.py trial-half.txt 21 65 --half --precision 384
+python3 code/grid_check.py --half --data trial-half.txt
+python3 code/half_search.py trial-spread.txt 65 129 --bits 256
+python3 code/grid_check.py --half --data trial-spread.txt
+```
+
+For the integer orbit search on Linux, compile a shared library as below. On macOS use `-dynamiclib` in place of `-shared`. The search uses approximate linear programming and an exact residual check.
+
+```sh
+c++ -O3 -std=c++17 -fPIC -shared code/libfast.cpp -o ./orbit-scores.so
+python3 code/discover.py ./orbit-scores.so --start 3 --stop 60 --output trial-seeds.txt
+```
+
+The canonical complete seed file is [data/orbits.txt](data/orbits.txt). For a slow check of a single case without compiling any C++ code run `python3 code/check_orbits.py --python-only --case 60`.
+
+## 7. What is left for review
+
+The source code is open for inspection and neither implementation has a machine-checked correctness proof. The long analytic arguments and their interfaces with the finite tables need independent expert review. The minimum support theorem assumes algebraic times, and the integer and half-step results do not certify a continuous optimum. The six-site result makes this distinction explicit. The analysis assumes a single excitation, exact unitary evolution, localized input and one final measurement. It makes no assumption that a physical instrument can realize transcendental weights exactly.
+
+**中文摘要**　完整运行的原始输出见 [replay.txt](data/replay.txt)。主定理的有限部分由两套算法独立重算，其余环长由统一的解析估计和有限有理数表处理。网格实例有原始正权重和对偶严格分离两侧的区间证书。第二篇的两个奇环常数含严格的区间算术核验，图中观测方案只提供浮点示例。Lean 范围见[单独说明](formal/README.md)。未完成的方向包括奇环最早时间的极限、偶环匹配上界及半步取整式的一般证明。
