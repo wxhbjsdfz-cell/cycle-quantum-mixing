@@ -14,6 +14,8 @@
 
 第六篇问，如果只能在时钟走到整格时读出，最早能在哪一格完成？七环上取步长 $1/21$，把连续截止时间向上取整得到第 40 格，实际却**需要等到第 41 格**。[Lean 证明](Viren-S7-Cycles/formal/CycleMixing/Seven.lean)同时覆盖上下界。文中给出充分细的网格上的精确取整规则和多等一格的计数律，并证明沿奇环增长，只要时钟覆盖半径趋于零，极限常数就与连续观测相同。
 
+**离线交互导读**　[下载仓库 ZIP](https://github.com/wxhbjsdfz-cell/cycle-quantum-mixing/archive/refs/heads/main.zip) 并解压，在本地打开 [Viren-S7-Cycles/reader.html](Viren-S7-Cycles/reader.html)。可以切换环长和观测权重，查看七环为何要多等一格，也可以直接打开中英文论文。页面上的浮点演示只用来帮助理解。
+
 | 论文 | 中文 | English |
 |---|---|---|
 | 精确混合、代数时刻最少点数、笛卡尔积与网格证书 | [PDF](Viren-S7-Cycles/paper/paper-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper-zh.tex) | [PDF](Viren-S7-Cycles/paper/paper.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper.tex) |

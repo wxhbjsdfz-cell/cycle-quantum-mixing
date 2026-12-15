@@ -14,6 +14,8 @@ The fifth study gives the unique earliest law at [all 128 odd lengths from 3 thr
 
 The sixth study asks what happens if the clock only ticks at multiples of a fixed step. For step $1/21$ on seven sites the continuous deadline rounds up to tick 40, but **the first feasible tick is 41**. [Lean checks all four bounds](Viren-S7-Cycles/formal/CycleMixing/Seven.lean). We derive the correct fine-mesh rounding rule, count the extra ticks and prove that on growing odd cycles any covering radius tending to zero preserves the limiting constant.
 
+**Explore the data offline.** Download and extract the [repository ZIP](https://github.com/wxhbjsdfz-cell/cycle-quantum-mixing/archive/refs/heads/main.zip) and open [Viren-S7-Cycles/reader.html](Viren-S7-Cycles/reader.html) locally. This Chinese-language guide compares fixed and randomized measurements, shows the seven-site counterexample and links the papers in both languages. The interactive calculations are illustrative.
+
 | Study | English | 中文 |
 |---|---|---|
 | Exact mixing, minimum support on algebraic clocks, products and certified grids | [PDF](Viren-S7-Cycles/paper/paper.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper.tex) | [PDF](Viren-S7-Cycles/paper/paper-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper-zh.tex) |

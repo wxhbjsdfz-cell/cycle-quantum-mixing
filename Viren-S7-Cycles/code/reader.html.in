@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在环上，何时观测？ · Cycle Mixing Project</title>
+<meta name="description" content="可离线操作的中文研究导读。切换奇数环长，观察随机测量时刻怎样改变位置概率，并检查七环为何要多等一格。">
+<style>
+:root {
+  --ink: #132f40;
+  --petrol: #006b61;
+  --bright: #057e72;
+  --cyan: #91cec3;
+  --muted: #476574;
+  --line: #ccdad9;
+  --pale: #e8f3ef;
+  --paper: #fbfbf7;
+  --hot: #ae4c15;
+  --rust: #e58245
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif
+}
+
+a {
+  color: var(--petrol);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px
+}
+
+main,
+header,
+footer {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 42px
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 82px;
+  border-bottom: 1px solid var(--line)
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  font: 600 16px Georgia, serif;
+  letter-spacing: .15px
+}
+
+nav {
+  display: flex;
+  gap: 26px;
+  font-size: 14px
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted)
+}
+
+nav a:hover,
+a:hover {
+  color: var(--hot)
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 28%);
+  align-items: center;
+  padding: 37px 0 32px;
+  gap: 76px
+}
+
+.kicker,
+.part,
+.minor {
+  font: 600 12px/1.4 ui-monospace, "SFMono-Regular", monospace;
+  text-transform: uppercase;
+  color: var(--petrol);
+  letter-spacing: 1.5px
+}
+
+.kicker {
+  display: flex;
+  gap: 12px;
+  align-items: center
+}
+
+.kicker:before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  border-top: 2px solid
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0
+}
+
+h1,
+h2 {
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  letter-spacing: .015em;
+  line-height: 1.22
+}
+
+h1 {
+  font-size: clamp(34px, 4.7vw, 58px);
+  font-weight: 800;
+  margin: 15px 0 14px
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin-bottom: 10px
+}
+
+.lede {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 700px
+}
+
+.callout {
+  border-left: 2px solid var(--petrol);
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px
+}
+
+.callout strong {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  margin-bottom: 6px
+}
+
+article {
+  border-top: 1px solid #8ca9aa;
+  padding: 30px 0 43px;
+  scroll-margin: 20px
+}
+
+.part {
+  display: block;
+  margin-bottom: 10px
+}
+
+.intro {
+  max-width: 785px;
+  color: var(--muted)
+}
+
+.flex {
+  display: flex;
+  gap: 12px;
+  align-items: center
+}
+
+.grow {
+  flex-grow: 1
+}
+
+.controls {
+  margin: 22px 0 14px;
+  gap: 26px;
+  flex-wrap: wrap
+}
+
+#order {
+  width: 100%;
+  min-width: 80px
+}
+
+.choice {
+  flex: 1;
+  min-width: 245px
+}
+
+.mini {
+  font-size: 14px;
+  color: var(--muted)
+}
+
+.num,
+.val,
+.mono,
+output {
+  font-variant-numeric: tabular-nums
+}
+
+.num {
+  font-weight: 650;
+  min-width: 54px;
+  color: var(--petrol);
+  font-size: 23px
+}
+
+.node {
+  display: flex;
+  min-width: 110px;
+  gap: 6px;
+  align-items: center
+}
+
+.node output {
+  font-size: 16px;
+  font-weight: 600
+}
+
+input[type=range] {
+  accent-color: var(--petrol);
+  height: 24px;
+  cursor: pointer;
+  margin: 0;
+  width: 100%;
+  min-width: 0
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.3;
+  border: 1px solid #a7bfbe;
+  padding: 8px 12px;
+  min-width: 39px;
+  border-radius: 6px
+}
+
+button:hover {
+  background: var(--pale);
+  border-color: var(--petrol)
+}
+
+button[aria-pressed=true] {
+  color: #fff;
+  background: var(--petrol);
+  border-color: var(--petrol)
+}
+
+button:disabled {
+  opacity: .46;
+  cursor: default
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b66029;
+  outline-offset: 4px
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 14px 0 15px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 17px
+}
+
+.stat {
+  padding-left: 26px;
+  border-left: 1px solid var(--line)
+}
+
+.stat:first-child {
+  border: 0;
+  padding: 0
+}
+
+.stat small,
+.meta {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5
+}
+
+.stat .val {
+  font: 500 27px/1.45 Georgia, serif;
+  color: var(--ink);
+  white-space: nowrap
+}
+
+.stat:first-child .val {
+  color: var(--petrol)
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden
+}
+
+.plot {
+  min-width: 0;
+  padding: 23px 25px 15px;
+  border-right: 1px solid var(--line)
+}
+
+.plot h3,
+.tools h3 {
+  font-size: 16px
+}
+
+.key {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 6px 0 0
+}
+
+.key span:before {
+  display: inline-block;
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--petrol)
+}
+
+.key .sub:before {
+  background: var(--cyan)
+}
+
+.key .line:before {
+  border-top: 2px dashed var(--hot);
+  height: 3px;
+  width: 16px;
+  background: none
+}
+
+.plot svg,
+.trace svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums
+}
+
+.plot svg {
+  margin-top: 5px
+}
+
+.tools {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+  min-width: 0;
+  background: #f4f8f5
+}
+
+.tools .text {
+  font-size: 14px
+}
+
+.spread {
+  justify-content: space-between
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px
+}
+
+.marker {
+  color: var(--petrol);
+  font-weight: 700
+}
+
+.notice {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px
+}
+
+details {
+  margin-top: 18px
+}
+
+summary {
+  cursor: pointer;
+  color: var(--petrol);
+  font-weight: 550;
+  font-size: 15px
+}
+
+summary:hover {
+  color: var(--ink)
+}
+
+.scroll {
+  max-height: 275px;
+  overflow: auto;
+  margin: 12px 0
+}
+
+table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  border-spacing: 0
+}
+
+th,
+td {
+  padding: 5px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--line)
+}
+
+th {
+  text-align: right;
+  background: var(--pale);
+  position: sticky;
+  top: 0
+}
+
+td:first-child,
+th:first-child {
+  text-align: left
+}
+
+tr.active td {
+  color: var(--petrol);
+  background: #edf5ef;
+  font-weight: 600
+}
+
+.formula {
+  background: #edf4f2;
+  border-left: 3px solid var(--petrol);
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 15px
+}
+
+.formula code {
+  font: 16px Georgia, serif
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 30px;
+  align-items: center;
+  margin: 24px 0 20px
+}
+
+.trace {
+  min-width: 0
+}
+
+.outcome {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 12px;
+  padding: 20px
+}
+
+.outcome .big {
+  font: 600 32px/1.3 Georgia, serif;
+  color: var(--hot);
+  margin: 12px 0 8px
+}
+
+.outcome .yes {
+  color: var(--petrol)
+}
+
+.outcome p {
+  font-size: 15px
+}
+
+.note {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  color: var(--muted);
+  font-size: 14px
+}
+
+ul {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0
+}
+
+li {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line)
+}
+
+li small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted)
+}
+
+li b {
+  font-weight: 600;
+  font-size: 16px
+}
+
+.index {
+  font: 500 22px Georgia, serif;
+  color: var(--petrol)
+}
+
+.booklinks {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+  font-weight: 600
+}
+
+.links {
+  margin: 22px 0 0;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px
+}
+
+footer {
+  background: var(--ink);
+  padding: 20px 42px;
+  color: #e1ece9;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px
+}
+
+footer a {
+  color: white
+}
+
+footer a:hover {
+  color: #b6e5db
+}
+
+footer strong {
+  color: white
+}
+
+#read h2 {
+  margin: 0 0 8px
+}
+
+@media(max-width:820px) {
+
+  header,
+  main,
+  footer {
+    padding-left: 22px;
+    padding-right: 22px
+  }
+
+  .hero {
+    gap: 27px;
+    grid-template-columns: 1fr;
+    padding: 27px 0
+  }
+
+  .callout {
+    border: 0;
+    padding: 0
+  }
+
+  .callout strong {
+    display: inline;
+    margin-right: 6px
+  }
+
+  nav {
+    gap: 13px
+  }
+
+  .lab {
+    grid-template-columns: 1fr
+  }
+
+  .plot {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 19px
+  }
+
+  .tools {
+    padding: 19px;
+    gap: 11px
+  }
+
+  .controls {
+    gap: 12px
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 15px
+  }
+
+  .stat {
+    padding-left: 14px
+  }
+
+  .stat .val {
+    font-size: 23px
+  }
+
+  .plot svg {
+    max-height: 290px
+  }
+
+  .outcome .pair {
+    max-width: 350px
+  }
+
+  .lede {
+    font-size: 16px
+  }
+}
+
+@media(max-width:580px) {
+
+  main,
+  header,
+  footer {
+    padding-left: 16px;
+    padding-right: 16px
+  }
+
+  header {
+    height: 64px;
+    gap: 6px
+  }
+
+  .brand {
+    font-size: 14px;
+    gap: 7px
+  }
+
+  .brand svg {
+    width: 25px
+  }
+
+  nav {
+    gap: 14px;
+    font-size: 13px
+  }
+
+  nav a:first-child,
+  nav a:nth-child(3) {
+    display: none
+  }
+
+  .callout {
+    font-size: 13px
+  }
+
+  .callout strong {
+    font-size: 14px
+  }
+
+  .hero {
+    gap: 14px
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px
+  }
+
+  .stat:nth-child(3) {
+    padding-left: 0;
+    border-left: 0
+  }
+
+  .controls {
+    gap: 8px
+  }
+
+  .fast {
+    gap: 8px;
+    width: 100%
+  }
+
+  .fast button {
+    flex: 1
+  }
+
+  li {
+    grid-template-columns: 29px 1fr;
+    gap: 4px 8px
+  }
+
+  li .booklinks {
+    grid-column: 2
+  }
+
+  .index {
+    align-self: start;
+    margin-top: 1px
+  }
+
+  .key {
+    gap: 8px;
+    font-size: 12px
+  }
+
+  .tools,
+  .plot,
+  .outcome {
+    padding: 15px
+  }
+
+  .intro {
+    font-size: 15px
+  }
+
+  article {
+    padding: 25px 0 30px
+  }
+
+  .links {
+    gap: 8px 18px
+  }
+
+  th,
+  td {
+    padding: 5px 6px
+  }
+
+  footer {
+    display: block
+  }
+
+  h1 {
+    margin-top: 10px
+  }
+
+  h2 {
+    font-size: 24px
+  }
+
+  .kicker {
+    font-size: 11px
+  }
+}
+
+@media print {
+  body {
+    background: white
+  }
+
+  nav,
+  .fast {
+    display: none
+  }
+
+  .hero,
+  article {
+    padding-top: 18px;
+    padding-bottom: 12px
+  }
+
+  .lab,
+  .timeline,
+  li {
+    break-inside: avoid
+  }
+
+  .stats {
+    margin-bottom: 8px
+  }
+
+  .tools {
+    padding: 12px
+  }
+
+  a {
+    color: #132f40
+  }
+}
+
+.key .evens:before {
+  background: var(--hot);
+  border-radius: 50%
+}
+
+.key .odds:before {
+  background: var(--ink);
+  border-radius: 50%
+}
+
+.key .hstep:before {
+  background: #99731a;
+  transform: rotate(45deg);
+  width: 7px;
+  height: 7px;
+  margin-bottom: 1px
+}
+
+#trend {
+  cursor: crosshair
+}
+
+#sizes .plot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center
+}
+
+#sizes .tools {
+  gap: 12px
+}
+
+#sizes .lab {
+  margin: 20px 0 16px
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  font-size: 14px
+}
+
+.scores span {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-weight: 600
+}
+
+@media(max-width:365px) {
+  nav {
+    gap: 8px;
+    font-size: 12px
+  }
+
+  .brand {
+    font-size: 13px
+  }
+
+  .brand svg {
+    width: 22px
+  }
+
+  .key {
+    column-gap: 6px
+  }
+
+  .stat .val {
+    font-size: 21px
+  }
+
+  .stat small {
+    font-size: 12px
+  }
+
+  .outcome .big {
+    font-size: 27px
+  }
+}
+</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#b2cfc6" stroke-width="1.5"/><g fill="#006b61"><circle cx="18" cy="4" r="3.6"/><circle cx="28.95" cy="9.27" r="3"/><circle cx="31.65" cy="21.12" r="3"/><circle cx="24.1" cy="30.61" r="3"/><circle cx="11.92" cy="30.61" r="3"/><circle cx="4.35" cy="21.12" r="3"/><circle cx="7.05" cy="9.27" r="3" fill="#c66022"/></g></svg>Cycle Mixing Project</div><nav aria-label="章节"><a href="#lab">位置概率</a><a href="#tick">七环反例</a><a href="#sizes">时间比较</a><a href="#read">论文</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="kicker">研究导读　/　量子行走</div><h1>在环上，何时观测？</h1><p class="lede">粒子从环上的 0 号顶点出发。每份样本只测一次位置。如果先抽签决定哪一刻测量，能不能让每个位置恰好等可能？</p></div>
+<aside class="callout"><strong>每个简单环都可以。</strong>问题接着变成要等多久，以及钟表只允许在整格上读数时，又会多等多久。下方可以切换 128 个奇环的已验证方案。</aside>
+</section>
+<article id="lab">
+<span class="part">01　/　最早观测分布</span><h2>先抽取时刻，再测量位置</h2>
+<p class="intro">选一个环长，试试把随机时刻换成固定时刻。每根柱子代表一个顶点，柱高是多次独立实验中该位置的理论概率。</p>
+<div class="flex controls"><div class="choice flex">
+<label for="order" class="node">环长 <output id="n" class="num">7</output></label>
+<input id="order" type="range" min="3" max="257" step="2" value="7" aria-label="奇数环长，3 到 257">
+</div><div class="fast flex" id="fast" aria-label="示例环长"><button data-order="3">3</button><button data-order="7">7</button><button data-order="31">31</button><button data-order="101">101</button><button data-order="257">257</button></div></div>
+<div class="stats">
+<div class="stat"><small>连续时间最早截止值</small><div class="val" id="T"></div></div>
+<div class="stat"><small>最优分布的时刻数</small><div class="val" id="K"></div></div>
+<div class="stat"><small>半步时钟的最早时间</small><div class="val" id="half"></div></div>
+<div class="stat"><small>整数时钟的最早时间</small><div class="val" id="integer"></div></div>
+</div>
+<div class="lab">
+<div class="plot"><div class="flex spread"><h3>各顶点的位置概率</h3><span class="meta" id="target"></span></div>
+<div class="key"><span>选中时刻的贡献</span><span class="sub">其余时刻的贡献</span><span class="line">严格均匀</span></div>
+<svg id="bars" role="img" aria-label="位置分布，虚线为均匀概率"></svg>
+<p class="mini" id="message" aria-live="polite"></p></div>
+<div class="tools">
+<div><div class="flex spread"><label for="point">选中时刻</label><output id="ordinal" class="marker"></output></div>
+<input type="range" id="point" value="0" min="0" max="1" step="1">
+<div class="text" id="tlabel"></div></div>
+<div class="pair"><button id="mix" aria-pressed="true">按最优权重</button><button id="single" aria-pressed="false">只用此时刻</button></div>
+<div><div class="flex spread"><label for="bias" class="mini">额外固定到选中时刻</label><output id="biasout" class="marker">0%</output></div><input type="range" id="bias" min="0" max="100" value="0">
+<p class="meta">例如选 20%，就有 20% 的样本固定用此时刻，其余 80% 仍按最优权重抽取。</p></div>
+</div></div>
+<details id="params"><summary>查看这组方案中的全部时刻和权重</summary><div class="scroll"><table><thead><tr><th>编号</th><th>时刻（约）</th><th>最优权重</th><th>当前权重</th></tr></thead><tbody id="nodes"></tbody></table></div></details>
+<p class="notice">时间单位为 ℏ / |J|，其中 J 为相邻顶点间的跃迁能量。图与小数使用浮点近似。精确结论来自第五篇的根包围与非负性证明。半步和整数时钟的数值来自第一篇的独立网格证书。整数表只覆盖到 256。</p>
+</article>
+<article id="tick">
+<span class="part">02　/　七环反例</span><h2>第 40 格还差在哪里？</h2>
+<p class="intro">以下固定在七环，每格为 1/21。连续最早时间约为 1.90457865，刚好早于第 40 格。时钟同时限制了先前所有时刻，直接把最后时刻向上取整会少算一格。</p>
+<div class="timeline"><div class="trace"><div class="flex spread"><h3>分离检验 L 的格点取值</h3><span class="meta">纵轴单位 10⁶</span></div><svg id="witness" role="img" aria-label="前41个格点的检验值均为正，末格41的检验值为负"></svg>
+<p class="mini">横轴是从 0 开始的格数。第 0 至 40 格中有几个点看似在零线上，Lean 证明它们的值都严格为正。</p></div>
+<div class="outcome">
+<div class="pair"><button id="b40" aria-pressed="true">到第 40 格</button><button id="b41" aria-pressed="false">到第 41 格</button></div>
+<div class="big" id="feasible"></div><p id="why" aria-live="polite"></p></div></div>
+<details><summary>查看分离公式和四个观测概率</summary>
+<div class="formula">令 p<sub>k</sub>(t) 为测到位移 k 的概率，β<sub>r</sub>(t) = 7 Σ<sub>k=0…6</sub> p<sub>k</sub>(t) cos(2πrk/7)。检验函数取<br><code>L(t) = 467792 β₁(t) − 827077 β₂(t) + 10⁶ β₃(t)</code>。</div>
+<p class="mini">位置均匀意味着三个非零频率的平均值都为零，因而 L 的平均值也应为零。第 0 至 40 格上 L ≥ 37，任何概率加权平均都仍为正。加入第 41 格后，由四个真值列的带符号子式构造概率，同时消去三个频率。</p>
+<div class="scroll"><table><thead><tr><th>格数</th><th>时间</th><th>概率（约）</th><th>L（约）</th></tr></thead><tbody id="grid"></tbody></table></div>
+</details>
+<p class="notice">第六篇定理 2.1 分别给出连续时间和离散时钟的上下界。Lean 从矩阵指数定义验证这四项断言。最后一格的负值本身不足以推出可行性，还必须有正权重的完整构造。</p>
+</article>
+<article id="sizes">
+<span class="part">03　/　时间与环长</span><h2>刻度怎样改变截止时间？</h2>
+<p class="intro">任选时刻、限定在 1/2 的整数倍、限定在整数时刻，是三种不同的读出规则。对同一个环，缩小可选集合不会使最早截止时间提前。点击图中的环长或移动滑块，比较这三种限制。</p>
+<div class="lab">
+<div class="plot">
+<div class="key"><span>连续 · 奇环</span><span class="hstep">半步 · 奇环</span><span class="odds">整数 · 奇环</span><span class="evens">整数 · 偶环</span></div>
+<svg id="trend" role="img" aria-label="连续时间和两种时钟的最早截止时间随环长的变化"></svg>
+<div class="meta" id="trendnote"></div>
+</div>
+<div class="tools">
+<div class="pair"><button id="natural" aria-pressed="true">原时间 t</button><button id="scaled" aria-pressed="false">比值 4t/n</button></div>
+<div class="flex spread"><label for="size">查看环长</label><output class="marker" id="sizeout"></output></div>
+<input type="range" min="3" max="256" step="1" id="size" value="127">
+<div class="scores"><div>连续时间</div><span id="cont"></span><div>半步时钟</div><span id="hvalue"></span><div>整数时钟</div><span id="ivalue"></span></div>
+<p class="meta" id="sizemsg" aria-live="polite"></p>
+</div></div>
+<p class="note">奇环上，连续时间的归一化极限介于 1.249792 和 1.249799 之间。半步时钟在已核验的 153 个奇数阶上都符合 ⌊(5n + 4)/8⌋ 这个格数公式，尚无一般证明。偶环的连续时间至少按 n<sup>8/7</sup> 的量级增长，这来自第四篇的解析证明。图中偶环的点只表示整数时钟数据。</p>
+</article>
+<article id="read"><span class="part">04　/　论文与核验</span><h2>六篇配套预印本</h2>
+<p class="intro">这里展示的环图实验都从单个顶点出发。每个出发点可共用一套抽取时刻的规则。下列文件链接指向资料包内的本地论文，编号后列出建议阅读的章节。</p>
+<ul>@PAPERS@</ul>
+<div class="links"><a href="./README.zh-CN.md">中文说明</a><a href="./VERIFICATION.md">核验记录</a><a href="./SOURCES.md">来源与查重</a><a href="https://github.com/wxhbjsdfz-cell/cycle-quantum-mixing">公开仓库</a><a href="https://arxiv.org/pdf/2612.12347v2#page=12">原始问题</a></div>
+</article></main>
+<footer><div><strong>Cycle Mixing Project</strong> · 由 OpenAI Codex 生成 · 未经同行评审</div><span>离线读图页　/　v1.4.1</span></footer>
+<script>
+"use strict";
+const data = @DATA@;
+const allInteger = @INT@;
+
+const $ = id => document.getElementById(id),
+  fmt = (val, d = 6) => Number(val.toFixed(d)).toString();
+const pct = x => x && x < 1e-5 ? (x * 100).toExponential(4) + '%' : fmt(x * 100, 6) + '%';
+const set = (id, s) => $(id).textContent = s;
+const press = (id, on) => $(id).setAttribute('aria-pressed', String(on));
+const ink = '#193c50',
+  muted = '#476574',
+  teal = '#006b61',
+  cyan = '#91cec3',
+  hot = '#ae4c15',
+  line = '#d6e3e1';
+const label = (x, y, a, anchor = 'middle', col = muted, fs = 12) => '<text x="' + x + '" y="' + y +
+  '" text-anchor="' + anchor + '" font-size="' + fs + '" fill="' + col + '">' + a + '</text>';
+const seg = (x1, y1, x2, y2, color = line, stroke = 1, dash = '') => '<line x1="' + x1 + '" x2="' + x2 + '" y1="' +
+  y1 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + stroke + '" stroke-dasharray="' + dash + '"/>';
+
+function response(n) {
+  const h = (n - 1) / 2,
+    c = Array.from({
+      length: n
+    }, (_, k) => Math.cos(2 * Math.PI * k / n));
+  const modes = Array.from({
+    length: h + 1
+  }, (_, j) => Array.from({
+    length: h + 1
+  }, (_, k) => (k ? 2 : 1) * c[(j * k) % n]));
+  return t => {
+    const a = [],
+      b = [],
+      row = [];
+    for (let k = 0; k <= h; k++) {
+      let ph = 2 * t * c[k];
+      a.push(Math.cos(ph));
+      b.push(Math.sin(ph))
+    }
+    for (let j = 0; j <= h; j++) {
+      let u = 0,
+        v = 0;
+      for (let k = 0; k <= h; k++) {
+        let m = modes[j][k];
+        u += m * a[k];
+        v += m * b[k]
+      }
+      row[j] = (u * u + v * v) / (n * n);
+      if (j) row[n - j] = row[j];
+    }
+    return row;
+  };
+}
+const number = (x, d = 8) => Math.abs(x) < 1e-14 ? '0' : fmt(x, d);
+let n = 7,
+  rows = [],
+  times = [];
+
+function select(m) {
+  n = +m;
+  const d = data[n];
+  times = d.times;
+  const prob = response(n);
+  rows = times.map(i => prob(i[0]));
+  $('order').value = n;
+  set('n', n);
+  for (const b of $('fast').children) b.setAttribute('aria-pressed', String(+b.dataset.order === n));
+  set('T', fmt(times.at(-1)[0], 7));
+  set('K', times.length);
+  set('half', d.half);
+  set('integer', d.integer ?? '未列入');
+  $('point').max = times.length - 1;
+  $('point').value = 0;
+  $('point').disabled = times.length === 1;
+  $('bias').disabled = times.length === 1;
+  $('bias').value = 0;
+  $('single').disabled = times.length === 1;
+  refresh();
+}
+
+function refresh() {
+  let index = +$('point').value,
+    u = +$('bias').value / 100;
+  let w = times.map((pair, i) => (1 - u) * pair[1] + (i === index ? u : 0));
+  set('ordinal', (index + 1) + ' / ' + times.length);
+  set('biasout', Math.round(100 * u) + '%');
+  press('mix', !u);
+  press('single', u === 1);
+  set('tlabel', 't ≈ ' + number(times[index][0]) + '　权重 ' + pct(w[index]));
+  $('nodes').innerHTML = times.map(([t, p], i) => '<tr class="' + (index === i ? 'active' : '') + '"><td>' + (i +
+    1) + '</td><td>' + number(t, 9) + '</td><td>' + pct(p) + '</td><td>' + pct(w[i]) + '</td></tr>').join('');
+  let base = rows[index].map(a => a * w[index]),
+    tot = Array(n).fill(0);
+  for (let i = 0; i < rows.length; i++)
+    for (let j = 0; j < n; j++) tot[j] += rows[i][j] * w[i];
+  let tv = tot.reduce((a, v) => a + Math.abs(v - 1 / n), 0) / 2;
+  set('target', '目标 1/' + n + ' ≈ ' + fmt(100 / n, 3) + '%');
+  set('message', !u ? (n === 3 ? '三环在一个确定时刻即可精确均匀。' : '按证书中的精确权重抽取时刻，各位置概率都等于 1/' + n + '。') :
+    '当前分布与均匀分布的总变差距离约为 ' + fmt(tv, 6) + '。');
+  const g = $('bars'),
+    W = Math.max(260, Math.round(g.clientWidth)),
+    H = W < 435 ? 205 : 225,
+    L = 46,
+    B = H - 29,
+    T = 20,
+    R = W - 6;
+  const maxP = Math.min(1, Math.max(...tot, 1 / n) * 1.10),
+    Y = p => B - p / maxP * (B - T),
+    step = (R - L) / n;
+  g.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  let out = '';
+  for (let k = 0; k <= 4; k++) {
+    let z = k / 4 * maxP;
+    out += seg(L, Y(z), R, Y(z)) + label(L - 7, Y(z) + 4, fmt(z * 100, z < 0.01 ? 2 : 1) + '%', 'end', muted, 11)
+  }
+  let stride = n < 11 ? 1 : Math.ceil(n / (W / 43));
+  for (let j = 0; j < n; j++) {
+    const center = L + (j + 0.5) * step,
+      bw = step * (n > 60 ? .94 : .69);
+    const bar = (a, b, col) => '<rect x="' + (center - bw / 2) + '" y="' + Y(b) + '" width="' + bw + '" height="' +
+      Math.max(0, Y(a) - Y(b)) + '" fill="' + col + '"/>';
+    out += '<g><title>顶点 ' + j + '　概率 ' + pct(tot[j]) + '</title>' + bar(0, base[j], teal) + bar(base[j], tot[j],
+      cyan) + '</g>';
+    if (j % stride === 0) out += label(center, B + 19, j, 'middle', muted, 11);
+  }
+  out += seg(L, Y(1 / n), R, Y(1 / n), hot, 1.65, '5 4');
+  g.innerHTML = out;
+  return {
+    tv,
+    mass: tot.reduce((x, y) => x + y, 0),
+    min: Math.min(...tot),
+    max: Math.max(...tot)
+  };
+}
+let last = 40;
+const hepta = response(7);
+const values = Array.from({
+  length: 42
+}, (_, j) => {
+  let p = hepta(j / 21);
+  return [467792, -827077, 1e6].reduce((sum, b, r) => sum + 7 * b * p.reduce((a, x, k) => a + x * Math.cos(2 *
+    Math.PI * (r + 1) * k / 7), 0), 0);
+});
+
+function witness(end) {
+  last = end;
+  press('b40', last === 40);
+  press('b41', last === 41);
+  let g = $('witness'),
+    W = Math.max(260, Math.round(g.clientWidth)),
+    H = 225,
+    L = 34,
+    B = H - 33,
+    T = 19,
+    R = W - 17;
+  let x = j => L + (R - L) * j / 41,
+    y = v => T + (4.8 - v) * (B - T) / 5.4,
+    xml = '';
+  g.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  for (let k = 0; k <= 4; k++) xml += seg(L, y(k), R, y(k), k ? line : ink, 1, k ? '' : '5 4') + label(L - 10, y(
+    k) + 4, k, 'end');
+  for (let j of [0, 10, 20, 30, 41]) xml += label(x(j), H - 8, j);
+  for (let j = 0; j <= 41; j++) {
+    const on = j <= end,
+      z = values[j],
+      colour = !on ? '#bbc7c5' : (j === 41 ? hot : teal);
+    xml += seg(x(j), y(0), x(j), y(z / 1e6), colour, 1.4);
+    xml += '<circle cx="' + x(j) + '" cy="' + y(z / 1e6) + '" r="' + (j === 41 ? 4 : Math.min(3.3, W / 110)) +
+      '" stroke="' + colour + '" stroke-width="1.3" fill="' + (on ? colour : '#fbfbf7') + '"><title>第 ' + j +
+      ' 格　L ≈ ' + fmt(z, 3) + '</title></circle>';
+  }
+  g.innerHTML = xml;
+  set('feasible', end === 40 ? '40 / 21　不可行' : '41 / 21　可行');
+  $('feasible').classList.toggle('yes', end === 41);
+  set('why', end === 40 ? '灰色空心点还不能选。其余所有格点的 L 值都至少为 37，它们的平均值不可能等于零。' :
+    '按特定权重混合第 18、19、40、41 格即可严格均匀。分配给第 41 格的概率约为 0.008636%。');
+  const pts = [18, 19, 40, 41],
+    p = @MASS@;
+  $('grid').innerHTML = pts.map((j, i) => '<tr><td>' + j + '</td><td>' + j + '/21</td><td>' + pct(p[i]) +
+    '</td><td>' + fmt(values[j], 3) + '</td></tr>').join('');
+  return {
+    min: Math.min(...values.slice(0, 41)),
+    last: values[41],
+    zero: p.reduce((s, w, i) => s + w * values[pts[i]], 0)
+  };
+}
+$('fast').addEventListener('click', e => {
+  if (e.target.dataset.order) select(+e.target.dataset.order)
+});
+$('order').addEventListener('input', e => select(+e.target.value));
+$('point').addEventListener('input', refresh);
+$('bias').addEventListener('input', refresh);
+$('mix').onclick = () => {
+  $('bias').value = 0;
+  refresh()
+};
+$('single').onclick = () => {
+  $('bias').value = 100;
+  refresh()
+};
+$('b40').onclick = () => witness(40);
+$('b41').onclick = () => witness(41);
+
+let scale = false;
+
+function trend() {
+  const m = +$('size').value;
+  const g = $('trend'),
+    W = Math.max(260, Math.round(g.clientWidth)),
+    H = W < 400 ? 242 : 278,
+    L = 32,
+    T = 19,
+    R = W - 12,
+    B = H - 30;
+  const val = (t, i) => scale ? 4 * t / i : t;
+  const x = i => L + (i - 3) * (R - L) / 253;
+  const y = v => B - v / (scale ? 8 : 300) * (B - T);
+  let s = '';
+  g.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  press('natural', !scale);
+  press('scaled', scale);
+  for (let k of (scale ? [0, 2, 4, 6, 8] : [0, 50, 100, 150, 200, 250, 300])) {
+    s += seg(L, y(k), R, y(k)) + label(L - 7, y(k) + 4, k, 'end', muted, 11)
+  }
+  for (let i of [3, 64, 128, 192, 256]) s += label(x(i), B + 20, i, 'middle', muted, 11);
+  s += seg(x(m), T, x(m), B, ink, 1.1, '3 3');
+  if (scale) s += seg(L, y(1.249795), R, y(1.249795), teal, 1.2, '5 4');
+  const dot = (i, v, color, name, sz = 1.9, kind = 0) => {
+    let a = x(i),
+      b = y(val(v, i)),
+      r = m === i ? 3.9 : sz;
+    let title = '<title>环长 ' + i + '　' + name + '　t = ' + fmt(v, 7) + '</title>';
+    let point = kind === 1 ? '<rect x="' + (a - r) + '" y="' + (b - r) + '" width="' + 2 * r + '" height="' + 2 *
+      r + '" transform="rotate(45 ' + a + ' ' + b + ')"' : ('<circle cx="' + a + '" cy="' + b + '" r="' + r +
+        '"');
+    return point + ' fill="' + color + '" stroke="' + (i === m ? '#fff' : 'none') + '" stroke-width="0.7">' +
+      title + (kind === 1 ? '</rect>' : '</circle>')
+  };
+  let top = '';
+  for (let i = 3; i <= 256; i++) {
+    let p = '';
+    if (allInteger[i]) p += dot(i, allInteger[i], i % 2 ? ink : hot, '整数时钟');
+    if (i % 2) {
+      p += dot(i, data[i].half, '#99731a', '半步时钟', 1.55, 1);
+      p += dot(i, data[i].times.at(-1)[0], teal, '连续时间', 1.55);
+    }
+    if (m === i) top = p;
+    else s += p
+  }
+  g.innerHTML = s + top;
+  set('sizeout', m + (m % 2 ? ' · 奇环' : ' · 偶环'));
+  const disp = v => typeof v === 'number' ? fmt(val(v, m), 7) : v;
+  set('cont', disp(m % 2 ? data[m].times.at(-1)[0] : (m === 4 ? Math.PI / 4 : (m === 6 ? 2.6957875757 : '未列入'))));
+  set('hvalue', disp(m % 2 ? data[m].half : (m === 4 ? '无解' : '未列入')));
+  set('ivalue', disp(allInteger[m] ?? '无解'));
+  set('sizemsg', m === 4 ? '四环需要 cos(2t) = 0 几乎处处成立。整数和半步格点都不满足。' : (m % 2 ? '半步格点包含全部整数时刻。两种网格的时间都由证书确定。' :
+    '连续时间一定可行。“未列入”只表示相应表格没有覆盖该实例。'));
+  set('trendnote', '横轴为环长 n。' + (scale ? '纵轴为 4t/n，绿色虚线示意奇环连续极限。' : '纵轴为最早时间 t。') + '连续时间与半步时钟的点很接近，部分重叠。');
+}
+$('trend').onclick = event => {
+  const b = event.currentTarget.getBoundingClientRect();
+  $('size').value = Math.max(3, Math.min(256, Math.round(3 + 253 * (event.clientX - b.left - 32) / (b.width -
+    44))));
+  trend()
+};
+$('size').oninput = trend;
+$('natural').onclick = () => {
+  scale = false;
+  trend()
+};
+$('scaled').onclick = () => {
+  scale = true;
+  trend()
+};
+window.addEventListener('resize', () => {
+  refresh();
+  witness(last);
+  trend()
+});
+trend();
+select(7);
+witness(40);
+</script></body></html>

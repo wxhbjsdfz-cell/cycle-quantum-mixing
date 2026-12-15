@@ -17,6 +17,10 @@ $$
 
 We give a computer-assisted proof that **every $C_n$ admits such a law**. One law works simultaneously for all starting vertices. The equality concerns the distribution across repeated independent preparations, each with a single readout. It does not require uniformity at each sampled time. Taking the infinite uniform time average, choosing one deterministic time and choosing an arbitrary probability law are different problems.
 
+### Explore a law
+
+After extracting the repository, open the [offline Chinese guide](reader.html) in a browser. It uses no server. Choose one of the 128 certified odd lengths, isolate one observation time or shift a fraction of the samples to it. The other panels explain the seven-site proof and compare the three clock restrictions. The visualization uses rounded numbers. The proofs use the defining equations and enclosures.
+
 ## Six companion papers
 
 Study | English | 中文

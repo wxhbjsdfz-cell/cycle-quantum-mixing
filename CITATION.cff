@@ -4,7 +4,7 @@ title: "Cycle Mixing Project. Exact random-time mixing and observation horizons 
 type: software
 authors:
   - name: "Cycle Mixing Project"
-version: 1.4.0
+version: 1.4.1
 date-released: 2026-12-16
 repository-code: "https://github.com/wxhbjsdfz-cell/cycle-quantum-mixing"
 url: "https://github.com/wxhbjsdfz-cell/cycle-quantum-mixing/tree/main/Viren-S7-Cycles"
