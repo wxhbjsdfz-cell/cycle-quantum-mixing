@@ -10,12 +10,15 @@ We give a computer-assisted proof of existence on **every simple cycle**. We als
 
 On odd cycles, let $T_n$ be the smallest deadline giving exactly uniform probabilities. We show that $4 T_n/n$ tends to a constant $\gamma$ with **$1.249792<\gamma\le 1.249799$**. Permitting a total variation error of $\exp(-5n/8)$ leaves the limit unchanged. On even cycles, the fourth study proves **$T_n=\Omega(n^{8/7})$**. In particular no fixed multiple of $n$ suffices on every even cycle. These conclusions improve the exact-deadline bounds in the second study.
 
+The fifth study gives the unique earliest law at [all 128 odd lengths from 3 through 257](Viren-S7-Cycles/data/deadlines.csv). On the seven-cycle, choose time 0.90006 with probability about 42.01% and 1.90458 otherwise. At the exact certified parameters the output is uniform. No law, even with infinitely many possible times, can finish earlier. For every odd prime length $n$ the sharp support size for covering uniformity and a neighborhood of symmetric rows is $\lceil(n+1)/4\rceil$.
+
 | Study | English | 中文 |
 |---|---|---|
 | Exact mixing, minimum support on algebraic clocks, products and certified grids | [PDF](Viren-S7-Cycles/paper/paper.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper.tex) | [PDF](Viren-S7-Cycles/paper/paper-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper-zh.tex) |
 | Bounded observation times, optimal errors and the hexagon | [PDF](Viren-S7-Cycles/paper/time.pdf) · [LaTeX](Viren-S7-Cycles/paper/time.tex) | [PDF](Viren-S7-Cycles/paper/time-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/time-zh.tex) |
 | The exact limit on odd cycles and a variational characterization | [PDF](Viren-S7-Cycles/paper/limit.pdf) · [LaTeX](Viren-S7-Cycles/paper/limit.tex) | [PDF](Viren-S7-Cycles/paper/limit-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/limit-zh.tex) |
 | A polynomial lower bound for even cycles | [PDF](Viren-S7-Cycles/paper/even.pdf) · [LaTeX](Viren-S7-Cycles/paper/even.tex) | [PDF](Viren-S7-Cycles/paper/even-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/even-zh.tex) |
+| Sparse laws, exceptional clocks and first deadlines | [PDF](Viren-S7-Cycles/paper/sparse.pdf) · [LaTeX](Viren-S7-Cycles/paper/sparse.tex) | [PDF](Viren-S7-Cycles/paper/sparse-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/sparse-zh.tex) |
 
 The papers address the cycle family in the question of [Viren, §7](https://arxiv.org/pdf/2612.12347v2#page=12) and contribute to [Coutinho and Guo, Problem 4.6](https://doi.org/10.1515/spma-2024-0025). They leave the general classification of graphs and the separate single-deterministic-time problem open. [What the Lean proofs cover](Viren-S7-Cycles/formal/README.md).
 

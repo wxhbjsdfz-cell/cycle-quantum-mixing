@@ -17,7 +17,7 @@ $$
 
 We give a computer-assisted proof that **every $C_n$ admits such a law**. One law works simultaneously for all starting vertices. The equality concerns the distribution across repeated independent preparations, each with a single readout. It does not require uniformity at each sampled time. Taking the infinite uniform time average, choosing one deterministic time and choosing an arbitrary probability law are different problems.
 
-## Four companion papers
+## Five companion papers
 
 Study | English | 中文
 ---|---|---
@@ -25,6 +25,7 @@ Exact mixing on cycles | [PDF](paper/paper.pdf) · [TeX](paper/paper.tex) | [PDF
 Observation horizons | [PDF](paper/time.pdf) · [TeX](paper/time.tex) | [PDF](paper/time-zh.pdf) · [TeX](paper/time-zh.tex)
 Exact limit on odd cycles | [PDF](paper/limit.pdf) · [TeX](paper/limit.tex) | [PDF](paper/limit-zh.pdf) · [TeX](paper/limit-zh.tex)
 A polynomial lower bound on even cycles | [PDF](paper/even.pdf) · [TeX](paper/even.tex) | [PDF](paper/even-zh.pdf) · [TeX](paper/even-zh.tex)
+Sparse laws and first deadlines | [PDF](paper/sparse.pdf) · [TeX](paper/sparse.tex) | [PDF](paper/sparse-zh.pdf) · [TeX](paper/sparse-zh.tex)
 
 ### 1. Exact mixing and the clock
 
@@ -75,15 +76,38 @@ $$
 
 The first inequality covers arbitrarily chosen observation laws on the indicated interval. The second follows by taking the largest allowed $A$. Even cycles have two alternating angular grids in the Fourier response. Interpolating them constrains the phases of paths going around the ring. A separate weighted sum of the probabilities near the opposite site detects an obstruction that these phases cannot cancel. The proof is analytic. The last section gives an example showing why the phase constraint is essential. The sharp exponent and a matching upper bound remain open.
 
+### 5. How many times, and how early?
+
+On the seven-cycle choose the first time near $0.90006317$ with probability about $0.42009274$ and the second near $1.90457865$ otherwise. The left panel stacks the two weighted contributions. In the right panel every exact law must average the test to zero. Before the second time the test is nonnegative with only one zero, which cannot mix on its own. The equations and enclosing cubes specify the exact parameters.
+
+![Site contributions and the supporting test on seven sites](figures/heptagon.png)
+
+- At odd prime length $n=2h+1$ the minimum support size for covering **a whole neighborhood** of the uniform row among symmetric rows is $\lceil(n+1)/4\rceil$ with free times and weights. With prescribed weights, any $h$ strictly positive weights summing to one suffice and this count is sharp for neighborhood coverage. For uniformity alone the first formula is an upper bound. The exact minima at lengths 3, 5 and 7 are one, two and two.
+- For real symmetric circulants of odd squarefree order with $h$ rationally independent gaps from the constant mode, independently selected ticks on a nonresonant grid can be adjusted under linear restrictions. The number of independent time and weight parameters must sum to at least $h$ for neighborhood coverage, and this suffices. At equality the regular solution density defines a norm on an exterior power.
+- On simple odd prime cycles, almost every unshifted clock step requires exactly $h+1$ ticks. Steps permitting at most $h$ ticks are countable, dense and transcendental. See [30 constrained examples](data/clocks.txt).
+- At every cycle length all earliest laws share a finite set of possible times and have positive terminal mass. Paper V §6 gives a general first variation formula. For [every odd length from 3 through 257](data/deadlines.csv), two interval checks certify uniqueness and the initial error slope. Each first law uses exactly $\lceil(n+1)/4\rceil$ times, including zero precisely for $n\equiv1\pmod4$. We have no proof of this pattern at every odd length.
+
+![Scaled first deadlines and left error slopes on odd cycles](figures/deadlines.png)
+
+At each tested length, shortening the deadline by $\delta$ gives optimal total variation error $\rho_n\delta+O(\delta^2)$. The right panel plots the base-ten logarithm of $\rho_n$. The local expansion comes with no uniform range in the length.
+
+### What if the readout clock fluctuates?
+
+Suppose the actual time is $s+\eta X$, with $s$ the nominal time, $\eta\ge0$ and $X$ independent of $s$, centered, of variance $v$ and with essential endpoints $\pm1$. Under the regular contact hypotheses of Paper V, the optimal nominal endpoint is $T_n+(\zeta_n+v\kappa_n)\eta^2+O(\eta^3)$. The actual upper endpoint includes an additional $\eta$. The first correction is the cost of shifting a node away from zero, the other is due to the clock variance. [Both coefficients](data/jitter.csv) were certified twice at all 128 lengths.
+
+![Second-order clock costs and the signed residual for a binary clock](figures/jitter.png)
+
+For equal probabilities of advancing and delaying by $\eta$, on any odd cycle replace $t$ in an exact rule by $\sqrt{t^2+\eta^2}$ before applying the noise. Proposition 9.2 bounds the resulting total variation error. The residual $R_n=2T_n(\kappa_n+\zeta_n)-1$ alternates in sign in the certified range. No general sign theorem is claimed.
+
 ## Evidence and originality
 
-The argument combines the Fourier response of a cycle with integer certificates for a finite part, then uses a uniform moment inequality for the rest. The complex-variable polynomial in the first paper's §8 already occurs in [Quantum4242's path manuscript](https://github.com/Quantum4242/path-uniform-mixing-classification/blob/main/paper/detailed-proof.md). We credit it explicitly. The cycle-specific analysis includes the real parity decomposition, counts of short folded relations, and a proof of strict separation failure for all lengths. The timing results are a separate optimization. [The literature review](SOURCES.md) did not locate an earlier public proof with this scope. Priority remains uncertain.
+The argument combines the Fourier response of a cycle with integer certificates for a finite part, then uses a uniform moment inequality for the rest. The complex-variable polynomial in the first paper's §8 already occurs in [Quantum4242's path manuscript](https://github.com/Quantum4242/path-uniform-mixing-classification/blob/main/paper/detailed-proof.md). We credit it explicitly. The cycle-specific analysis includes the real parity decomposition, counts of short folded relations, and a proof of strict separation failure for all lengths. The timing results are a separate optimization. Paper V credits [Patel's eight-site path note](https://gist.github.com/Kapersky1337/3aba4c2ba1fc4db5b814948f3ef3e1a6) for using the same Jacobian for both root and supporting certificates. Here we work in squared time on cycles and derive the variation and timing noise costs. [The literature review](SOURCES.md) did not locate an earlier public proof with this scope. Priority remains uncertain.
 
-Lean verifies the matrix-to-Fourier reduction, conservation, the square and hexagon results, the odd-cycle sine-node criterion, the two-grid criterion, total variation inequalities and selected implications. It does not verify the entire cycle theorem or the asymptotic analysis. The numerical illustrations are independent of the proofs.
+Lean verifies the matrix-to-Fourier reduction, conservation, the earliest laws on three, five and six vertices, the square criterion, the odd-cycle sine-node criterion, the two-grid criterion, total variation inequalities, the squarefree criterion for the quadratic phase differential, and conditional optimality and uniqueness from a contact certificate. It does not verify the entire cycle theorem or the asymptotic analysis. The numerical illustrations are independent of the proofs.
 
 ## Reproduce
 
-From this directory, with Python 3.13 and a C++17 compiler, use an isolated environment. After setup, the quick check samples the first two studies. Use `limit` for Paper III and `even` for the Paper IV diagnostics. The full run includes all four studies, both complete orbit replays and all grid proofs.
+From this directory, with Python 3.13 and a C++17 compiler, use an isolated environment. After setup, the quick check samples the first two studies. Use `limit` for Paper III, `even` for the Paper IV diagnostics and `sparse` for Paper V. The full run includes all five studies, both complete orbit replays and all grid proofs.
 
 ```sh
 python3 -m venv .venv
@@ -92,7 +116,10 @@ python3 -m pip install -r requirements.txt
 python3 verify.py quick
 python3 verify.py limit
 python3 verify.py even
+python3 verify.py sparse
+python3 code/clocks.py --first 7
+python3 code/clocks.py --prime 7
 python3 verify.py full
 ```
 
-The largest grid check needs several GB of memory. For the existence proof alone, `python3 verify.py existence` needs no third-party Python packages. To build all eight PDFs, use `bash paper/build.sh` with Tectonic 0.17.0 and the included figures. See [verification details](VERIFICATION.md) and [Lean replay](formal/README.md) for the exact scope and outputs.
+The largest grid check needs several GB of memory. For the existence proof alone, `python3 verify.py existence` needs no third-party Python packages. To build all ten PDFs, use `bash paper/build.sh` with Tectonic 0.17.0 and the included figures. See [verification details](VERIFICATION.md) and [Lean replay](formal/README.md) for the exact scope and outputs.

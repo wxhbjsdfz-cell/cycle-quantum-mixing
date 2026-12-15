@@ -1,4 +1,6 @@
-import CycleMixing.Even
+import CycleMixing.Contact
+import CycleMixing.SmallOdd
+import CycleMixing.Rigidity
 
 /-! The root imports all proofs. These declarations expose their final scope. -/
 #print axioms CycleMixing.matrix_test
@@ -13,3 +15,8 @@ import CycleMixing.Even
 #print axioms CycleMixing.positive_combination
 #print axioms CycleMixing.grid_small
 #print axioms CycleMixing.site_small
+#print axioms CycleMixing.mode_derivative
+#print axioms CycleMixing.certified_horizon
+#print axioms CycleMixing.chirp_rigidity_iff
+#print axioms CycleMixing.Triangle.first
+#print axioms CycleMixing.Pentagon.first

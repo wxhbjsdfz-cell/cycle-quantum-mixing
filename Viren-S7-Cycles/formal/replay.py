@@ -27,6 +27,10 @@ FILES = [
         "Evolution",
         "Odd",
         "Even",
+        "Chirp",
+        "Rigidity",
+        "Contact",
+        "SmallOdd",
     )
 ] + ["CycleMixing"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

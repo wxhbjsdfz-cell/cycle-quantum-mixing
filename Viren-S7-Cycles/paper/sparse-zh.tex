@@ -1,0 +1,617 @@
+\documentclass[11pt]{article}
+\newif\ifcn\cntrue
+\input{layout}
+\renewcommand{\preprintdate}{\both{16 December 2026}{2026 年 12 月 16 日}}
+\newcommand{\shorttitle}{稀疏观测分布与最早截止时间}
+\newcommand{\ran}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\unit}{\mathsf u}
+\newcommand{\vD}{D^{\wedge}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\bY}{\overline Y}
+\begin{document}
+\front{素数环图上的稀疏随机观测与奇环上的最早截止时间}{素数环图上的稀疏随机观测\\[3pt]与奇环上的最早截止时间}
+\summary{%
+在环图的连续时间量子行走中，选多少个观测时刻可以使位置恰好均匀？最早何时能够做到？对素数阶 $n=2h+1$，若要求还能实现均匀分布附近的每个反射对称分布，最少需要 $\lceil(n+1)/4\rceil$ 个时刻。若预先指定正权重，任意和为一的 $h$ 个权重都足够，且对上述邻域要求也最少。我们对一类无平方因子阶的循环矩阵证明了允许任意线性时间及权重约束的秩判据。在临界维数上，正则解的密度给出外幂空间上的范数。等间隔时钟几乎处处需要 $h+1$ 个时刻，但允许使用 $h$ 个时刻的步长组成可数稠密集。对从 3 到 257 的全部 128 个奇数阶，我们还严格认证了连续时间的最早截止时间、在所有 Borel 分布中唯一的最优分布，以及略微提前时最小误差的变化率。两套独立编写的区间计算核验了这些有限结论。 我们还得到有界、中心化的时钟抖动所造成的二阶时间代价，并对所有奇环构造小抖动下的近似方案。}
+{量子行走，均匀平均混合，循环矩阵，二次相位，求积，总变差}
+
+\section{精确观测的两种代价}
+在七环上以约 $0.42009$ 和 $0.57991$ 的概率选择约 $0.90006$ 和 $1.90458$ 两个时刻，取参数的精确值时就能得到严格均匀的位置分布。即使允许无限多个选项，第二个时刻仍是最早的截止时间。若要求所有时刻都是代数数，就至少要用四个不同时刻。这里包含两种不同的代价。本文前半部分计算可调参数的数目，后半部分最小化观测窗口的右端点。在有限截止时间定理涵盖的素数环图上，两种要求给出的支撑点数相同。下文给出具体含义。
+
+\subsection{实验与坐标}
+令 $n=2h+1\ge3$，顶点集为 $\Z/n\Z$，$A$ 为实对称循环矩阵。主要例子是简单环的邻接矩阵，差为 $\pm1$ 的矩阵元为一，其他为零，按 Fourier 顺序排列的特征值为 $\lambda_j=2\cos(2\pi j/n)$。一般地有 $\lambda_{-j}=\lambda_j$，令 $\Omega_j=\lambda_j-\lambda_0$。采用偶延拓，规定 $\Omega_0=0$，用 $[j]\in\{0,\ldots,h\}$ 表示忽略正负号的代表元。
+
+将系统制备在任一顶点，按给定的 Borel 概率分布独立抽取非负时间 $t$，只测量一次位置。若哈密顿量为 $J_0 A$，其中 $J_0\ne0$ 为能量尺度，则 $t=|J_0|t_{\rm lab}/\hbar$ 无量纲。两种符号约定都给出
+\[
+ p_j(t)=|(\exp(\ii tA))_{j0}|^2,\qquad \sum_j p_j(t)=1.
+\]
+这是因为改变符号只会共轭振幅，且演化幺正。从每个起点得到的位移分布相同。减去零频特征值 $\lambda_0$ 只会改变整体相位。我们在不同副本间平均概率，演化中间不做测量。
+
+记 $\T=\R/(2\pi\Z)$。取 $\theta\in\T^h$，设 $z_j=\exp(\ii\theta_{[j]})$，其中 $\theta_0=0$。定义
+\begin{equation}\label{B}
+ B_r(\theta)=\frac1n\sum_{j\bmod n} z_{j+r}\overline{z_j},
+ \qquad 1\le r\le h,\qquad S(t)=B(t\Omega).
+\end{equation}
+代换 $j\mapsto-j-r$ 可见各项配对后为实数。把振幅的有限 Fourier 和取模平方，按指标之差分组，得到
+\begin{equation}\label{inv}
+ p_j(t)=\frac1n\left(1+2\sum_{r=1}^h S_r(t)\cos(2\pi rj/n)\right).
+\end{equation}
+用目标 $y=\E S(t)$ 代入同一公式即可得到平均行。所有充分小的 $y$ 都对应合法的反射对称概率分布。精确均匀平均混合等价于 $y=0$。即使 $t$ 完全自由，可达的行也始终满足反射对称。
+
+\subsection{来源及已有研究}
+Baptista、Coutinho 与 Marques \cite{BCM} 研究了按所选随机变量平均混合矩阵的问题。Viren \cite[第 7 节]{V} 提出还有哪些图族允许这类均匀混合。我们从环图情形出发。第一篇 \cite{Main} 证明所有简单环图均存在解，并给出奇环限制到代数时刻后的最小点数 $h+1$。第三篇 \cite{Limit} 给出奇环的极限时间尺度。本文借助代数时刻结论比较时钟，用极限解释一幅图。两者均不参与连续截止时间的证书验证。讨论抖动时还用第三篇的极限上界估计大环上的余项。
+
+Godsil、Mullin 与 Roy \cite{GMR} 排除了阶至少为五的素数环图在单个时刻达到均匀的可能，并利用二次相位及丢番图逼近在素数环图上逼近均匀。Cao 与 Zhu \cite{CZ} 还研究了素数平方等阶数。在素数阶，二次相位的正则性也可由 Benoist 在整个射影环面上关于高斯函数的横截性结果 \cite[命题 A.2]{Ben} 得出。本文在偶坐标中直接计算，以展示速度和无平方因子条件。Kang \cite{KS} 给出了强正则图的小支撑混合，包括五环上的两时刻解。本文不把这些特例和工具列作新发现。
+
+本文把多个相位分支组合起来，使受线性约束的时间及权重微调实现精确抵消。由此得到覆盖邻域的精确门槛、严格为正的计数公式和例外时钟步长。另一部分通过对偶检验认证最早分布及其局部稳定性，有限范围包括合数和含平方因子的阶。只要求单个目标 $y=0$ 且没有截止时间时，一般构造给出支撑点数上界。下文的维数下界针对覆盖邻域这一要求。
+
+\section{需要多少个参数}
+第 2 至 5 节采用下列假设
+\begin{equation}\label{hyp}
+ n\ \text{\both{odd and squarefree}{为奇数且无平方因子}},\qquad
+ \Omega_1,\ldots,\Omega_h\ \text{\both{linearly independent over }{在 }}\Q\both{}{ \text{ 上线性无关}} .
+\end{equation}
+对素数阶简单环，$1\le j\le h$ 的 $\lambda_j$ 在 $\Q$ 上线性无关。若存在关系，便得到以 $\exp(2\pi\ii/n)$ 为根的有理系数多项式，其次数至多 $n-1$，常数项为零。由分圆多项式 $1+\cdots+X^{n-1}$ 知该多项式恒为零。又 $\sum_{j=1}^h\lambda_j=-1$，到 $\lambda_j-2$ 的变换矩阵为 $I+2\mathbf1\mathbf1^{\mathsf T}$，可逆。这证明了 \eqref{hyp}。对一般实对称循环矩阵，由 Fourier 反演知，除了规定的偶延拓外，实谱隙可以任意指定。
+
+选取正步长 $\ell$ 使
+\begin{equation}\label{step}
+ 1,\ \ell\Omega_1/(2\pi),\ldots,\ell\Omega_h/(2\pi)
+ \quad\text{\both{are linearly independent over }{在 }}\Q\both{}{ \text{ 上线性无关}} .
+\end{equation}
+排除的正步长至多可数。对素数阶简单环，由 $\pi$ 的超越性，任意正代数步长均可。取 $k$ 个带标号的原子，令
+\begin{equation}\label{control}
+ t=b+\ell m+Du,\qquad w=w^0+Lv,\qquad
+ F_m(u,v)=\sum_{i=1}^k w_i S(t_i).
+\end{equation}
+这里 $b\in\R^k$ 固定，$m_i$ 可分别取非负整数，$D\in\R^{k\times r}$ 和 $L\in\R^{k\times d}$ 均列满秩，$\mathbf1^{\mathsf T}L=0$，$w^0$ 是各项严格为正的概率向量。允许其中任何一个矩阵的定义域为零维。$u,v$ 各自在原点附近任意小的开盒 $U,V$ 中变化，盒内各权重保持正值。正则指对 $(u,v)$ 的导数满射到 $\R^h$。
+
+\begin{theorem}\label{rank}
+若 $r+d<h$，对全部 $m$ 取并后，可达目标集的 Lebesgue 测度为零。若 $r+d\ge h$，存在一组选择在 $y=0$ 给出正则解，并能实现零的某个固定邻域内的每个目标。可以要求每个 $m_i$ 落在分别指定的、足够长的连续非负整数区间内，同时 $t_i$ 正且两两不同。所需的区间长度和目标邻域可与各区间的位置无关。
+\end{theorem}
+
+\begin{corollary}\label{size}
+若时间与权重均自由，覆盖零的某个邻域所需的最小点数为
+\[
+ k_*=\left\lceil\frac{h+1}2\right\rceil=\left\lceil\frac{n+1}4\right\rceil .
+\]
+若预先固定权重，最小点数为 $h$，该长度的任意正概率向量均可。若时间限制在满足 \eqref{step} 的固定网格上，权重自由，覆盖邻域的最小点数为 $h+1$。即使指定任意延迟，这些结论仍成立。
+\end{corollary}
+\begin{proof}
+分别取 $(r,d)=(k,k-1),(k,0),(0,k-1)$。对必要性，即使参数完全自由，相应参数空间仍是上述维数的有界块的可数并。零权重与重合原子只会减少描述分布所需的点数。
+\end{proof}
+
+在三环、五环、七环上，即便只要求均匀这一个目标，不限时间的最小点数也分别为 $1,2,2$。这由构造及后两者不可能瞬时混合 \cite{GMR} 得出。对更大的素数阶，单个目标的最优下界仍待研究。
+
+\section{组合多个相位分支}\label{branch}
+\subsection{二次相位及其速度}
+记 $\omega=\exp(2\pi\ii/n)$。对模 $n$ 的单位 $a$ 取 $z_j=\omega^{aj^2}$，则比值 $z_{j+r}\overline z_j=\omega^{ar^2+2arj}$ 在 $r\ne0$ 时求和为零。对偶实扰动 $x$ 令 $\widehat x(l)=n^{-1}\sum_j x_j\omega^{jl}$。对 \eqref{B} 的角度求导得到
+\begin{equation}\label{der}
+ (DB_a x)_r
+ =\ii(\omega^{-ar^2}-\omega^{ar^2})\widehat x(2ar)
+ =2\sin(2\pi ar^2/n)\widehat x(2ar).
+\end{equation}
+其中含 $x_{j+r}$ 的项换元为 $j+r$。若奇数 $n$ 无平方因子，上式中的正弦都不为零，因为 $n\mid2ar^2$ 将推出 $n\mid r$。非常数 Fourier 系数确定偶向量直至加常数，$x_0=0$ 固定了该常数。乘以 $2a$ 在忽略正负号的非零类上给出置换。因此 $DB_a$ 可逆。当奇数阶含平方因子时，同一计算表明每个这样的 $a$ 都给出奇异导数。具体地，选非零 $r_0$ 使 $n\mid r_0^2$，则 $x_j=2\cos(2\pi(2ar_0)j/n)-2$ 是非零偶向量且 $x_0=0$。它的非零频率只可能是 $\pm2ar_0$，相应行的正弦因子均为零。
+
+于是存在以零为心的公共开球 $E$ 和通过这些相位的实解析局部逆分支 $\theta_a(y)$。记
+\begin{equation}\label{va}
+ v_a(y)=DB_{\theta_a(y)}\Omega,\qquad
+ \cV(y)=\Span\{v_a(y):a\in(\Z/n\Z)^\times\}.
+\end{equation}
+取共轭得 $\theta_{-a}(y)=-\theta_a(y)$ 以及 $v_{-a}(y)=-v_a(y)$。在素数阶简单环上，非零 $l$ 的 $\widehat\Omega(l)$ 是 $[l]=1$ 的示性函数，故 $v_a(0)$ 遍及所有坐标轴。对一般循环矩阵我们只需两个方向。
+
+\begin{lemma}\label{twovel}
+在 \eqref{hyp} 下，$\dim\cV(0)\ge\min(h,2)$。
+\end{lemma}
+\begin{proof}
+每个速度列都非零。设 $h>1$ 且秩为一。记 $b_l=\widehat\Omega(l)$，采用偶指标。将非零指标按加法阶 $m\mid n$ 分组，写 $\delta=n/m$。选取至少一个 $b_l\ne0$ 的组。把 \eqref{der} 限制在行 $r=\delta u$，其中 $u$ 在模 $m$ 的单位中忽略正负号取值。除因子二外，矩阵元为
+\[
+ \sin(2\pi a\delta u^2/m)b_{\delta(2au)}.
+\]
+由中国剩余定理，$a$ 能遍及模 $m$ 的所有单位。每一列在这些行中至少有一个非零元，且 $\delta$ 在模 $m$ 下可逆。各列成比例，故支撑相同。让 $a$ 遍历单位可知每个 $b_{\delta u}$ 都非零。
+
+所有列的矩阵元绝对值之积与行 $u$ 无关，因为正弦和 $b$ 两组因子各自只发生置换。由秩一可知每列的矩阵元绝对值沿行恒定。代入 $l=2au$，得到
+\[
+ |b_{\delta l}|\cdot|\sin(2\pi\delta(4a)^{-1}l^2/m)|
+ \quad\text{\both{independent of}{与} }l\both{}{ \text{ 无关}} .
+\]
+再对 $a$ 取乘积可得 $|b_{\delta l}|$ 在该组恒定。比较 $u$ 和 $1$ 的正弦绝对值，利用 $m$ 为奇数，得到所有单位均满足 $u^2\equiv\pm1\bmod m$。只能有 $m=3,5$。若有素因子 $p\ge7$，可取模 $p$ 同余于 $2$ 的单位，且 $2^2$ 也排除了 $m=15$。
+
+由 $\Omega_0=0$ 和 Fourier 反演，$\Omega_j=\sum_{l=1}^h b_l(2\cos(2\pi jl/n)-2)$。每个剩余组的实系数 $b_l$ 只差正负号，故该组贡献均属于同一个实数乘以相应实分圆域的空间。总有理维数至多 $1+2=3$，排除 $n\ge9$。当 $n=7$ 时两种阶都不存在。当 $n=5$ 时，$b_1=\pm b_2$ 推出 $\Omega_1=\Omega_2$ 或 $\Omega_1=-\Omega_2$，同样不可能。
+\end{proof}
+
+\paragraph{\both{Why move off zero?}{为何要离开零点？}}
+在 23 个点上允许等强度的六种跳跃 $\pm1,\pm3,\pm4$。对 $1\le r,a\le11$ 设 $M_{ra}=\ind_{\{[2ar]\in\{1,3,4\}\}}$，其行列式为 $-69$。按 $2r\equiv\pm j^{-1}$ 重排行，得到新谱隙在素数阶简单环谱隙基下的系数，故具有有理独立性。此时却有 $\dim\cV(0)=10$。为核验这一点，模 $1+X+\cdots+X^{22}$ 计算
+\[
+ A_{ra}=M_{ra}(X^{ar^2}-X^{-ar^2}),\qquad X^{23}=1.
+\]
+行列式的余式为零，左上角十阶子式的余式常数项为 $-12$。代入 $\omega$，由不可约性得到所述秩。\texttt{code/velocities.py} 按已用列集合累加行列式项，每次加入一列，符号由新增逆序数决定，共需 $O(h2^h)$ 次环运算。该例只涉及上述二次相位。
+
+\subsection{横截性论证}
+本节在小开球中所说的泛型，是指要求某个不恒为零的解析子式非零而得到的开稠密集。可以随时缩小 $E$。
+
+\begin{lemma}\label{pair}
+固定分支 $a$、向量 $z$ 及真线性子空间 $H\subset\R^h$。对泛型 $y$ 有 $v_a(y)\notin H$。若 $\operatorname{codim}H\ge2$，则对泛型 $y$，$y+z$ 与 $v_a(y)$ 模 $H$ 线性无关。
+\end{lemma}
+\begin{proof}
+取在 $H$ 上消失的非零线性泛函 $f$。若 $f(v_a(y))$ 恒为零，$f(B(\theta))$ 沿 $\Omega$ 的方向导数就在一个开集上为零，由解析性知在连通环面上处处为零。由 \eqref{hyp} 和 Kronecker 定理 \cite{KN}，方向为 $\Omega$ 的轨道稠密。因此 $f(B)$ 是常数，这与像包含 $E$ 矛盾。
+
+第二种情形取线性无关、在 $H$ 上消失的 $f,g$。若投影后的两个向量处处相关，则 $f(B+z),g(B+z)$ 沿 $\Omega$ 的 Wronski 行列式先在开集上为零，继而处处为零。在稠密轨道上，其中一个解析函数在某个区间内非零。两者之比在该区间为常数，解析延拓给出整条轨道上的线性关系。由连续性把关系延至整个环面，仍与像含开集矛盾。
+\end{proof}
+
+先设 $r+d=h$，固定任意正概率向量 $w=w^0$。对各列在 $E$ 内且 $Yw=0$ 的矩阵 $Y=[y_1\ \cdots\ y_k]$，记 $W=YL$。用 $e_1,\ldots,e_k$ 表示坐标基。选定分支后令
+\[
+ V_* e_i=w_i v_{a_i}(y_i).
+\]
+对 $P=\sum_{|I|=r}p_I e_I\in\bigwedge^r\R^k$，其中 $e_I$ 按指标递增取外积，定义线性泛函
+\begin{equation}\label{func}
+ \cL_{V_*,W}(P)=\sum_{|I|=r}p_I\det[(V_*)_I,\ W].
+\end{equation}
+在 $r=0$ 时空外积为标量一。若 $P=\vD=D_1\wedge\cdots\wedge D_r$ 由 $D$ 的列形成，则该值为 $\det[V_*D,W]$。
+
+\begin{prop}\label{trans}
+对每个非零 $P$，存在任意小、满足 $Yw=0$ 的 $Y$ 以及分支 $a_i$ 的选择，使得 $\cL_{V_*,W}(P)\ne0$。
+\end{prop}
+\begin{proof}
+先证对泛型 $Y$，每个大小为 $j\le r$ 的 $J\subseteq\{1,\ldots,k\}$ 均满足
+\begin{equation}\label{gen}
+ \dim\left(\col W+\sum_{i\in J}\cV(y_i)\right)\ge d+j .
+\end{equation}
+$J=\varnothing$ 的情形包括了 $W$ 的秩。先取真子集 $J$。由平均值约束消去某个 $o\notin J$ 的 $y_o$。其余 $k-1$ 个向量可在充分小的球内独立变化。$L$ 的有效行是
+\[
+ \widetilde L_i=L_i-(w_i/w_o)L_o,\qquad i\ne o.
+\]
+这些行的秩为 $d$，因为若 $\widetilde Lx=0$，则 $Lx$ 属于 $w$ 张成的直线，而该直线与零和子空间交平凡。选取成基的 $d$ 个主元行，对 $W$ 作可逆列变换，使各列化为主元指标 $i$ 的 $y_i+z_i$。每个 $z_i$ 只依赖非主元向量。
+
+先选非主元变量。若其指标属于 $J$，用引理 \ref{pair} 加入一个速度以扩大当前张成空间。未用到的非主元变量取零。随后依次处理各主元。对 $i\notin J$，选取落在当前张成空间外的 $y_i+z_i$。对 $i\in J$，用引理的双向量结论同时加入 $y_i+z_i$ 和一个速度。因所需总维数为 $d+j\le h$，每一步都有足够的余维。所有变量均可选得任意接近零。
+
+若 $J$ 是全集，则 $r=k$ 且 $h=k+d$。消去最后一个变量。若 $k=1$ 则 $h=1$，用 \eqref{der} 即可。否则需从前 $k-1$ 个变量多取得一个方向。若 $k-1>d$，使第一个非主元变量为零，由引理 \ref{twovel} 取其两个独立速度，再如上继续。若 $k-1=d$，则 $h=2k-1\ge3$，变换后的 $W$ 各列正是 $y_1,\ldots,y_{k-1}$。选 $y_1=\eta x$，其中 $x$ 落在零点两个独立速度张成的空间之外。将 $y_1$ 除以 $\eta$ 后利用连续性可知，对充分小的 $\eta>0$，在 $y_1$ 的这两个速度与 $y_1$ 仍线性无关。其余主元应用双向量结论。这样对每个 $J$ 至少有一组选择得到所需秩。各相应子式在 $Yw=0$ 的连通邻域上都不恒为零，因而泛型下可同时成立。
+
+选 $p_I\ne0$ 的 $I$，对 $\col W$ 取商。由 \eqref{gen} 和 Rado 定理 \cite{Rado}，可从 $i\in I$ 各速度族中各取一个向量，使其线性无关。为完整起见，对族数作归纳。零族和单族显然。若某个非空真子族的张成维数恰为族数，先在其中选取，再模其张成空间对剩余各族归纳。取该子族与剩余任一子族的并即得所需商空间维数不等式。否则从一族任选非零向量并模去其直线，每个剩余非空子族原来都至少多出一维。该论证选出的是实际的生成向量。
+
+其余分支任取。每个分支可独立改为自身或其共轭，这保持 $Y,W$ 不变，只将每个速度乘以符号 $\sigma_i$。因权重为正，\eqref{func} 中 $\prod_{i\in I}\sigma_i$ 的系数非零。符号单项式在 $\{\pm1\}^k$ 上正交，故至少有一种符号选择给出非零值。
+\end{proof}
+
+\begin{proof}[\both{Proof of Theorem \ref{rank}}{定理 \ref{rank} 的证明}]
+从较低维空间出发的 $C^1$ 映射的像为零测集，这可用小立方体覆盖紧块得出。$m$ 的选择至多可数。该论证也适用于任意可数多个基准时间向量。
+
+为证充分性，把多余参数固定为零，使 $r+d=h$。对非零 $\vD$ 应用命题 \ref{trans}。暂将 \eqref{control} 中的基准相位 $(b_i+\ell m_i)\Omega$ 换成任意 $\phi_i\in\T^h$。在 $\phi_i=\theta_{a_i}(y_i)$、$u=v=0$ 处，响应为零，控制导数为可逆的 $[V_*D,W]$。由隐函数定理可取一组相位开邻域的直积和一个目标开球，使所需参数在 $U,V$ 内且导数仍可逆。
+
+由 \eqref{step}，平移 $\ell\Omega$ 从每一点出发的正轨道都稠密。每个相位邻域的逆向平移覆盖紧环面，故从任一点出发只需有界多个连续步就能进入该邻域。把整数区间分段并在中间留空，便可得到任意预先给定的有限个相隔足够远的命中位置。依次选取 $m_i$，避开有界控制下可能使时间非正或与已选时间区间重合的有限多个有界范围。即使所有整数区间相同也成立。
+\end{proof}
+
+\section{外幂空间上的密度}\label{count}
+保持 $r+d=h$。权重参数在包含零的有界开盒 $V$ 内变化，且 $w^0+L\overline V$ 中各权重均严格为正。取体积为正的有界开盒或半开盒 $U\subset\R^r$。零维盒的体积为一。计数按标号和参数进行，参数不同就分别计数，不对标号置换或整数基准的不同选择取商。
+
+\begin{theorem}\label{density}
+在 $\bigwedge^r\R^k$ 上存在依赖 $B,\Omega,w^0,L,V$ 的范数 $\cM$，满足下述性质。取 $m_i\in\{0,\ldots,N-1\}$，假设 \eqref{step} 成立，则 $U\times V$ 内满足 $F_m(u,v)=0$ 且时间正而互异的正则解数为
+\begin{equation}\label{asymp}
+ |U|\,\cM(\vD)\,N^k+o(N^k).
+\end{equation}
+用 $D_N\to D$ 取代 $D$ 时，主项保持不变。
+\end{theorem}
+
+Soprunova \cite[定理 3.4 和 4.3]{Sop} 研究了固定平面上拟周期方程组孤立零点的平均计数。这里给出适用于离散平移和变化平面的论证。额外的结论是所得泛函在整个外幂空间的每个非零向量上都严格为正，包括不可分解的向量。
+
+\begin{proof}
+记 $q=kh$，$\phi=(\phi_1,\ldots,\phi_k)\in\T^q$，$\cJ x=(x_i\Omega)_i$，并令
+\begin{align}
+ F(\phi,v)&=\sum_i (w^0+Lv)_i B(\phi_i),\nonumber\\
+ \cZ&=\{(\phi,v)\in\T^q\times V:F=0,\ \rank dF=h\}.\label{Z}
+\end{align}
+这是维数为 $q-r$ 的光滑流形。考虑
+\[
+ \Psi_D:\cZ\times U\longrightarrow\T^q,\qquad
+ (\phi,v,u)\longmapsto \phi-\cJ Du.
+\]
+基准相位 $\alpha$ 的原像对应 $F(\alpha+\cJ Du,v)$ 的零点。正则零点属于 \eqref{Z}。在 $d\Psi_D$ 的核中有 $\dot\phi=\cJ D\dot u$，切向条件为 $dF(\cJ D\dot u,\dot v)=0$。所以正则原像恰好对应控制导数可逆的零点。盒子边界上的导数通过延拓定义。
+
+\paragraph{\both{Bounded counts and negligible bad phases.}{有界计数与可忽略的坏相位。}}
+令 $N_D(\alpha)$ 只计正则原像。对 $D$ 附近紧球内的 $D'$，计数一致有界。事实上，在有限多个有界坐标图内，相关数据是全局次解析的。定义函数只用到解析函数的有界限制，包括紧区间上的正余弦，以及多项式等式与不等式。环面代表元只需有限种平移。因此，含参数 $(D',\alpha)$ 的正则根集合在限制解析结构中可定义。由可逆性，每个纤维都是离散的。连通分支的一致有限性给出共同上界 \cite[定理 3.12]{Coste}，\cite[推论 1.8.12]{Val}。即使还存在连续族的其他根，上述论证仍适用于正则根。
+
+对固定的 $D$，由 Sard 定理略去 $\Psi_D$ 的临界值。另略去由同一公式给出的两类像，即 $(\overline{\cZ}\setminus\cZ)\times\overline U$ 的像和 $\overline{\cZ}$ 与 $U$ 各边界面之积的像。前沿集 $\overline{\cZ}\setminus\cZ$ 的维数严格小于 $q-r$ \cite[定理 3.22]{Coste}。上述边界像的维数均小于 $q$，经有限光滑分解可知测度为零。在例外集外，$\overline{\cZ}\times\overline U$ 中的所有极限原像都位于内部且正则。由紧性和隐函数定理，计数在 $(D,\alpha)$ 处对两种变量联合局部恒定。确切地说，每个原像都在其邻域内唯一延续。若还存在额外原像序列，则可在这些邻域外取到收敛子列，产生矛盾。
+
+\paragraph{\both{The Jacobian.}{雅可比行列式。}}
+在 $z=(\phi,v)\in\cZ$ 处，将一组标准正交切基投影到相位坐标，得到 $q\times(q-r)$ 矩阵 $H_z$。在外幂空间上定义 $l_z$ 如下
+\begin{equation}\label{l}
+ l_z(x_1\wedge\cdots\wedge x_r)
+ =\det[H_z,-\cJ x_1,\ldots,-\cJ x_r].
+\end{equation}
+其绝对值与基无关。$\Psi_D$ 的雅可比行列式绝对值为 $|l_z(\vD)|$。在环面上取归一化 Haar 测度 $\dd\alpha$，切空间用通常的欧氏体积。由局部换元得
+\begin{equation}\label{M}
+ \int N_D(\alpha)\dd\alpha=|U|\,\cM(\vD),\qquad
+ \cM(P)=\frac1{(2\pi)^q}\int_{\cZ}|l_z(P)|\dd\HH^{q-r}(z).
+\end{equation}
+可将正则部分分成可数多个可测片，使映射在各片上单射。临界集的雅可比行列式为零，各盒面的体积为零。对每个坐标外积，取相应的 $D$ 应用计数上界，得到积分有限。由此对所有 $P$ 得到有限性、连续性、绝对齐次性及次可加性。
+
+\paragraph{\both{Strict positivity.}{严格正性。}}
+在命题 \ref{trans} 给出的点，取 $\phi_i=\theta_{a_i}(y_i)$ 和 $v=0$。由于单个 $DB_{\phi_i}$ 可逆，$dF$ 满射。我们断言 $l_z$ 是 \eqref{func} 的非零常数倍。在整个 $(\phi,v)$ 空间内，先给切基追加 $r$ 个向量 $(-\cJ x_j,0)$，再追加权重参数的 $d$ 个坐标向量。沿最后 $d$ 列展开得到 \eqref{l}。也可以模 $\ker dF$ 后取行列式，除一个固定非零常数因子外，同一表达式等于
+\[
+ \det[-V_*x_1,\ldots,-V_*x_r,W].
+\]
+常数固定是因为 $dF$ 给出了该商空间与 $\R^h$ 的同构。由线性性，上述关系延至任意 $P$。对每个非零 $P$，命题给出某个 $z$ 使 $|l_z(P)|>0$，由连续性，在一片相对开集上仍严格为正。故 \eqref{M} 中积分严格为正。
+
+\paragraph{\both{Averaging.}{取平均。}}
+由 \eqref{step} 及等分布的几何和判据 \cite{KN}，当 $k$ 个整数分别遍历区间时，基准相位 $((b_i+\ell m_i)\Omega)_i$ 在 $\T^q$ 上按 Haar 测度等分布。附加首坐标 $D_N$ 后，经验测度弱收敛到 $D$ 处的点质量与 Haar 测度的乘积。有界性及已证的几乎处处联合连续性给出计数函数积分的收敛。非正或重合时刻只能出现在 $m_i=O(1)$ 或 $m_i-m_j=O(1)$ 时，涉及 $O(N^{k-1})$ 个盒子。这就证明了 \eqref{asymp}。
+\end{proof}
+
+\section{例外时钟}\label{clock}
+考虑刻度为 $0,\alpha,2\alpha,\ldots$ 的时钟，允许任意正权重。若存在至多用 $h$ 个刻度的精确均匀解，就称该步长为例外步长。此定义不要求正则性。
+
+\begin{theorem}\label{exceptions}
+在 \eqref{hyp} 下，几乎所有 $\alpha>0$ 的精确均匀解所需最少刻度数都是 $h+1$。例外步长构成 $(0,\infty)$ 的可数稠密子集。即使要求有正则的 $h$ 刻度解、所有刻度均正且权重任意接近给定的正概率向量，相应步长仍然稠密。对素数阶简单环，每个例外步长都是超越数。
+
+更精确地，取 $k=h$、$d=h-1$、$L=[e_i-e_h]_{i<h}$，并按定理 \ref{density} 指定 $V$。取 $0<s_1<\cdots<s_h$，使 $h^2$ 个数 $s_i\Omega_j$ 在有理数域上整体线性无关。取整数 $m_i(N)$ 满足 $m_i(N)/N\to s_i$。对任意满足 $\inf I>0$ 的有界区间 $I$，在刻度 $\alpha m_i(N)$ 下，$(\alpha,v)\in I\times V$ 内的正则解数为
+\begin{equation}\label{ticks}
+ |I|\,\cM(s)\,N+o(N).
+\end{equation}
+这里 $\bigwedge^1\R^h=\R^h$。对于该刻度向量，这些解分别给出不同步长。
+\end{theorem}
+\begin{proof}
+固定 $h$ 个不同的非负整数指标 $m_i$，考虑 $\Delta(\alpha)=\det[S(m_1\alpha),\ldots,S(m_h\alpha)]$。这些偶解析函数芽 $S_r$ 线性无关，因为任何关系都会延至所有时间，并由稠密性延至整个环面，与 $B$ 的像含开集矛盾。对 Taylor 系数消元，可作固定可逆行变换，使各行首个非零项的次数互异，记为 $0=2a_1<\cdots<2a_h$。由 $S(0)=\mathbf1$ 知最小次数为零。变换后行列式在 $2\sum a_r$ 次处的系数是下式的非零常数倍
+\[
+ \det[(m_i^2)^{a_r}]_{r,i}.
+\]
+这一广义 Vandermonde 行列式非零。在正半轴上，含 $j$ 个非零单项式的非零多项式至多有 $j-1$ 个不同正根，只需除去最低次幂，求导并归纳使用 Rolle 定理。若有零指标，先沿其列展开。因此 $\Delta$ 的零点孤立。更短的解可通过补加未使用的刻度扩充为奇异列组，所以只需取可数并。在 \eqref{step} 的至多可数个共振参数以外，定理 \ref{rank} 提供了 $h+1$ 刻度解。对素数阶简单环，由第一篇 \cite{Main} 的代数时刻定理排除全部正代数例外步长，包括使用零刻度的情形。
+
+为证 \eqref{ticks}，先由 \eqref{hyp} 知除去可数个真超平面即可取到所需的 $s$。在至多可数个数以外取 $\tau>0$，使 $1$ 与所有 $\tau s_i\Omega_j/(2\pi)$ 在有理数域上线性无关。从 $\inf I$ 起把 $I$ 分为长度为 $\tau/N$ 的半开区间及可能的余段。在每个完整区间内用局部参数 $u\in[0,1)$，此时 $D_N=\tau m(N)/N\to\tau s$。相继的基准相位构成增量为 $\cJ D_N$ 的等差序列。对 $\T^{h^2}$ 的任意固定非零整数特征，几何和的公比趋于非一的数，故归一化和对初始点一致趋于零。证明 \eqref{M} 所用的联合连续性和有界性论证同样适用于这些经验测度。余段和端点约定至多影响 $O(1)$ 个解。乘以 $|I|N/\tau+O(1)$，再利用 $\cM$ 的齐次性即得 \eqref{ticks}。
+
+在正则解处，$h-1$ 个权重列线性无关，故权重唯一。事实上，把响应矩阵最后一列换成依该组固定权重计算的平均值，其他列换成原列与原最后一列之差。这一列变换可逆。因平均值本身为零，在解处对行列式求导时只有平均值的导数留存。因此在解处，正则性等价于 $\Delta$ 的单零点。由 $\cM(s)>0$ 得稠密性。
+\end{proof}
+
+\begin{corollary}\label{origin}
+固定素数阶简单环和正代数步长 $\ell$。对刻度 $b+\ell m$（$m$ 为非负整数），允许至多 $h$ 个原子的正起点 $b$ 构成可数稠密集。所有这些起点都是超越数。其他每个正起点的最少原子数为 $h+1$。
+\end{corollary}
+\begin{proof}
+为证稠密性，在定理 \ref{rank} 中取 $D=\mathbf1$、$k=h$ 并允许全部权重变化。固定网格的情形给出上界。为证可数性，使用简单环的显式公式，记 $\sigma_r=\sin(\pi r/n)$，
+\begin{equation}\label{sine}
+ S_r(t)=\frac{1+2\sum_{l=1}^h\cos(4\sigma_r\sigma_l t)}{n}.
+\end{equation}
+在 \eqref{B} 中对两个余弦特征值作差，再利用 $2j+r$ 遍历模奇数 $n$ 的剩余类即可。模 $n$ 化简只可能改变余弦内部正弦的符号。固定互异指标后，各行的最高正频率 $g_r=4\sigma_r\sigma_h$ 随 $r$ 严格递增。行列式中 $\exp(\ii b\sum g_r)$ 的系数乘以 $n^h$ 为 $\det[\exp(\ii \ell m_i g_r)]_{r,i}$。在它的展开式中，由严格重排不等式，最大的和 $\sum_r m_{\pi(r)}g_r$ 仅出现一次。所有指数都是代数数，合并相同指数后由 Lindemann--Weierstrass 定理 \cite{Baker} 知该系数非零。关于 $b$ 的行列式只有孤立零点。第一篇 \cite{Main} 排除了代数起点。
+\end{proof}
+
+上述例外步长计数没有分类共振时钟，也没有排除在同一步长下用另一组刻度获得更少点的解。稠密性证明未估计首次成功所需的区间长度。
+
+\section{可达分布的边界}\label{boundary}
+本节允许任意奇偶性的 $n\ge3$，只考虑简单环。记 $\unit=(1/n,\ldots,1/n)$、$f(t)=p(t)-\unit$，在零和子空间上令 $\norm{x}_{\tv}=\frac12\sum_j|x_j|$。写成
+\[
+ K(H)=\conv\{f(t):0\le t\le H\},\quad
+ e_n(H)=\min_{x\in K(H)}\norm{x}_{\tv},\quad
+ T=T_n=\min\{H:e_n(H)=0\}.
+\]
+该凸包是紧的，恰由区间内所有 Borel 分布所给的误差向量组成。由第一篇 \cite{Main} 知存在有限可行截止时间。把时间缩放到固定区间可知 $e_n$ 连续，故 $T$ 存在且 $T>0$。以 $\cP_*$ 表示 $[0,T]$ 上精确均匀的全部时间分布。
+
+\begin{prop}\label{finite}
+$\cP_*$ 中所有分布均支撑在同一个有限集内，且
+\[
+ w_*=\min_{\mu\in\cP_*}\mu(\{T\})>0 .
+\]
+其中存在使用至多 $\lfloor n/2\rfloor$ 个时刻的分布。
+\end{prop}
+\begin{proof}
+令 $H_0$ 为零和且反射对称的子空间，维数 $a=\lfloor n/2\rfloor$。在独立位置坐标 $1,\ldots,a$ 中，$p_j(t)$ 的首项为 $b_jt^{2j}$，其中 $b_j>0$。这是因为矩阵指数中第一个非零贡献来自长度为 $j$ 的最短路径，所有最短路径的相位相同。因此在任意正长度区间上 $1,p_1,\ldots,p_a$ 线性无关，故 $K(T)$ 的仿射包为 $H_0$。若 $0$ 是相对内点，通过表示一个小交叉多胞体的顶点可从曲线上取有限个点，使其凸包仍以 $0$ 为相对内点。由支撑函数的连续性，将最后时刻略向左移仍保留此性质，与最早性矛盾。
+
+取一个在 $H_0$ 上非零的支撑泛函，使 $a_0\cdot f(t)\ge0$ 在 $[0,T]$ 上成立。此解析函数不恒为零，在该区间上的零点构成有限集。期望为零迫使每个精确分布都集中在此集合上。由最早性，每个精确分布均须在 $T$ 赋予正质量。其权重组成紧多胞体，因此最小值为正。最后在支撑超平面内使用 Carathéodory 定理。
+\end{proof}
+
+\subsection{无需唯一性的误差导数}
+对 $a\in\R^n$，记 $\operatorname{osc}a=\max_j a_j-\min_j a_j$。令
+\[
+ \cD=\{a:\textstyle\sum a_j=0,\ \operatorname{osc}a\le1\},\qquad
+ \cD_*=\{a\in\cD:a\cdot f(t)\ge0\text{ \both{for}{对} }0\le t\le T\both{}{\text{ 成立}}\}.
+\]
+虽然 $f$ 对称，这里保留全部位置坐标。下面应用扰动分析的鞍点方法 \cite{BS}。为明确归一化与端点的作用，我们给出证明。
+
+\begin{theorem}\label{variation}
+设 $f_\delta=f+\delta g+o(\delta)$ 在 $[0,T]$ 上一致成立，各曲线连续且零和，$\delta\downarrow0$。在 $[0,T]$ 上的所有概率分布中，$f_\delta$ 的平均向量的最小总变差范数为
+\begin{equation}\label{saddle}
+ \delta\max_{a\in\cD_*}\min_{\mu\in\cP_*}
+  a\cdot\int g\dd\mu+o(\delta).
+\end{equation}
+系数中的两个极值可交换。特别地，当截止时间提前而目标不变时，
+\begin{equation}\label{rate}
+ e_n(T-\delta)=\rho_n\delta+o(\delta),\qquad
+ \rho_n=w_*\max_{a\in\cD_*}(-a\cdot p'(T)).
+\end{equation}
+对每个 $n$，等式左侧在充分小的正 $\delta$ 上有收敛的 Puiseux 展开。首项指数为不小于一的有理数，且等于一当且仅当某个支撑检验在终点有严格为负的导数。
+\end{theorem}
+\begin{proof}
+在零和向量上有 $\|x\|_{\tv}=\max_{a\in\cD} a\cdot x$，因为可在正坐标取一、其余取零后减去同一常数。将凸包与半径等于最优值的开范数球分离，得到对偶等式
+\[
+ e_\delta=\min_{\mu}\left\|\int f_\delta\dd\mu\right\|_{\tv}
+       =\max_{a\in\cD}\min_{0\le t\le T}a\cdot f_\delta(t).
+\]
+半径为零时可取 $a=0$。用任意两个单位坐标向量的差检验，便知对偶单位球确有上述振幅限制。代入任一精确分布得最优值为 $O(\delta)$。在子列上令原问题和对偶问题的最优解 $\mu_\delta,a_\delta$ 趋于 $\mu_0,a_0$，其中对测度使用弱紧性。一致收敛给出 $\mu_0\in\cP_*$、$a_0\in\cD_*$。对任意 $a\in\cD_*$ 和 $\mu\in\cP_*$，
+\[
+ a\cdot\int(f_\delta-f)\dd\mu_\delta
+ \ \le\ e_\delta\ \le\
+ a_\delta\cdot\int(f_\delta-f)\dd\mu .
+\]
+除以 $\delta$ 后取商的一个极限点。它至少为 $\max_{a\in\cD_*}a\cdot\int g\dd\mu_0$，至多为 $\min_{\mu\in\cP_*}a_0\cdot\int g\dd\mu$。把极限对代入两式可知必取等号，故每个极限点都给出 \eqref{saddle} 的系数。
+
+对截止时间提前，取 $f_\delta(t)=f((1-\delta/T)t)$，故 $g(t)=-tp'(t)/T$。任何精确分布赋予质量的点上，检验函数 $a\cdot f$ 均为零。它在内部零点的导数为零。零时刻有因子 $t$，终点 $T$ 的导数非正。所以仅剩 $\mu(\{T\})(-a\cdot p'(T))$，得到 \eqref{rate}。最后，目标值在 $\delta=0$ 附近全局次解析。事实上，有界时间区间上的解析位置函数是限制解析函数，Carathéodory 定理把最小化化为至多 $n$ 个节点的紧参数族，存在性和最优性均可用量词定义。应用一元 Puiseux 引理 \cite[命题 1.8.4]{Val}。由 $T$ 之前严格为正、$O(\delta)$ 估计和 $w_*>0$ 即得其余断言。
+\end{proof}
+
+例如同时作小扰动 $A\mapsto A+\delta R$，其中 $R$ 为实对称循环矩阵，由矩阵可交换知 $g_j(t)$ 新增一项 $2\operatorname{Re}(\overline{U_{j0}}\ii t(RU)_{j0})$，$U=\exp(\ii tA)$。由幺正性，这一项的坐标和为零，展开在紧区间上一致成立。取 $R=A/T$，扰动恰好抵消截止时间提前 $\delta$ 带来的一阶损失，符合跳跃强度缩放。本检验涉及固定阶下的无量纲扰动。
+
+在偶数阶中，可用四环直接检验 \eqref{rate}。因四环是两条边的笛卡尔积，有 $p_0=\cos^4t$、$p_{\pm1}=\sin^2t\cos^2t$、$p_2=\sin^4t$。直到 $\pi/4$ 为止，只有 $p_0$ 可超过 $1/4$，而它严格递减。因此 $e_4(H)=\cos^4 H-1/4$ 对 $0\le H\le\pi/4$ 成立，$T_4=\pi/4$ 且 $\rho_4=1$。
+
+\section{奇环上的精确证书}\label{contacts}
+回到 $n=2h+1$ 的简单奇环，不再假设谱隙独立或阶无平方因子。使用 \eqref{sine}，令
+\begin{equation}\label{ks}
+ k=\lfloor h/2\rfloor+1=k_*,\qquad s=h+1-k.
+\end{equation}
+使用 $k$ 个严格递增的时刻。当 $k=s+1$ 时固定 $t_1=0$，否则全为正。最后 $s$ 个时刻为正变量。其余变量为 $w_1,\ldots,w_{k-1}$，其中 $w_k=1-\sum_{i<k}w_i$。向量 $x$ 先列可变时刻，再列这些权重。定义
+\begin{equation}\label{root}
+ F_0(x)=\sum_i w_i S(t_i),\qquad J=F_0'(x),\qquad z_i=t_i^2.
+\end{equation}
+共有 $h$ 个变量和 $h$ 个方程。由雅可比矩阵同时提取验根和最早性两种证书的办法已见 Patel 对八点路径图的研究 \cite[第 2--3 页]{Patel}。该文用转置方程构造具有指定零点的非负检验，并用导数符号验证最优性和唯一性。这里针对环图消去归一化方程，在平方时间中分解检验函数，进一步研究附近目标、误差和时钟扰动。
+
+在权重为正且 $J$ 可逆的根处，令
+\begin{equation}\label{dual}
+ T=t_k,\qquad c=-w_k J^{-\mathsf T}e_s,\qquad
+ G(z)=c^{\mathsf T}S(\sqrt z).
+\end{equation}
+这里 $e_s$ 选出最后一个时刻，由偶性 $G$ 可延拓为 $z$ 的整函数。权重列给出 $c^{\mathsf T}(S(t_i)-S(T))=0$。取平均可得所有 $i$ 均有 $G(z_i)=0$。时间列说明内部接触点处 $G'(z_i)=0$，且 $2TG'(T^2)=-1$。
+
+\begin{theorem}\label{contactthm}
+假设 $G$ 在 $[0,T^2]$ 内除 $z_i$ 外严格为正，每个内部接触点都有 $G''(z_i)>0$，且使用零时刻时有 $G'(0)>0$。则 $T=T_n$，上述分布是 $[0,T_n]$ 内唯一的精确分布。对所有充分小的目标 $y$，最早分布唯一且具有相同形式。其参数和截止时间 $\tau(y)$ 是实解析的，且
+\begin{equation}\label{grad}
+ \nabla\tau(0)=-c/w_k.
+\end{equation}
+再假设
+\[
+ a_j=\sum_{r=1}^h c_r\cos(2\pi rj/n),\qquad 0\le j\le h,
+\]
+有唯一的最大值类 $i_+$ 和唯一的最小值类 $i_-$。以 $\nu_j$ 表示类 $\{\pm j\}$ 上的均匀概率，包括 $\nu_0=\delta_0$。对充分小的 $\epsilon\ge0$，允许总变差误差至多为 $\epsilon$ 的最早分布唯一，其平均行恰为
+\begin{equation}\label{transfer}
+ \unit+\epsilon(\nu_{i_+}-\nu_{i_-}).
+\end{equation}
+其截止时间 $T_n(\epsilon)$ 在零点有解析延拓。采用 \eqref{rate} 的记号，
+\begin{equation}\label{taylor}
+ \rho_n=\frac{w_k}{a_{i_+}-a_{i_-}},\qquad
+ T_n(\epsilon)=T_n-\frac{\epsilon}{\rho_n}+O(\epsilon^2),\qquad
+ e_n(T_n-\delta)=\rho_n\delta+O(\delta^2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+截止于 $T$ 或更早的任意精确分布都将非负检验函数 $G(t^2)$ 积分为零，故集中在所列接触点上。$i<k$ 的各列 $S(t_i)-S(T)$ 是 $J$ 的一部分，线性无关。因此权重唯一，最后一个权重为正。由此证明零目标下对所有 Borel 分布的最早性和唯一性。
+
+用解析隐函数定理解 $F_0(x(y))=y$。正性、顺序和可逆性仍保持。按 \eqref{dual} 在 $x(y)$ 处定义 $c(y)$，使用中心化检验函数
+\[
+ G_y(z)=c(y)^{\mathsf T}(S(\sqrt z)-y).
+\]
+同样的列恒等式给出所需的全部零点、内部导数零点和终点导数。在原接触点互不相交的小邻域内，一阶或二阶导数的严格符号保持不变，因此直到移动后的终点为止，这些邻域内只有指定零点，其余位置为正。剩余紧区间仍保持严格余量。对检验函数积分即得每个小目标下的全局最优性和唯一性。对 $x(y)$ 的最后时刻分量求导得到 \eqref{grad}。
+
+设 $y_\epsilon$ 为 \eqref{transfer} 的余弦坐标，即 $i_+,i_-$ 两类的余弦列之差乘以 $\epsilon$。在充分小的 $\epsilon$ 下，$c(y_\epsilon)$ 给出的极值类不变。在总变差球内的对称行中，$c(y_\epsilon)^{\mathsf T}y$ 的唯一最大点为 $y_\epsilon$。事实上，增减的概率质量相等且不超过 $\epsilon$，要在振幅界中取等号，一切改变都必须集中在这两个极值类上。充分小的 $\epsilon$ 下可供转移的质量足够。另一方面，截止于 $\tau(y_\epsilon)$ 的任意可达行由中心化检验满足 $c(y_\epsilon)^{\mathsf T}(y-y_\epsilon)\ge0$。故交集为单点，且前述唯一性论证仍适用。由 \eqref{grad} 得到第一个展开。函数 $\epsilon\mapsto T_n(\epsilon)$ 在零点附近严格递减，且 $e_n(H)\le\epsilon$ 当且仅当 $H\ge T_n(\epsilon)$。反演得到第二个展开。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{../figures/heptagon.pdf}
+\caption{七环上，每根柱子叠加两个时刻对该点概率的加权贡献。右图中支撑检验在 $t_1$ 处有二重零点，在 $T_7$ 处穿过零。绘图区间略超出认证区间。}
+\label{fig7}
+\end{figure}
+
+\begin{theorem}[{\both{Finite, computer-assisted}{有限范围，计算机辅助}}]\label{tested}
+对每个奇数 $3\le n\le257$，第 \ref{proofdata} 节的数据均给出满足定理 \ref{contactthm} 全部假设的根。因此唯一的最早分布使用 $k_*$ 个时刻，且恰当 $n\equiv1\bmod4$ 时包括零。\texttt{data/deadlines.csv} 依次给出点数、$T_n$、$4T_n/n$、最小质量、两个极值类和 $\rho_n$。各非整数数值摘要的相对误差均小于 $10^{-18}$。
+\end{theorem}
+
+对全部这些阶数，包括合数阶，由可逆性和维数下界知，覆盖邻域的最小点数也是 $k_*$。若另有共同延迟要求，可取足够大的时间平移，使 $t\Omega$ 在其轨道闭包内回到零的附近。由紧性，这样的平移存在，例如可在一列间距趋于无穷的时刻中取相位收敛子列，再取差。残余相位偏移可作为同一隐函数定理中的小参数。原分布包含零时，此论证中平移后的第一个时刻保持固定。
+
+七环上首个时刻为 $0.900063172675446\ldots$，其质量为 $0.420092743029708\ldots$，且 $T_7=1.904578648202244\ldots$。略微提前时，应将质量从第 $3$ 类移至第 $2$ 类。257 环的最早分布有 65 个原子，$\rho_{257}$ 约为 $3.14\cdot10^{-41}$。我们没有得到 \eqref{taylor} 中 $\epsilon$ 适用范围的一致下界。
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{../figures/deadlines.pdf}
+\caption{定理 \ref{tested} 中的 128 个奇数阶。虚线是第三篇 \cite{Limit} 中缩放截止时间极限包围区间的中点。斜率图描绘固定阶的局部导数，图形本身不能证明指数衰减率。}
+\end{figure}
+
+\newpage
+\paragraph{\both{Two direct checks.}{两个直接检验。}}
+三环只有模态 $(1+2\cos(3t))/3$，故 $T_3=2\pi/9$。五环由 \eqref{sine} 得
+\[
+ S_1(t)-S_2(t)=\frac45\sin(5t/2)\sin(\sqrt5\,t/2).
+\]
+它在 $(0,2\pi/5)$ 上严格为正。在 $2\pi/5$ 处两模态都等于 $(4x^2-2x-1)/5<0$，其中 $x=\cos(\pi/\sqrt5)\in(0,1/2)$。在起点两者均为一。因此唯一最早解混合两个端点，且 $T_5=2\pi/5$。
+
+\begin{table}[htbp]
+\centering\small
+\caption{\both{Selected first deadlines and absolute left slopes, rounded for display. The ordered pair indicates the destination and source classes in \eqref{transfer}.}{部分最早截止时间和左导数的绝对值，显示值经舍入。有序对分别给出 \eqref{transfer} 的转入类和转出类。}}
+\label{shortlist}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $k$ & $T_n$ & $4T_n/n$ & $(i_+,i_-)$ & $\rho_n$\\
+\midrule
+ 3&1& 0.698131701&0.930842&$(0,1)$&$1.15470$\\
+ 5&2& 1.256637061&1.005310&$(1,2)$&$0.708998$\\
+ 7&2& 1.904578648&1.088331&$(2,3)$&$0.326183$\\
+ 9&3& 2.500850847&1.111489&$(3,4)$&$0.160739$\\
+15&4& 4.381334453&1.168356&$(6,5)$&$0.0157698$\\
+31&8& 9.366559494&1.208588&$(12,13)$&$4.37139\cdot10^{-5}$\\
+63&16&19.355617583&1.228928&$(28,27)$&$3.28692\cdot10^{-10}$\\
+127&32&39.345945081&1.239242&$(58,59)$&$1.92252\cdot10^{-20}$\\
+257&65&79.959181094&1.244501&$(121,120)$&$3.14368\cdot10^{-41}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{可复现的有限证明}\label{proofdata}
+下列路径均相对于 \archive{} 的 \texttt{Viren-S7-Cycles}。执行 \texttt{python3 verify.py sparse} 即可复验本文。检验采用精确整数或经 python-flint 调用的 Arb 包围球运算 \cite{Arb}。两套分别实现的检验共用算术库和输入表。普通浮点实验只用于给出初值或核对约定。
+
+\subsection{输入与其他时钟方程}
+三个 \texttt{data/odd-*.txt} 文件依次覆盖 $3$ 至 $161$、$163$ 至 $215$ 及 $217$ 至 $257$ 的奇数阶。每行先给 $n$，后给按 \eqref{root} 排列的 $h$ 个整数。把各整数除以 $2^{4n+144}$ 得中心 $\bar x$，取最大范数半径 $R=2^{-4n-96}$ 的闭立方体。立方体中的唯一根精确定义了参数。表中十进制数仅为摘要。
+
+对不超过 31 的十个奇素数，\texttt{data/clocks.txt} 各含另外三组正则解，每组使用 $k=h$ 个互异正时刻。在 $n$ 与类别之后，\texttt{step} 和 \texttt{shift} 各给出 $h$ 个整数指标。其余 $h$ 个整数使用相同的分母和半径。这两类的首变量分别是 $t_i=m_i\alpha$ 中的 $\alpha$ 和 $t_i=m_i+b$ 中的 $b$，其中 $0<b<1$。剩余变量为前 $h-1$ 个权重。\texttt{equal} 类没有整数指标，变量为时刻，$w_i=1/h$。各组都满足零均值方程。例如七环有步长 $0.978155041257348\ldots$，对应指标 $(1,2,4)$，以及起点 $0.377462150474829\ldots$，对应指标 $(0,1,2)$。这些例子未断言在相应时钟上最早。
+
+\subsection{压缩映射证明}
+各方程组均以 $F_0$ 记均值、$J(x)$ 记其导数。\texttt{code/contacts.py} 以 $6n+240$ 比特精度计算 \eqref{sine} 及其导数。顺序与符号检验覆盖整个立方体。对步长类取 $M=\max m_i$，其余取 $M=1$。矩阵无穷范数取诱导范数，即各行绝对值之和的最大值。在整个立方体上有
+\begin{equation}\label{var}
+ \|J(x)-J(\bar x)\|_\infty\le24 kM^2 R.
+\end{equation}
+事实上 $|S'_r|\le4$、$|S''_r|\le16$，权重绝对变化之和不超过 $2(k-1)R$。利用正性和权重和为一，每行时间列变化的绝对值之和不超过 $8(k-1)MR+16M^2R$。带刻度乘子的单个合并时间列也满足该界。$k-1$ 个权重列各自变化至多 $8MR$。这给出 \eqref{var}，固定权重时删去相应列即可。
+
+包围 $W=J(\bar x)^{-1}$ 及 $O=\|W\|_\infty$，并检验
+\[
+ q_0=24 kM^2 R O<1/4,\qquad \eta=\|W F_0(\bar x)\|_\infty<R/4.
+\]
+映射 $x\mapsto x-W F_0(x)$ 把立方体压缩到自身内部。由此验证立方体内根的存在性、唯一性及导数可逆性。对最早截止时间方程还检验了 $O<10^{41}$、$q_0<10^{-20}$ 和 $\eta/R<10^{-8}$。在真根 $x_*$ 处，
+\[
+ \|J(x_*)^{-1}-W\|_\infty\le \frac{q_0 O}{1-q_0}\le2q_0 O
+\]
+由逆矩阵的几何级数即得。对所需行的每个元素均用此完整范数界加宽区间，再按 \eqref{dual} 乘以包围的末权重并取负号。
+
+\subsection{连续区间上的符号}
+对 $l\ge1$，$G$ 中 $z^l$ 的系数为
+\begin{equation}\label{coefs}
+ \frac{(-4)^l}{(2l)!}
+ \left(\binom{2l}{l}+2\sum_{j=1}^{\lfloor l/n\rfloor}(-1)^j
+                   \binom{2l}{l-jn}\right)
+ \sum_{r=1}^h c_r\sigma_r^{2l}.
+\end{equation}
+常数项为 $\sum c_r$。在 \eqref{sine} 的余弦展开中，$\sin^{2l}(\pi m/n)$ 对剩余类 $m$ 的平均值等于括号内的量乘以 $4^{-l}$。只需展开 $(2-\omega^m-\omega^{-m})^l$，保留指数可被 $n$ 整除的项。由奇性得到 $(-1)^{jn}=(-1)^j$。
+
+截断到 $K=\lfloor5n/2\rfloor+48$ 次。令 $U$ 为包围的 $T^2$ 的正上界，$C\ge\sum_r|c_r|$，$P$ 为所得多项式。检验 $32U<(2K)^2$。对导数阶 $d=0,1,2$ 及 $0\le z\le U$，
+\begin{equation}\label{tail}
+ |(G-P)^{(d)}(z)|
+ \le 2 C (K+1)^2 \frac{(16U)^{K+1}}{(2K+2)!}U^{-d}
+ \le E ,
+\end{equation}
+其中 $E$ 把 $U^{-d}$ 换为 $1+U^{-1}+U^{-2}$。这是因为所有频率的绝对值至多为四，且从 $l=K+1$ 起，控制项 $l^2(16U)^l/(2l)!$ 的相邻比至多为 $16U/(2K)^2<1/2$。
+
+在相邻真接触点 $z_i$ 的中点处分割 $[0,T^2]$。在 $z_i$ 附近使用变量 $u=z-z_i$。内部接触点取 $m=2$，端点接触取 $m=1$。删去 $P(z_i+u)$ 的前 $m$ 个系数，把其余幂次降低 $m$，在 $T^2$ 处再乘以 $-1$，其他处取正号。所得多项式对相应带符号的 $G(z_i+u)/u^m$ 的误差至多为 $E$，包括可去点的值。理由是 \eqref{dual} 已保证 $G$ 具有所需的消失阶。在真接触点对 $G-P$ 使用带余项的 Taylor 公式，先消去低于 $m$ 次的项再作除法。无需 $|u|$ 的正下界。
+
+以上多项式用包含接触点的区间计算，并包围全部可能的相邻半间距。若某片下界未超过 $E$，则继续二分。128 个实例全部通过，共接受 $14\,883$ 个子区间。扣除误差后的最小记录下界超过 $10^{-18}$。这证明了接触点以外的正性和接触处所需的严格导数符号。直接用球运算比较，区分两个极值类。程序还用相应包围值核对 CSV 各摘要，严格比较采用单侧界。
+
+\subsection{位置坐标下的独立复验}
+第二套程序 \texttt{tests/site\_certificates.py} 独立读取整数数据，运算精度设为 $6n+288$ 比特。程序直接由 $\exp(2\ii t\cos(2\pi j/n))$ 计算振幅及其导数，使用 $1\le j\le h$ 的 $V_j(t)=np_j(t)-1$。由对称和归一化，这些坐标独立，通过可逆矩阵 $2\cos(2\pi jr/n)$ 与 $S$ 联系。可逆性来自 Fourier 反演，因为对称零和向量若在零点外消失，则处处消失。
+
+令 $B_0$ 为整个立方体内位置方程雅可比矩阵的区间包围，$P_0$ 为中心处逆矩阵包围的中点。记对应均值为 $F_{\rm site}$，检验
+\[
+ \|I-P_0 B_0\|_\infty<1/2,\qquad
+ \|P_0F_{\rm site}(\bar x)\|_\infty<R/3.
+\]
+这两个条件独立于 \eqref{var} 给出可逆性和压缩性。位置坐标下的对偶向量 $y_0$ 经 $P_0$ 预处理解转置方程，右端为 $-w_ke_s$。具体包围式是 $P_0^{\mathsf T}(P_0B_0)^{-\mathsf T}(-w_ke_s)$。因非零类各有两个位置，位置检验值 $0,ny_{0,1}/2,\ldots,ny_{0,h}/2$ 与先前的 $a_j$ 只差同一个常数。这独立核对了极值类、斜率和终点时间。
+
+这次用幂和计算 Taylor 系数。令 $\beta_j=2-2\cos(2\pi j/n)$ 且 $c_r=2\sum_{j=1}^h y_{0,j}\cos(2\pi jr/n)$，则 $l\ge1$ 的系数为
+\[
+ \frac{2(-1)^l}{n(2l)!}
+ \left(\sum_{j=1}^h\beta_j^l\right)\left(\sum_{r=1}^h c_r\beta_r^l\right).
+\]
+采用 $K=3n+40$、向外舍入的 $U=(T+1)^2>1$ 和将 $U^{-d}$ 换为二的 \eqref{tail}，并重新核验比值条件。在 $z$ 坐标中取 $[t_i-1/32,t_i+1/32]$ 非负部分的像。程序检验它们互不相交。在内部接触点邻域检验 $G''>0$，若零点有接触就在其邻域检验 $G'>0$，在终点邻域检验 $G'<0$，并在直到终点邻域为止的剩余间隙上检验 $G>0$。这里使用平移后的多项式和二分，保留接触因子。结果共在 $239\,249$ 个子区间上通过。这就完成了定理 \ref{tested} 的有限证明和 30 个时钟例子的单独验根。
+
+\subsection{计算代价、发现方法及形式化范围}
+对单个阶数，按所用原子数计算，直接求响应和稠密线性代数运算需要 $O(n^3)$ 次标量运算。系数计算除可用递推更新的整数二项式和阶乘外需 $O(nK)$ 次算术运算。按初等多项式平移算法，$k$ 次平移和 $M_0$ 次区间求值共需 $O(kK^2+M_0K)$ 次运算，第二套检查使用常数倍的 $k$ 次平移。工作存储可取 $O(n^2+K)$ 个标量再加细分栈。这些是算术运算次数，未给出未检验阶数的比特复杂度或细分次数上界。
+
+可选程序 \texttt{code/contact\_search.py} 从小环的粗略初值出发，在同一个模四剩余类内按靠近的端点对齐，外推时间和权重的对数，再提高精度作 Newton 迭代。时钟例子先由线性规划寻找一个单纯形，再删去一个原子，解方程数与变量数相同的系统，使参数移向某个面。等权情形采用多组初值。发现过程均为启发式，证书可独立验证。\texttt{tests/sparse\_checks.py} 中的独立测试包括用直接矩阵指数检验 \eqref{taylor} 中的导数、扰动证书以检查错误拒绝机制，以及 23 个点上的降秩实验。
+
+第 \ref{noise} 节的附加诊断直接对角化邻接矩阵，对两种均值为零的抖动分布作差分。另用 Bessel 级数检验角度求和的余项。
+
+在 Lean 形式化中，\texttt{Chirp.lean} 验证了归一化之前的群自相关、其导数以及 \eqref{der} 中因子在素数阶时非零。\texttt{Contact.lean} 内的 \texttt{certified\_horizon} 从实际矩阵混合条件出发，在非负性、接触点定位、接触集上的仿射插值以及存在带终点质量的精确分布等前提下，推出截止时间下界和唯一性。对有限集，权重列独立由线性代数保证所需插值。\texttt{Rigidity.lean} 中的 \texttt{chirp\_rigidity\_iff} 证明了对任意奇数阶及单位 $a$，固定零频角后，二次相位处在偶角度方向上的微分核平凡当且仅当阶无平方因子。它只要求正代表元的自相关导数为零。对 $C_3$ 和 $C_5$，\texttt{SmallOdd.lean} 从矩阵定义证明了最早时间的闭式和 Borel 分布的唯一性，无需区间计算输入。横截性及较大实例的区间运算尚未形式化。全部范围见验证记录。
+
+\section{含有界时间抖动的观测时钟}\label{noise}
+设实验者选定名义时刻 $s$，实际观测时刻为 $s+\eta X$。其中 $X$ 独立于 $s$，均值为零、方差为 $v$，本质下确界为 $-1$，本质上确界为 $1$。其分布固定且已知，$\eta\ge0$。要求 $s\ge\eta$，保证实际时间非负。若名义时间分布的上端点为 $L$，则由独立性，实际的上端点为 $L+\eta$。我们将抖动纳入期望，在精确均匀的分布中最小化名义上端点。这里的不确定性来自经典的观测时钟，观测前演化仍然幺正。
+
+\begin{theorem}\label{jitterthm}
+采用定理 \ref{contactthm} 的根与接触条件，无需假设位置极值类唯一。令 $H(t)=G(t^2)$，并记
+\begin{equation}\label{noiseparams}
+ \kappa_n=\frac{\sum_i w_i H''(t_i)}{2w_k},\qquad
+ \zeta_n=\frac{\ind_{\{t_1=0\}} w_1 H''(0)}{2w_k}.
+\end{equation}
+对充分小的 $\eta\ge0$，最优名义分布唯一，使用 $k$ 个时刻，其参数在零点附近解析。最后时刻为
+\begin{equation}\label{noiseexp}
+ L(\eta)=T_n+(\zeta_n+v\kappa_n)\eta^2+O(\eta^3).
+\end{equation}
+若 $X$ 的分布对称，余项为 $O(\eta^4)$。对所有奇数 $3\le n\le257$，均有 $\kappa_n>0$，且等概率取 $\pm1$ 时的修正量满足
+\begin{equation}\label{res}
+ R_n=2T_n(\kappa_n+\zeta_n)-1,\qquad
+ \tfrac12\e^{-n/2}<(-1)^{h+1}R_n<2\e^{-2n/5}.
+\end{equation}
+式 \eqref{res} 中的符号和两侧不等式是有限范围的计算机辅助结论。
+\end{theorem}
+
+\begin{proof}
+在 \eqref{root} 中改用 $S_\eta(s)=\E S(s+\eta X)$。若 $t_1=0$，则把相应名义时刻固定为 $\eta$。由 \eqref{sine} 及 $X$ 的有界性，平均响应联合实解析。隐函数定理给出解析分支，导数可逆、权重为正、时刻两两分离。当 $k=1$ 时首末名义时刻相同。若原来不含零端点，首时刻仍严格大于 $\eta$。
+
+在此根处依相同的转置公式定义 $c_\eta$。检验函数 $H_\eta(s)=c_\eta^{\mathsf T}S_\eta(s)$ 在全部节点为零。正内部节点的一阶导数为零、二阶导数为正，且 $H_\eta'(L(\eta))=-1$。若原先首时刻为零，则 $H''(0)=2G'(0)>0$，且
+\[
+ H_\eta'(\eta)=c_\eta^{\mathsf T}\E S'(\eta(1+X))
+             =\eta H''(0)+O(\eta^2).
+\]
+在零点的固定小邻域内严格凸性仍成立，故在 $\eta$ 右侧立即获得所需正性。于是在 $[\eta,L(\eta)]$ 上可用定理 \ref{contactthm} 的间隙和端点论证，推出全局最早性及唯一性。
+
+固定自由参数时，因 $\E X=0$ 且 $S'(0)=0$，均值的一阶变化为零。因此所有自由参数在零点的导数均为零。均值中直接由抖动产生的二次项系数为
+\[
+ b=\tfrac12\left(v\sum_i w_i S''(t_i)+\ind_{\{t_1=0\}}w_1 S''(0)\right).
+\]
+第二项来自移动的下端点，因为 $\E(1+X)^2=1+v$。参数的二次项修正为 $-J^{-1}b$，由 \eqref{dual}，其中终点分量为 $c^{\mathsf T} b/w_k$。若 $X$ 对称，自由节点响应关于 $\eta$ 为偶函数，固定端点在期望中贡献的 $S(\eta(1+X))$ 也为偶函数。由解析分支的唯一性，余项为四阶。
+
+有限结论的数据见 \texttt{data/jitter.csv}，各列给出 $\kappa_n,\zeta_n,R_n$。第一套核验取第 \ref{proofdata} 节的多项式 $P$。记 $Q_j$ 为 $P(z_i+u)$ 的各次幂系数，使用
+\[
+ |H''(t_i)-(2Q_1+8z_i Q_2)|\le (2+4z_i)E
+\]
+该界由 \eqref{tail} 给出。第二套核验对位置振幅 $U=\exp(\ii tA)e_0$ 用 $U'=\ii AU$、$U''=-A^2U$ 求导。于是 $np_j-1$ 的二阶导数为 $2n(|U'_j|^2+\operatorname{Re}(\overline U_j U''_j))$。乘以位置对偶系数即独立包围同一曲率。两套程序均在舍入前用区间算术直接检验 \eqref{res}，并以 $10^{-18}$ 的相对容差核对全部非零小数。$\zeta_n$ 的精确零值用零标记。例如 $R_{257}\simeq-1.66974\cdot10^{-49}$。若用舍入后的摘要值作减一运算，将丢失该符号。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{../figures/jitter.pdf}
+\caption{左图把二次时间代价分为方差项和下端点项。$n=4j+3$ 时下端点项为零，未画出。右图使用单独认证的差值计算对数，颜色标出符号。仅凭图形无法确定极限。}
+\label{fig-jitter}
+\end{figure}
+
+\subsection{为何与径向平移比较}
+对每个奇数阶，即使没有正则证书，从 $[0,T]$ 上任一精确分布出发也能构造二值抖动下的误差界。把理想时间 $t$ 改为 $\sqrt{t^2+\eta^2}$，再独立地等概率加上 $\pm\eta$。名义上端点至多为 $\sqrt{T^2+\eta^2}$，其二次项系数为 $1/(2T)$。实际时间保持非负。对 $u>0$ 定义
+\begin{equation}\label{alias}
+ D_n(T,u)=64\frac{\exp(2u+4T\sinh u-2nu)}{1-\exp(-2nu)}.
+\end{equation}
+
+\begin{prop}\label{transport}
+对 $0\le\eta<1$，此方案的总变差误差至多为
+\begin{equation}\label{etaerr}
+ \frac{h\eta^2}{2}D_n(T,u)+\frac{\e^8\eta^4}{2(1-\eta^2)}.
+\end{equation}
+在具备定理 \ref{contactthm} 全部假设的最早截止时间处，
+\begin{equation}\label{noiseprod}
+ \rho_n |R_n|\le T_n h D_n(T_n,u).
+\end{equation}
+特别地，由第三篇 \cite{Limit} 的结果，取 $u=1$ 时右侧沿奇数阶为 $O(\exp(-0.53n))$。即便没有接触条件，取 $T=T_n$ 时 \eqref{etaerr} 中 $\eta^2$ 的系数也满足同样的渐近界。
+\end{prop}
+
+\begin{proof}
+设 $P$ 为偶的整函数，令
+\[
+ (\cT_\eta P)(t)=\tfrac12\left(P(\sqrt{t^2+\eta^2}+\eta)+P(\sqrt{t^2+\eta^2}-\eta)\right).
+\]
+此式对平方根为偶，故为 $\eta$ 的偶整函数。在 $t>0$ 处二次项系数为 $(P''(t)+P'(t)/t)/2$，连续延拓到零即为 $P''(0)$。位置概率的整延拓为 $p_j(z)=U_j(z)U_j(-z)$。由 Cauchy--Schwarz 不等式和 $\|A\|_2\le2$ 得 $\sum_j|p_j(z)|\le\exp(4|\operatorname{Im}z|)$。因实 $t$ 满足 $|\operatorname{Im}\sqrt{t^2+\eta^2}|\le|\eta|$，在复圆周 $|\eta|=1$ 上，$\cT_\eta p$ 各分量的模之和至多为 $\e^8$。向量 Cauchy 公式说明每一阶系数的模之和均不超过 $\e^8$。从四次开始对偶次幂余项求和并除以二，得到 \eqref{etaerr} 的第二项。
+
+记 $b_r=4\sigma_r$。由角度平均 \eqref{sine} 和 Bessel 生成函数 \cite{DLMF} 得
+\[
+ S_r(t)=J_0(b_rt)+2\sum_{q\ge1}J_{2qn}(b_rt).
+\]
+事实上，$\exp(\ii b_rt\sin\theta)$ 的实部仅有偶数指标，在 $\theta=\pi j/n$ 上取平均后只保留 $2n$ 的倍数。由幂级数或生成函数可知级数在紧集上正规收敛。由 Bessel 方程并在零点作连续延拓，
+\begin{equation}\label{radial}
+ \cR_r(t)=S_r''(t)+S_r'(t)/t+b_r^2 S_r(t)
+       =2\sum_{m\in 2n\N,\ m>0}\frac{m^2}{t^2}J_m(b_rt).
+\end{equation}
+连续两次使用 $2mJ_m(x)/x=J_{m-1}(x)+J_{m+1}(x)$，得 $(m/x)^2 J_m(x)$ 是 $J_{m-2},J_m,J_{m+2}$ 的正线性组合，系数之和为 $m^2/(m^2-1)<2$。在半径为 $\e^u$ 的圆周上用生成函数得 $|J_j(x)|\le\exp(-ju+x\sinh u)$，其中 $x\ge0$。由 $b_r\le4$ 和几何级数，整个区间内有 $|\cR_r(t)|\le D_n(T,u)$。
+
+对精确分布取平均后 $b_r^2 S_r$ 项消失。各模态的二次项系数绝对值至多为 $D_n(T,u)/2$。由 \eqref{inv} 得 \eqref{etaerr}。对最早分布，在 $t_i$ 处用系数 $c_r$ 和权重 $w_i$ 对 \eqref{radial} 求和。加权之前 $H'(t_i)/t_i$ 在内部为零，在零接触点为 $H''(0)$，在终点为 $-1/T_n$。故
+\[
+ \sum_{i,r}w_i c_r\cR_r(t_i)
+  =2w_k(\kappa_n+\zeta_n)-w_k/T_n=w_k R_n/T_n.
+\]
+在对 $a$ 作 Fourier 反演前先减去最大最小值的中点，得到 $|c_r|\le\max a_j-\min a_j$。结合 \eqref{taylor} 得 \eqref{noiseprod}。最后，由第三篇 \cite{Limit} 得最终有 $4T_n/n<5/4$，而 $2-(5/4)\sinh(1)>0.53$，有严格余量吸收多项式因子。由此得到所述指数界。乘积估计不能决定符号，除以 $\rho_n$ 也可能放大误差。我们没有将 \eqref{res} 外推至一般环长。
+\end{proof}
+
+\section{两种极小化留下的问题}
+在本文检验的奇数阶范围内，覆盖邻域所需的最少点数与最早分布的点数相同。是否对所有奇数阶都成立仍待证明。若沿本文的证书方法推广，需要控制许多项近乎抵消时对偶检验的符号。式 \eqref{rate} 中的斜率是否对所有阶均为正？它可以衰减多快？对没有截止时间的单个目标，维数计数和正则解密度都无法排除更少点的奇异表示。即使在素数环图上，这也是单独的问题。最后，对含平方因子的阶，哪些奇异的二次相位能用其他相位组合替代，本文的相位论证尚未回答。
+
+\clearpage
+\input{references-sparse}
+\end{document}

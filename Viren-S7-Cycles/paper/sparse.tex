@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\newif\ifcn\cnfalse
+\input{layout}
+\renewcommand{\preprintdate}{\both{16 December 2026}{2026 年 12 月 16 日}}
+\newcommand{\shorttitle}{Sparse laws and first deadlines}
+\newcommand{\ran}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\unit}{\mathsf u}
+\newcommand{\vD}{D^{\wedge}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\bY}{\overline Y}
+\begin{document}
+\front{Sparse random observation times on prime cycles and first deadlines on odd cycles}{Sparse random observation times on prime cycles\\[3pt]and first deadlines on odd cycles}
+\summary{%
+Consider a continuous-time quantum walk on a cycle. Which small mixtures of observation times give an exactly uniform position, and how early can one do this? For prime length $n=2h+1$, the sharp support size for covering a neighborhood of uniformity among symmetric laws is $\lceil(n+1)/4\rceil$. If the weights are prescribed, any $h$ positive weights summing to one suffice and the count is again sharp for neighborhood coverage. More generally we prove a rank criterion for arbitrary linear restrictions on timing and weights on certain squarefree circulants. At critical dimension the density of regular solutions is a norm on an exterior power. Along an arithmetic clock almost every step requires $h+1$ atoms, yet steps allowing $h$ are countable and dense. For all 128 odd lengths from 3 to 257 we certify the first continuous deadline, the unique achieving law among all Borel laws, and the initial change of optimal error under a shorter deadline. Two separate interval calculations check these finite assertions. We also compute the quadratic cost of bounded centered timing noise and construct an approximate rule under binary noise on every odd cycle.}
+{quantum walk, uniform average mixing, circulant, quadratic phase, quadrature, total variation}
+
+\section{Two costs of an exact readout}
+On the cycle $C_7$ a random choice of two times, approximately $0.90006$ and $1.90458$, with probabilities about $0.42009$ and $0.57991$, gives exact uniformity when the parameters take their exact values. The second time is the earliest possible deadline even if one allows infinitely many choices. Requiring both times to be algebraic changes the answer considerably. On any exact law supported on algebraic times, at least four distinct times are needed. These statements describe different ways of paying for an observation. The first part of this paper counts adjustable parameters. The second minimizes the end of the observation window. Their answers coincide in support size on the prime cycles covered by the finite deadline theorem, in a sense made precise below.
+
+\subsection{Experiment and coordinates}
+Let $n=2h+1\ge3$ and identify the vertices with $\Z/n\Z$. Let $A$ be a real symmetric circulant. The main example has entries one for differences $\pm1$ and zero elsewhere. Its eigenvalues in Fourier order are $\lambda_j=2\cos(2\pi j/n)$. In general write $\lambda_{-j}=\lambda_j$ and $\Omega_j=\lambda_j-\lambda_0$. We use even extension to all residues, with $\Omega_0=0$, and write $[j]\in\{0,\ldots,h\}$ for the representative up to sign.
+
+Start at one vertex, draw a nonnegative time $t$ independently from a Borel probability law, then measure position once. With hopping energy $J_0\ne0$ in the Hamiltonian $J_0 A$, $t=|J_0|t_{\rm lab}/\hbar$ is dimensionless. Either sign convention gives
+\[
+ p_j(t)=|(\exp(\ii tA))_{j0}|^2,\qquad \sum_j p_j(t)=1.
+\]
+Indeed, changing sign conjugates the amplitudes and the evolution is unitary. Translation gives the same displacement law from every starting site. The zero-frequency shift $\lambda_0$ changes only an overall phase. We average probabilities over copies, with no intermediate observation.
+
+Write $\T=\R/(2\pi\Z)$. For $\theta\in\T^h$ let $z_j=\exp(\ii\theta_{[j]})$ with $\theta_0=0$. Define
+\begin{equation}\label{B}
+ B_r(\theta)=\frac1n\sum_{j\bmod n} z_{j+r}\overline{z_j},
+ \qquad 1\le r\le h,\qquad S(t)=B(t\Omega).
+\end{equation}
+Substitution $j\mapsto-j-r$ proves reality. Squaring the finite Fourier sum for the amplitude and grouping by differences gives
+\begin{equation}\label{inv}
+ p_j(t)=\frac1n\left(1+2\sum_{r=1}^h S_r(t)\cos(2\pi rj/n)\right).
+\end{equation}
+A target $y=\E S(t)$ describes the averaged row by the same formula. All sufficiently small $y$ are valid symmetric probability targets. Exact uniform average mixing means $y=0$. Reflection symmetry restricts the attainable rows even when $t$ is arbitrary.
+
+\subsection{Prior work and scope}
+Baptista, Coutinho and Marques \cite{BCM} studied averages of mixing matrices against a chosen random variable. Viren \cite[Section 7]{V} asks which other graph families admit such uniform mixing. Our starting point was the specialization to cycles. Paper I \cite{Main} proves existence on every simple cycle and the sharp size $h+1$ on algebraic times for odd length. Paper III \cite{Limit} gives a limiting time scale for odd lengths. We use the algebraic support theorem to compare clocks, and the limit to interpret a plot. Neither enters the finite continuous deadline certificates. In the timing noise analysis we also use the upper bound on the limit to estimate a remainder at large lengths.
+
+Godsil, Mullin and Roy \cite{GMR} exclude instantaneous uniformity on prime cycles of length at least five. They use quadratic phases and simultaneous approximation to approach uniformity on prime cycles. Cao and Zhu \cite{CZ} study other lengths including prime squares. In phase coordinates the regularity of the prime quadratic point also follows from Benoist's transversality result for a Gaussian on the full projective torus \cite[Proposition A.2]{Ben}. We give the even-coordinate calculation to exhibit the velocities and the squarefree condition. Kang \cite{KS} obtains small mixtures for strongly regular graphs, including two times on $C_5$. We make no novelty claim for those cases or ingredients.
+
+Our contribution here is a method of combining phase branches with exact cancellation under restricted timing and weight changes. It yields a sharp threshold for covering a neighborhood, a positive counting formula and exceptional clock steps. Separately, a dual test certifies the first law and its local stability for a finite range that includes composite and nonsquarefree orders. In particular, if the only requirement is the single target $y=0$ with no time bound, our general support construction supplies an upper bound. The dimension lower bound below concerns neighborhood coverage.
+
+\section{How many parameters are needed?}
+In Sections 2--5 assume
+\begin{equation}\label{hyp}
+ n\ \text{\both{odd and squarefree}{为奇数且无平方因子}},\qquad
+ \Omega_1,\ldots,\Omega_h\ \text{\both{linearly independent over }{在 }}\Q\both{}{ \text{ 上线性无关}} .
+\end{equation}
+For a simple prime cycle the numbers $\lambda_j$ for $1\le j\le h$ are independent over $\Q$. A relation gives a rational polynomial in $\exp(2\pi\ii/n)$ of degree at most $n-1$ with zero constant term. The cyclotomic polynomial $1+\cdots+X^{n-1}$ forces it to vanish identically. As $\sum_{j=1}^h\lambda_j=-1$, the transformation to $\lambda_j-2$ has matrix $I+2\mathbf1\mathbf1^{\mathsf T}$ and is invertible. This proves \eqref{hyp}. A general real symmetric circulant can have arbitrary real gaps subject to the prescribed even extension, by Fourier inversion.
+
+Choose a positive step $\ell$ such that
+\begin{equation}\label{step}
+ 1,\ \ell\Omega_1/(2\pi),\ldots,\ell\Omega_h/(2\pi)
+ \quad\text{\both{are linearly independent over }{在 }}\Q\both{}{ \text{ 上线性无关}} .
+\end{equation}
+Only countably many positive steps are excluded. For simple prime cycles every positive algebraic step works, by the transcendence of $\pi$. With $k$ labelled atoms use
+\begin{equation}\label{control}
+ t=b+\ell m+Du,\qquad w=w^0+Lv,\qquad
+ F_m(u,v)=\sum_{i=1}^k w_i S(t_i).
+\end{equation}
+Here $b\in\R^k$ is fixed, $m_i$ are freely chosen nonnegative integers, $D\in\R^{k\times r}$ and $L\in\R^{k\times d}$ have full column rank, $\mathbf1^{\mathsf T}L=0$, and $w^0$ is a strictly positive probability vector. We allow $r=0$ or $d=0$. We work in arbitrarily small open boxes $U,V$ about $0$ for $u,v$, with positive weights throughout. Regularity means that the derivative in $(u,v)$ maps onto $\R^h$.
+
+\begin{theorem}\label{rank}
+If $r+d<h$, the union of attainable targets over all $m$ has Lebesgue measure zero. If $r+d\ge h$, some choice gives a regular solution at $y=0$ and realizes every target in a fixed neighborhood of zero. One can require each $m_i$ to belong to an independently specified block of sufficiently many consecutive nonnegative integers, with the $t_i$ positive and distinct. The block size and the neighborhood can be taken independent of the block positions.
+\end{theorem}
+
+\begin{corollary}\label{size}
+With unrestricted times and weights the least number of atoms for coverage of a neighborhood of zero is
+\[
+ k_*=\left\lceil\frac{h+1}2\right\rceil=\left\lceil\frac{n+1}4\right\rceil .
+\]
+With weights fixed in advance it is $h$, and any positive probability vector of that length works. With fixed grid times and free weights, condition \eqref{step} gives the sharp neighborhood size $h+1$ in atoms. These counts apply even with a prescribed delay.
+\end{corollary}
+\begin{proof}
+Take $(r,d)=(k,k-1),(k,0),(0,k-1)$ in order. For necessity even the unrestricted parameter spaces are countable unions of bounded pieces of the stated dimensions. Zero weights and coincident atoms only reduce the count needed to describe a law.
+\end{proof}
+
+For $C_3,C_5,C_7$ the unrestricted minimum even for the single target is $1,2,2$, respectively, by the construction and the exclusion of instantaneous mixing \cite{GMR} for the last two. At larger primes we leave the single-target lower bound open.
+
+\section{Combining several phase branches}\label{branch}
+\subsection{Quadratic phases and their velocities}
+Use $\omega=\exp(2\pi\ii/n)$. At $z_j=\omega^{aj^2}$, where $a$ is a unit modulo $n$, the ratio $z_{j+r}\overline z_j=\omega^{ar^2+2arj}$ sums to zero for $r\ne0$. For an even real perturbation $x$, set $\widehat x(l)=n^{-1}\sum_j x_j\omega^{jl}$. Differentiating \eqref{B} in the angles gives
+\begin{equation}\label{der}
+ (DB_a x)_r
+ =\ii(\omega^{-ar^2}-\omega^{ar^2})\widehat x(2ar)
+ =2\sin(2\pi ar^2/n)\widehat x(2ar).
+\end{equation}
+In the term with $x_{j+r}$ we changed variables to $j+r$. For squarefree odd $n$ no sine here vanishes, since $n\mid2ar^2$ would imply $n\mid r$. The nonconstant Fourier coefficients determine an even vector up to constants and $x_0=0$ fixes the constant. Multiplication by $2a$ permutes the nonzero classes up to sign. Thus $DB_a$ is invertible. At nonsquarefree odd order the same calculation gives a singular derivative for every such $a$. Indeed, take $r_0\ne0$ with $n\mid r_0^2$. The even vector $x_j=2\cos(2\pi(2ar_0)j/n)-2$ is nonzero and $x_0=0$. Its only possible nonconstant frequencies are $\pm2ar_0$, whose corresponding rows have vanishing sine factors.
+
+There is a common open ball $E$ about zero and real analytic inverse branches $\theta_a(y)$ through these phases. Put
+\begin{equation}\label{va}
+ v_a(y)=DB_{\theta_a(y)}\Omega,\qquad
+ \cV(y)=\Span\{v_a(y):a\in(\Z/n\Z)^\times\}.
+\end{equation}
+Conjugating gives $\theta_{-a}(y)=-\theta_a(y)$ and $v_{-a}(y)=-v_a(y)$. For a simple prime cycle $\widehat\Omega(l)$ at nonzero $l$ is the indicator of $[l]=1$. The vectors $v_a(0)$ then cover all coordinate axes. We shall only require two directions for general circulants.
+
+\begin{lemma}\label{twovel}
+Under \eqref{hyp}, $\dim\cV(0)\ge\min(h,2)$.
+\end{lemma}
+\begin{proof}
+All velocity columns are nonzero. Assume $h>1$ and rank one. Write $b_l=\widehat\Omega(l)$, using even indexing. Group nonzero indices by their additive order $m\mid n$, and write $\delta=n/m$. Choose an order on which some $b_l\ne0$. Restrict \eqref{der} to rows $r=\delta u$ for units $u$ modulo $m$, up to sign. Apart from a factor two, the entries are
+\[
+ \sin(2\pi a\delta u^2/m)b_{\delta(2au)}.
+\]
+Every unit modulo $m$ occurs as an $a$ by the Chinese remainder theorem. Each column on these rows is nonzero somewhere, and $\delta$ is a unit modulo $m$. Proportionality forces identical supports. Moving $a$ across the units shows that every $b_{\delta u}$ is nonzero.
+
+The product of the absolute entries over all columns is independent of $u$, since the sine and $b$ factors are separately permuted. Rank one now forces the absolute entries in each column to be constant down the rows. Substituting $l=2au$ gives
+\[
+ |b_{\delta l}|\cdot|\sin(2\pi\delta(4a)^{-1}l^2/m)|
+ \quad\text{\both{independent of}{与} }l\both{}{ \text{ 无关}} .
+\]
+Multiplying these equalities across $a$ shows that $|b_{\delta l}|$ is constant on this group. Consequently every unit satisfies $u^2\equiv\pm1\bmod m$, by comparing the absolute sines at $u$ and $1$ and using oddness. This leaves only $m=3,5$. Indeed a prime divisor $p\ge7$ allows a unit congruent to $2\bmod p$, and $2^2$ also rules out $m=15$.
+
+Fourier inversion with $\Omega_0=0$ gives $\Omega_j=\sum_{l=1}^h b_l(2\cos(2\pi jl/n)-2)$. Within each remaining group all the real $b_l$ are equal up to sign, so its contribution lies in a single real multiple of the corresponding real cyclotomic field. The total rational dimension is at most $1+2=3$. This excludes $n\ge9$. For $n=7$ neither order occurs. For $n=5$, $b_1=\pm b_2$ gives $\Omega_1=\Omega_2$ or $\Omega_1=-\Omega_2$, also impossible.
+\end{proof}
+
+\paragraph{\both{Why move off zero?}{为何要离开零点？}}
+On 23 sites allow all six jumps $\pm1,\pm3,\pm4$ with unit hopping. Set $M_{ra}=\ind_{\{[2ar]\in\{1,3,4\}\}}$ for $1\le r,a\le11$. Its determinant is $-69$. Permuting its rows by $2r\equiv\pm j^{-1}$ gives the coefficients of the new gaps in the simple prime gap basis, proving independence. Yet $\dim\cV(0)=10$. To verify this, work modulo $1+X+\cdots+X^{22}$ and form
+\[
+ A_{ra}=M_{ra}(X^{ar^2}-X^{-ar^2}),\qquad X^{23}=1.
+\]
+The determinant reduces to zero and the leading minor of size ten has reduced constant coefficient $-12$. Evaluation at $\omega$ proves the rank by irreducibility. The file \texttt{code/velocities.py} sums determinant terms by sets of used columns, appending one column with a sign given by new inversions, in $O(h2^h)$ ring operations. This example concerns the stated quadratic phases alone.
+
+\subsection{A transversality argument}
+Here generic on a small open ball means on an open dense set, obtained by requiring a nontrivial analytic minor to be nonzero. We may shrink $E$ at any time.
+
+\begin{lemma}\label{pair}
+Fix a branch $a$, a vector $z$ and a proper linear subspace $H\subset\R^h$. Generically $v_a(y)\notin H$. If $\operatorname{codim}H\ge2$, generically $y+z$ and $v_a(y)$ are independent modulo $H$.
+\end{lemma}
+\begin{proof}
+Choose a nonzero functional $f$ annihilating $H$. If $f(v_a(y))$ vanishes identically, the directional derivative of $f(B(\theta))$ along $\Omega$ vanishes on an open set and hence on the connected torus by analyticity. The orbit in direction $\Omega$ is dense by \eqref{hyp} and Kronecker's theorem \cite{KN}. Thus $f(B)$ is constant, impossible since the image contains $E$.
+
+In the second case choose independent annihilators $f,g$. If the projected pair were dependent everywhere, the two functions $f(B+z),g(B+z)$ would have zero Wronskian along $\Omega$ first on an open set and hence everywhere. On a dense orbit one of these analytic functions is nonzero on some interval. The quotient there is constant and analytic continuation gives a linear relation along the whole orbit. Continuity transfers it to the torus, again contradicting the open image.
+\end{proof}
+
+Assume first $r+d=h$ and fix any positive probability vector $w=w^0$. For a matrix $Y=[y_1\ \cdots\ y_k]$ with columns in $E$ and $Yw=0$ put $W=YL$. Write $e_1,\ldots,e_k$ for the coordinate basis. For choices of branches set
+\[
+ V_* e_i=w_i v_{a_i}(y_i).
+\]
+For $P=\sum_{|I|=r}p_I e_I\in\bigwedge^r\R^k$, with increasing indices in $e_I$, use the linear functional
+\begin{equation}\label{func}
+ \cL_{V_*,W}(P)=\sum_{|I|=r}p_I\det[(V_*)_I,\ W].
+\end{equation}
+For $r=0$ the empty wedge is the scalar one. At $P=\vD=D_1\wedge\cdots\wedge D_r$ formed from the columns of $D$, the value is $\det[V_*D,W]$.
+
+\begin{prop}\label{trans}
+For every nonzero $P$ there exist arbitrarily small $Y$ with $Yw=0$ and choices of $a_i$ such that $\cL_{V_*,W}(P)\ne0$.
+\end{prop}
+\begin{proof}
+We first show that generically for every $J\subseteq\{1,\ldots,k\}$ of size $j\le r$,
+\begin{equation}\label{gen}
+ \dim\left(\col W+\sum_{i\in J}\cV(y_i)\right)\ge d+j .
+\end{equation}
+The case $J=\varnothing$ includes the rank of $W$. Consider a proper $J$. Eliminate some $y_o$ with $o\notin J$ using the mean constraint. The remaining $k-1$ vectors can vary independently in a sufficiently small ball. The effective rows of $L$ are
+\[
+ \widetilde L_i=L_i-(w_i/w_o)L_o,\qquad i\ne o.
+\]
+These have rank $d$, since $\widetilde Lx=0$ would put $Lx$ in the span of $w$, transverse to the zero-sum subspace. Choose $d$ pivot rows forming a basis, and transform the columns of $W$ invertibly so that they are $y_i+z_i$ for pivot indices $i$. Here each $z_i$ depends only on the nonpivot vectors.
+
+First choose the nonpivot variables. For each such index in $J$, extend the current span by a velocity using Lemma~\ref{pair}. Set unused nonpivot variables to zero. Now process the pivots one at a time. For $i\notin J$, choose $y_i+z_i$ outside the current span. For $i\in J$, extend by both $y_i+z_i$ and a velocity using the pair assertion. At each step the required codimension is available since the total is $d+j\le h$. All choices can be made arbitrarily close to zero.
+
+If $J$ is the entire set, $r=k$ and $h=k+d$. Eliminate the last variable. If $k=1$ then $h=1$ and \eqref{der} suffices. Otherwise we need one additional direction from the first $k-1$ variables. If $k-1>d$, take the first nonpivot variable equal to zero and use two independent velocities there by Lemma~\ref{twovel}. Continue as above. If $k-1=d$, then $h=2k-1\ge3$ and the transformed columns of $W$ are exactly $y_1,\ldots,y_{k-1}$. Choose $y_1=\eta x$ where $x$ is outside the span of two independent velocities at zero. For small $\eta>0$ these two velocities at $y_1$ together with $y_1$ are independent, by continuity after division of the first vector $y_1$ by $\eta$. For the other pivots use the pair assertion. This proves the required rank for at least one choice for each $J$. Nonzero minors on the connected neighborhood in $Yw=0$ give the simultaneous generic statement.
+
+Choose $I$ with $p_I\ne0$ and pass to the quotient by $\col W$. By \eqref{gen} the families of velocities for $i\in I$ admit an independent choice of one vector each by Rado's theorem \cite{Rado}. For completeness, induct on the number of families. The empty and singleton cases are immediate. If a nonempty proper subfamily spans exactly its size, choose within it first and apply induction to the remaining families modulo that span. The dimension inequalities descend by taking unions with the tight subfamily. Otherwise choose any nonzero vector in one family and quotient by its line. Each remaining nonempty subfamily had at least one dimension to spare. This argument selects actual generators.
+
+Choose the remaining branches arbitrarily. Replace each branch independently by itself or its conjugate. This fixes $Y,W$ and multiplies each velocity by a sign $\sigma_i$. The coefficient of $\prod_{i\in I}\sigma_i$ in \eqref{func} is nonzero, as the weights are positive. The sign monomials are orthogonal on $\{\pm1\}^k$, hence some sign assignment gives a nonzero value.
+\end{proof}
+
+\begin{proof}[\both{Proof of Theorem \ref{rank}}{定理 \ref{rank} 的证明}]
+Images of $C^1$ maps from smaller dimension have measure zero by covering bounded compact pieces with cubes. The union of the choices of $m$ is countable. This also proves the lower assertion with arbitrary countably many base-time vectors.
+
+For sufficiency fix surplus parameters at zero so that $r+d=h$. Apply Proposition~\ref{trans} to $\vD\ne0$. Temporarily replace the base phases $(b_i+\ell m_i)\Omega$ in \eqref{control} by arbitrary $\phi_i\in\T^h$. At $\phi_i=\theta_{a_i}(y_i)$, $u=v=0$ the response is zero and the control derivative is $[V_*D,W]$, invertible. The implicit function theorem gives one open product of phase neighborhoods and one open ball of targets for which the controls lie in $U,V$ and the derivative stays invertible.
+
+By \eqref{step} the positive orbit of translation by $\ell\Omega$ is dense from every point. The inverse translates of each phase neighborhood cover the compact torus, so a bounded number of consecutive steps from any start suffices. Each block can supply as many well separated hits as any fixed finite number by subdivision and leaving gaps. Select the $m_i$ successively, avoiding the finitely many bounded ranges that might give nonpositive or overlapping time intervals for the bounded controls. This works even for identical blocks.
+\end{proof}
+
+\section{A density on the exterior power}\label{count}
+Keep $r+d=h$. The weights vary over an open bounded box $V$ containing zero in parameter space, with $w^0+L\overline V$ strictly positive. Use a bounded open or half-open box $U\subset\R^r$ of positive volume. A zero-dimensional box has volume one. We count labelled solutions, with distinct parameter choices counted separately. No quotient by permutations or choices of integer anchors is taken.
+
+\begin{theorem}\label{density}
+There is a norm $\cM$ on $\bigwedge^r\R^k$, depending on $B,\Omega,w^0,L,V$, with the following property. For $m_i\in\{0,\ldots,N-1\}$ and \eqref{step}, the number of regular solutions of $F_m(u,v)=0$ in $U\times V$, with distinct positive times, is
+\begin{equation}\label{asymp}
+ |U|\,\cM(\vD)\,N^k+o(N^k).
+\end{equation}
+The same leading term holds if $D$ is replaced by $D_N\to D$.
+\end{theorem}
+
+Mean counts of isolated zeros of quasiperiodic systems for fixed planes are studied by Soprunova \cite[Theorems 3.4 and 4.3]{Sop}. We supply the argument for the present discrete translates with varying planes. The additional assertion is strict positivity on the entire exterior power, including vectors that are not decomposable.
+
+\begin{proof}
+Write $q=kh$, $\phi=(\phi_1,\ldots,\phi_k)\in\T^q$, $\cJ x=(x_i\Omega)_i$, and
+\begin{align}
+ F(\phi,v)&=\sum_i (w^0+Lv)_i B(\phi_i),\nonumber\\
+ \cZ&=\{(\phi,v)\in\T^q\times V:F=0,\ \rank dF=h\}.\label{Z}
+\end{align}
+This is a smooth manifold of dimension $q-r$. Consider
+\[
+ \Psi_D:\cZ\times U\longrightarrow\T^q,\qquad
+ (\phi,v,u)\longmapsto \phi-\cJ Du.
+\]
+A preimage of a base phase $\alpha$ corresponds to a zero of $F(\alpha+\cJ Du,v)$. Regular zeros belong to \eqref{Z}. A vector in the kernel of $d\Psi_D$ has $\dot\phi=\cJ D\dot u$, and tangency says $dF(\cJ D\dot u,\dot v)=0$. Thus regular preimages are exactly the zeros with invertible control derivative. Derivatives at a box face are taken by extension.
+
+\paragraph{\both{Bounded counts and negligible bad phases.}{有界计数与可忽略的坏相位。}}
+Let $N_D(\alpha)$ count only regular preimages. For $D'$ in a compact ball around $D$ these counts are uniformly bounded. Indeed the data in finite bounded coordinate charts are globally subanalytic. The defining functions use only bounded restrictions of analytic functions, including sine and cosine on compact intervals, and polynomial equalities and inequalities. Torus representatives require finitely many translates. The sets of regular roots with parameters $(D',\alpha)$ are thus definable in the restricted analytic structure. Each fiber is discrete by invertibility. Uniform finiteness for connected components gives a common bound \cite[Theorem 3.12]{Coste}, \cite[Corollary 1.8.12]{Val}. This argument also counts regular roots when there is a continuum of other roots.
+
+For fixed $D$, discard the critical values of $\Psi_D$ by Sard's theorem. Also discard the images under the same formula of the frontier $\overline{\cZ}\setminus\cZ$ times $\overline U$, and $\overline{\cZ}$ times the faces of $U$. The frontier has dimension strictly below $q-r$ \cite[Theorem 3.22]{Coste}. Thus these images have dimension below $q$ and measure zero, by a finite smooth decomposition. Outside this exceptional set every limiting preimage in $\overline{\cZ}\times\overline U$ is interior and regular. Compactness and the implicit function theorem show joint local constancy of the count at $(D,\alpha)$. In detail each preimage persists uniquely in a neighborhood, and any additional sequence of preimages would have a convergent subsequence outside these neighborhoods, a contradiction.
+
+\paragraph{\both{The Jacobian.}{雅可比行列式。}}
+At $z=(\phi,v)\in\cZ$ project an orthonormal tangent basis to the phase coordinates, obtaining a $q\times(q-r)$ matrix $H_z$. Define $l_z$ on the exterior power by
+\begin{equation}\label{l}
+ l_z(x_1\wedge\cdots\wedge x_r)
+ =\det[H_z,-\cJ x_1,\ldots,-\cJ x_r].
+\end{equation}
+Its absolute value is basis independent. The absolute Jacobian of $\Psi_D$ is $|l_z(\vD)|$. With normalized Haar measure $\dd\alpha$ on the torus and ordinary Euclidean volume on tangents, local change of variables gives
+\begin{equation}\label{M}
+ \int N_D(\alpha)\dd\alpha=|U|\,\cM(\vD),\qquad
+ \cM(P)=\frac1{(2\pi)^q}\int_{\cZ}|l_z(P)|\dd\HH^{q-r}(z).
+\end{equation}
+One can partition the regular set into countably many measurable pieces on which the map is one-to-one. The critical set contributes zero Jacobian, and box faces have zero volume. Finiteness of the integral for every coordinate wedge follows from the count bound applied to the corresponding choice of $D$. This gives finiteness, continuity, absolute homogeneity and subadditivity for all $P$.
+
+\paragraph{\both{Strict positivity.}{严格正性。}}
+At a point of Proposition~\ref{trans} set $\phi_i=\theta_{a_i}(y_i)$ and $v=0$. The map $dF$ is onto because a single $DB_{\phi_i}$ is invertible. We claim that $l_z$ is a nonzero scalar multiple of \eqref{func}. In the full $(\phi,v)$ space append to the tangent basis first the $r$ vectors $(-\cJ x_j,0)$, then the $d$ coordinate vectors of the weight parameter. Expansion along the last $d$ columns gives \eqref{l}. Alternatively, taking the determinant in the quotient by $\ker dF$ identifies the same expression up to a fixed nonzero scalar with
+\[
+ \det[-V_*x_1,\ldots,-V_*x_r,W].
+\]
+The scalar is fixed because $dF$ identifies that quotient with $\R^h$. The identity extends by linearity to arbitrary $P$. For every nonzero $P$ the proposition gives $|l_z(P)|>0$ at some $z$, hence throughout a relatively open patch by continuity. This proves positivity in \eqref{M}.
+
+\paragraph{\both{Averaging.}{取平均。}}
+By \eqref{step} and the geometric sum criterion for equidistribution \cite{KN}, the base phases $((b_i+\ell m_i)\Omega)_i$ become Haar distributed on $\T^q$ as the $k$ integers range independently. The empirical measures with first coordinate $D_N$ converge weakly to the point mass at $D$ times Haar measure. Boundedness and the proved almost everywhere joint continuity give convergence of the integrals of the count. Nonpositive or colliding times can arise only for $m_i=O(1)$ or $m_i-m_j=O(1)$, hence in $O(N^{k-1})$ of the boxes. This proves \eqref{asymp}.
+\end{proof}
+
+\section{Exceptional clocks}\label{clock}
+Consider a clock with ticks $0,\alpha,2\alpha,\ldots$ and allow arbitrary positive weights. An exceptional step means that some exact law uses at most $h$ ticks. We do not require regularity in this definition.
+
+\begin{theorem}\label{exceptions}
+Under \eqref{hyp}, for almost every $\alpha>0$ the minimum number of ticks for uniformity is $h+1$. The exceptional steps form a countable dense subset of $(0,\infty)$. Even steps with a regular $h$-tick solution, using only positive ticks and weights arbitrarily close to a prescribed positive probability vector, are dense. For simple prime cycles every exceptional step is transcendental.
+
+More precisely set $k=h$, $d=h-1$, $L=[e_i-e_h]_{i<h}$ and prescribe $V$ as in Theorem~\ref{density}. Let $0<s_1<\cdots<s_h$ with all $h^2$ numbers $s_i\Omega_j$ jointly rationally independent, and choose integers $m_i(N)$ such that $m_i(N)/N\to s_i$. In any bounded interval $I$ with $\inf I>0$, the number of regular solutions in $(\alpha,v)\in I\times V$ at ticks $\alpha m_i(N)$ is
+\begin{equation}\label{ticks}
+ |I|\,\cM(s)\,N+o(N).
+\end{equation}
+Here $\bigwedge^1\R^h=\R^h$. Each such solution gives a distinct step for this tick vector.
+\end{theorem}
+\begin{proof}
+For a fixed list of $h$ distinct nonnegative integer indices $m_i$ consider $\Delta(\alpha)=\det[S(m_1\alpha),\ldots,S(m_h\alpha)]$. The analytic even germs $S_r$ are independent. Indeed a relation would persist for all time, extend to the torus by density and contradict the open image of $B$. By elimination on Taylor coefficients we can make a fixed invertible row transformation so that the first powers with nonzero coefficients have distinct degrees $0=2a_1<\cdots<2a_h$. The first degree is zero since $S(0)=\mathbf1$. The coefficient at degree $2\sum a_r$ in the transformed determinant is a nonzero multiple of
+\[
+ \det[(m_i^2)^{a_r}]_{r,i}.
+\]
+This generalized Vandermonde determinant is nonzero. On positive arguments a nonzero polynomial with $j$ nonzero monomials has at most $j-1$ distinct positive roots, by dividing out the lowest power, differentiating and using Rolle's theorem inductively. For a zero argument expand along its column first. Thus $\Delta$ has isolated zeros. Any shorter solution extends to a singular list by adding unused ticks, so a countable union suffices. Outside the countable resonances in \eqref{step}, Theorem~\ref{rank} supplies an $h+1$-tick law. For simple prime cycles the algebraic support theorem of \cite{Main} excludes all positive algebraic exceptional steps, including when tick zero is used.
+
+To prove \eqref{ticks}, the required $s$ exist outside a countable union of proper hyperplanes by \eqref{hyp}. Choose $\tau>0$ outside a countable set so that $1$ and all $\tau s_i\Omega_j/(2\pi)$ are rationally independent. Starting at $\inf I$, divide $I$ into half-open intervals of length $\tau/N$ and a possible remainder. On each full interval the local parameter $u\in[0,1)$ gives $D_N=\tau m(N)/N\to\tau s$. The successive base phases form a progression with increment $\cJ D_N$. For any fixed nonzero integer character of $\T^{h^2}$ the geometric sum ratio tends to a number different from one. Hence the normalized sum tends to zero, uniformly in the starting point. The joint continuity and boundedness argument for \eqref{M} applies to these empirical measures as well. The remainder and endpoint conventions cost $O(1)$ solutions. Multiplication by $|I|N/\tau+O(1)$ and homogeneity of $\cM$ give \eqref{ticks}.
+
+At a regular solution the $h-1$ weight columns are independent, giving unique weights. In fact replace the last column of the response matrix by its weighted mean using those fixed weights and the other columns by their differences from the last. The column change is invertible. Differentiation of the determinant at a zero leaves only the derivative of the mean, since the mean itself vanishes. Thus regularity is equivalent there to a simple zero of $\Delta$. Positivity of $\cM(s)$ proves density.
+\end{proof}
+
+\begin{corollary}\label{origin}
+Fix a simple prime cycle and a positive algebraic step $\ell$. For ticks $b+\ell m$ with $m\ge0$ an integer, the origins $b>0$ permitting at most $h$ atoms are countable and dense. All such origins are transcendental. At every other positive origin the minimum is $h+1$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{rank} with $D=\mathbf1$, $k=h$ and full weight variation for density, and its fixed-grid case for the upper bound. For countability we use the explicit simple cycle formula, with $\sigma_r=\sin(\pi r/n)$,
+\begin{equation}\label{sine}
+ S_r(t)=\frac{1+2\sum_{l=1}^h\cos(4\sigma_r\sigma_l t)}{n}.
+\end{equation}
+In \eqref{B} take the difference of the two cosine eigenvalues and permute $2j+r$ modulo the odd $n$. Reduction modulo $n$ can only flip the sign of the sine inside the cosine. For any fixed distinct indices the highest positive frequency in each row is $g_r=4\sigma_r\sigma_h$, strictly increasing with $r$. The coefficient of $\exp(\ii b\sum g_r)$ in the determinant, times $n^h$, is $\det[\exp(\ii \ell m_i g_r)]_{r,i}$. In its expansion the largest sum $\sum_r m_{\pi(r)}g_r$ occurs only once by strict rearrangement. All exponents are algebraic, so after collecting equal ones, Lindemann--Weierstrass \cite{Baker} gives a nonzero coefficient. The determinant in $b$ has isolated zeros. Algebraic origins are excluded by \cite{Main}.
+\end{proof}
+
+The exceptional-step count does not classify resonant clocks and does not exclude a smaller law on a different tick list at the same step. The density proof does not estimate the first block that works.
+
+\section{The boundary of the attainable rows}\label{boundary}
+For this section only let $n\ge3$ be \emph{either} parity and use the simple cycle. Put $\unit=(1/n,\ldots,1/n)$, $f(t)=p(t)-\unit$ and $\norm{x}_{\tv}=\frac12\sum_j|x_j|$ on the zero-sum subspace. Write
+\[
+ K(H)=\conv\{f(t):0\le t\le H\},\quad
+ e_n(H)=\min_{x\in K(H)}\norm{x}_{\tv},\quad
+ T=T_n=\min\{H:e_n(H)=0\}.
+\]
+The convex hull is compact and comprises precisely the errors of all Borel laws on the interval. A finite feasible horizon exists by \cite{Main}. Rescaling time onto a fixed interval shows continuity of $e_n$. Thus $T$ exists and $T>0$. Let $\cP_*$ be the set of exact laws on $[0,T]$.
+
+\begin{prop}\label{finite}
+All laws in $\cP_*$ are supported on a single common finite set, and
+\[
+ w_*=\min_{\mu\in\cP_*}\mu(\{T\})>0 .
+\]
+Some such law uses at most $\lfloor n/2\rfloor$ times.
+\end{prop}
+\begin{proof}
+Let $H_0$ be the zero-sum reflection-symmetric subspace of dimension $a=\lfloor n/2\rfloor$. In independent site coordinates $1,\ldots,a$ the functions $p_j(t)$ have leading terms $b_j t^{2j}$ with $b_j>0$. Indeed the first nonzero term of the matrix exponential uses shortest paths of length $j$ and all such paths contribute with the same phase. Thus $1,p_1,\ldots,p_a$ are linearly independent on every interval of positive length, so the affine hull of $K(T)$ is $H_0$. If $0$ were in its relative interior, a finite subset of the curve would have $0$ in the interior of its hull, by representing the vertices of a small cross-polytope. Moving its final time slightly left preserves this property by continuity of the support functions, contradicting minimality.
+
+Take a supporting functional nonzero on $H_0$, with $a_0\cdot f(t)\ge0$ on $[0,T]$. This analytic function is not identically zero. Its zeros in the interval form a finite set, and vanishing of its expectation forces every exact law onto that set. All laws must assign mass to $T$ by minimality. They form a compact polytope of weights, giving the positive minimum. Use Carathéodory's theorem in the supporting hyperplane for the last assertion.
+\end{proof}
+
+\subsection{An error derivative even without uniqueness}
+For $a\in\R^n$ write $\operatorname{osc}a=\max_j a_j-\min_j a_j$. Let
+\[
+ \cD=\{a:\textstyle\sum a_j=0,\ \operatorname{osc}a\le1\},\qquad
+ \cD_*=\{a\in\cD:a\cdot f(t)\ge0\text{ \both{for}{对} }0\le t\le T\both{}{\text{ 成立}}\}.
+\]
+Although $f$ is symmetric, we keep all site coordinates here. The following is an application of the saddle point approach to perturbation analysis \cite{BS}. We include the proof to fix the normalization and the role of the endpoint.
+
+\begin{theorem}\label{variation}
+Let $f_\delta=f+\delta g+o(\delta)$ uniformly on $[0,T]$, where all curves are continuous and zero-sum and $\delta\downarrow0$. The minimum total variation norm of the average of $f_\delta$ over probability laws on $[0,T]$ is
+\begin{equation}\label{saddle}
+ \delta\max_{a\in\cD_*}\min_{\mu\in\cP_*}
+  a\cdot\int g\dd\mu+o(\delta).
+\end{equation}
+The two extrema in the coefficient can be interchanged. In particular, with a shortened deadline and an unchanged target,
+\begin{equation}\label{rate}
+ e_n(T-\delta)=\rho_n\delta+o(\delta),\qquad
+ \rho_n=w_*\max_{a\in\cD_*}(-a\cdot p'(T)).
+\end{equation}
+For every $n$ the left side has a convergent Puiseux expansion for small positive $\delta$. Its leading power is rational and at least one. It equals one exactly when some supporting test has strictly negative terminal derivative.
+\end{theorem}
+\begin{proof}
+On zero-sum vectors $\|x\|_{\tv}=\max_{a\in\cD} a\cdot x$, by assigning value one on positive coordinates and zero elsewhere before subtracting a constant. Separation from the open norm ball of optimal radius gives the dual equality
+\[
+ e_\delta=\min_{\mu}\left\|\int f_\delta\dd\mu\right\|_{\tv}
+       =\max_{a\in\cD}\min_{0\le t\le T}a\cdot f_\delta(t).
+\]
+At radius zero take $a=0$. The dual unit ball indeed has the stated oscillation bound by testing differences of unit coordinate vectors. The value is $O(\delta)$ by any exact law. Along a subsequence take limits of primal and dual optimizers $\mu_\delta,a_\delta$ to $\mu_0,a_0$, using weak compactness for measures. Uniform convergence gives $\mu_0\in\cP_*$ and $a_0\in\cD_*$. For any $a\in\cD_*$ and $\mu\in\cP_*$,
+\[
+ a\cdot\int(f_\delta-f)\dd\mu_\delta
+ \ \le\ e_\delta\ \le\
+ a_\delta\cdot\int(f_\delta-f)\dd\mu .
+\]
+Divide by $\delta$ and pass to a limit point of the quotient. It is at least $\max_{a\in\cD_*}a\cdot\int g\dd\mu_0$ and at most $\min_{\mu\in\cP_*} a_0\cdot\int g\dd\mu$. Evaluating both at the limiting pair forces equality and gives \eqref{saddle} for every limit point.
+
+For shortening, use $f_\delta(t)=f((1-\delta/T)t)$, so $g(t)=-tp'(t)/T$. At every point carrying mass of any exact law the test $a\cdot f$ vanishes. Its derivative at interior zeros vanishes. At zero the factor $t$ suffices and at $T$ the derivative is nonpositive. Thus only $\mu(\{T\})(-a\cdot p'(T))$ remains, proving \eqref{rate}. Finally the objective is globally subanalytic near $\delta=0$. Indeed on bounded time intervals the analytic site functions are restricted analytic, and Carathéodory reduces the minimum to a compact family with at most $n$ nodes. Existence and optimality are definable by quantifiers. Apply the one-variable Puiseux lemma \cite[Proposition 1.8.4]{Val}. Strict positivity before $T$, the $O(\delta)$ estimate and $w_*>0$ prove the remaining assertions.
+\end{proof}
+
+For example a simultaneous small change $A\mapsto A+\delta R$ with $R$ real symmetric circulant adds to $g_j(t)$ the term $2\operatorname{Re}(\overline{U_{j0}}\ii t(RU)_{j0})$, $U=\exp(\ii tA)$, because the matrices commute. It sums to zero by unitarity and the uniform expansion holds on the compact interval. With $R=A/T$ the perturbation cancels the first-order loss from shortening by $\delta$, as expected under rescaling of the hopping. This test concerns dimensionless perturbations at a fixed length.
+
+An even example checks \eqref{rate} directly. The square is a Cartesian product of two edges, so $p_0=\cos^4t$, $p_{\pm1}=\sin^2t\cos^2t$ and $p_2=\sin^4t$. Until $\pi/4$ only $p_0$ can exceed $1/4$ and it decreases strictly. Thus $e_4(H)=\cos^4 H-1/4$ for $0\le H\le\pi/4$, $T_4=\pi/4$ and $\rho_4=1$.
+
+\section{A sharp certificate on an odd cycle}\label{contacts}
+Return to the simple odd cycle $n=2h+1$, without the independence or squarefree hypotheses. Use \eqref{sine}. Put
+\begin{equation}\label{ks}
+ k=\lfloor h/2\rfloor+1=k_*,\qquad s=h+1-k.
+\end{equation}
+Use $k$ strictly increasing times. If $k=s+1$ fix $t_1=0$, otherwise all are positive. The last $s$ times are positive variables. Use $w_1,\ldots,w_{k-1}$ as the remaining variables with $w_k=1-\sum_{i<k}w_i$. Let $x$ list the times that vary and then these weights, and define
+\begin{equation}\label{root}
+ F_0(x)=\sum_i w_i S(t_i),\qquad J=F_0'(x),\qquad z_i=t_i^2.
+\end{equation}
+There are $h$ variables and $h$ equations. Patel's work on the eight-site path \cite[pp.~2--3]{Patel} already uses the same Jacobian for root verification and a transposed system for a supporting test with prescribed zeros. The derivative tests there certify optimality and uniqueness. Here we eliminate normalization in the cycle equations, factor the test in squared time and study nearby targets, tolerance and clock perturbations.
+
+At a positive-weight root with $J$ invertible put
+\begin{equation}\label{dual}
+ T=t_k,\qquad c=-w_k J^{-\mathsf T}e_s,\qquad
+ G(z)=c^{\mathsf T}S(\sqrt z).
+\end{equation}
+Here $e_s$ selects the terminal time and $G$ extends to an entire function of $z$ by evenness. Weight columns give $c^{\mathsf T}(S(t_i)-S(T))=0$. Taking the average shows that $G(z_i)=0$ for all $i$. Time columns give $G'(z_i)=0$ at interior points and $2TG'(T^2)=-1$.
+
+\begin{theorem}\label{contactthm}
+Suppose $G$ is strictly positive on $[0,T^2]$ outside the $z_i$, $G''(z_i)>0$ at interior contacts and $G'(0)>0$ if zero is used. Then $T=T_n$ and the displayed law is the unique exact law on $[0,T_n]$. For all small targets $y$ there is a unique earliest law of the same form. Its parameters and deadline $\tau(y)$ are real analytic and
+\begin{equation}\label{grad}
+ \nabla\tau(0)=-c/w_k.
+\end{equation}
+Assume also that
+\[
+ a_j=\sum_{r=1}^h c_r\cos(2\pi rj/n),\qquad 0\le j\le h,
+\]
+has a unique maximizing class $i_+$ and a unique minimizing class $i_-$. Write $\nu_j$ for the probability uniform on the class $\{\pm j\}$, including $\nu_0=\delta_0$. For sufficiently small $\epsilon\ge0$ the earliest law allowing total variation error at most $\epsilon$ is unique. Its averaged row is exactly
+\begin{equation}\label{transfer}
+ \unit+\epsilon(\nu_{i_+}-\nu_{i_-}).
+\end{equation}
+Its deadline $T_n(\epsilon)$ extends analytically at zero. In the notation of \eqref{rate},
+\begin{equation}\label{taylor}
+ \rho_n=\frac{w_k}{a_{i_+}-a_{i_-}},\qquad
+ T_n(\epsilon)=T_n-\frac{\epsilon}{\rho_n}+O(\epsilon^2),\qquad
+ e_n(T_n-\delta)=\rho_n\delta+O(\delta^2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Any exact law before or at $T$ integrates the nonnegative test $G(t^2)$ to zero. Hence it is concentrated on the indicated contacts. The columns $S(t_i)-S(T)$ for $i<k$ are independent as part of $J$. The weights are therefore unique and the final one is positive. This proves both assertions at zero against arbitrary Borel laws.
+
+Solve $F_0(x(y))=y$ by the analytic implicit function theorem. Positivity, ordering and invertibility persist. With $c(y)$ defined by \eqref{dual} at $x(y)$ use the centered test
+\[
+ G_y(z)=c(y)^{\mathsf T}(S(\sqrt z)-y).
+\]
+The same column identities give all required zeros, interior derivative zeros and the terminal derivative. On small disjoint neighborhoods of the original contacts the strict derivative or second derivative signs persist, so the only zeros there up to the moving endpoint are the prescribed ones and the sign elsewhere is positive. The remaining compact gaps retain a strict margin. The argument by integration thus gives global optimality and uniqueness for each small target. Differentiating the time component of $x(y)$ gives \eqref{grad}.
+
+Let $y_\epsilon$ be the cosine coordinates of \eqref{transfer}. They are $\epsilon$ times the difference of the cosine columns at $i_+,i_-$. For small $\epsilon$ the extreme classes for $c(y_\epsilon)$ are unchanged. Among symmetric rows in the total variation ball, the unique maximizer of $c(y_\epsilon)^{\mathsf T}y$ is $y_\epsilon$. Indeed any positive and negative mass changes have equal size at most $\epsilon$, and equality in the oscillation bound requires placing all changes on the two extreme classes. There is enough mass there for small $\epsilon$. Conversely, any row attainable by $\tau(y_\epsilon)$ satisfies $c(y_\epsilon)^{\mathsf T}(y-y_\epsilon)\ge0$ by the centered test. Thus the intersection is a singleton and the previous uniqueness argument applies. Formula \eqref{grad} yields the first expansion. The map $\epsilon\mapsto T_n(\epsilon)$ is strictly decreasing near zero and $e_n(H)\le\epsilon$ exactly when $H\ge T_n(\epsilon)$. Inversion gives the second expansion.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{../figures/heptagon.pdf}
+\caption{On $C_7$ each bar stacks the two weighted contributions to the probability at a site. At right the supporting test has a double zero at $t_1$ and crosses zero at $T_7$. The plot extends slightly beyond the certified interval.}
+\label{fig7}
+\end{figure}
+
+\begin{theorem}[{\both{Finite, computer-assisted}{有限范围，计算机辅助}}]\label{tested}
+For every odd $3\le n\le257$ the data described in Section~\ref{proofdata} give a root satisfying all hypotheses of Theorem~\ref{contactthm}. Thus the unique earliest law uses $k_*$ times, including zero exactly when $n\equiv1\bmod4$. The columns of \texttt{data/deadlines.csv} give the support size, $T_n$, $4T_n/n$, smallest mass, the two extreme classes and $\rho_n$. Each noninteger numerical summary is within relative error $10^{-18}$.
+\end{theorem}
+
+For all these lengths the least support size for neighborhood coverage is also $k_*$ by invertibility and the dimension bound, including at composite orders. A common delay constraint can be met by shifting the entire tuple by a large near return of $t\Omega$ to zero on its orbit closure. Such returns exist by compactness, for example by taking differences of an arbitrarily sparse sequence of times whose phases converge along a subsequence. The residual phase shift is a small parameter in the same implicit function theorem. When the original law includes zero the shifted first time is held fixed in this argument.
+
+On $C_7$ the first time is $0.900063172675446\ldots$, its mass is $0.420092743029708\ldots$ and $T_7=1.904578648202244\ldots$. For a sufficiently small reduction in the deadline, an optimal law transfers mass from class $3$ to class $2$. For $C_{257}$ the first law has 65 atoms and $\rho_{257}$ is approximately $3.14\cdot10^{-41}$. We have no uniform lower bound for the range of $\epsilon$ in \eqref{taylor}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{../figures/deadlines.pdf}
+\caption{The 128 odd lengths in Theorem~\ref{tested}. The dashed line is the midpoint of the enclosure for the limiting scaled deadline in \cite{Limit}. The slope plot describes local derivatives at fixed $n$. Its appearance alone does not establish an exponential rate.}
+\end{figure}
+
+\paragraph{\both{Two direct checks.}{两个直接检验。}}
+For $C_3$ the only mode is $(1+2\cos(3t))/3$, giving $T_3=2\pi/9$. For $C_5$, \eqref{sine} gives
+\[
+ S_1(t)-S_2(t)=\frac45\sin(5t/2)\sin(\sqrt5\,t/2).
+\]
+This is strictly positive on $(0,2\pi/5)$. At $2\pi/5$ both modes equal $(4x^2-2x-1)/5<0$ for $x=\cos(\pi/\sqrt5)\in(0,1/2)$. Both start at one. Thus the unique earliest solution mixes the endpoints and $T_5=2\pi/5$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\both{Selected first deadlines and absolute left slopes, rounded for display. The ordered pair indicates the destination and source classes in \eqref{transfer}.}{部分最早截止时间和左导数的绝对值，显示值经舍入。有序对分别给出 \eqref{transfer} 的转入类和转出类。}}
+\label{shortlist}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $k$ & $T_n$ & $4T_n/n$ & $(i_+,i_-)$ & $\rho_n$\\
+\midrule
+ 3&1& 0.698131701&0.930842&$(0,1)$&$1.15470$\\
+ 5&2& 1.256637061&1.005310&$(1,2)$&$0.708998$\\
+ 7&2& 1.904578648&1.088331&$(2,3)$&$0.326183$\\
+ 9&3& 2.500850847&1.111489&$(3,4)$&$0.160739$\\
+15&4& 4.381334453&1.168356&$(6,5)$&$0.0157698$\\
+31&8& 9.366559494&1.208588&$(12,13)$&$4.37139\cdot10^{-5}$\\
+63&16&19.355617583&1.228928&$(28,27)$&$3.28692\cdot10^{-10}$\\
+127&32&39.345945081&1.239242&$(58,59)$&$1.92252\cdot10^{-20}$\\
+257&65&79.959181094&1.244501&$(121,120)$&$3.14368\cdot10^{-41}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducible finite proofs}\label{proofdata}
+All paths below are relative to \texttt{Viren-S7-Cycles} in \archive. Run \texttt{python3 verify.py sparse} for this paper. The checks use exact integers or enclosing balls in Arb \cite{Arb}, via python-flint. The independent implementations share this arithmetic library and the input tables. Ordinary floating-point experiments only generate guesses or test conventions.
+
+\subsection{Inputs and other clock systems}
+The three files \texttt{data/odd-*.txt} cover the odd orders $3$--$161$, $163$--$215$ and $217$--$257$. Each row lists $n$ and $h$ integers in the order of \eqref{root}. Divide the integers by $2^{4n+144}$ to get a center $\bar x$ and use the closed maximum-norm cube of radius $R=2^{-4n-96}$. The unique root in this cube specifies the parameters exactly. The tabulated decimal values are summaries only.
+
+For each of the ten odd primes through 31, \texttt{data/clocks.txt} contains three additional regular solutions. Each uses $k=h$ distinct positive times. After $n$ and the kind, the \texttt{step} and \texttt{shift} cases give $h$ integer indices. The remaining $h$ integers use the same denominator and radius. In these two cases the first variable is $\alpha$ in $t_i=m_i\alpha$ or $b$ in $t_i=m_i+b$ with $0<b<1$. The remaining variables are the first $h-1$ weights. For \texttt{equal} there are no indices, the variables are the times and $w_i=1/h$. All solve the zero-mean equations. For example the seven-cycle has a step $0.978155041257348\ldots$ with indices $(1,2,4)$ and an origin $0.377462150474829\ldots$ with indices $(0,1,2)$. These examples do not assert minimal deadlines on their clocks.
+
+\subsection{The contraction proof}
+For each system write $F_0$ for the mean and $J(x)$ for its derivative. The file \texttt{code/contacts.py} uses $6n+240$ bits, \eqref{sine} and its derivative. Ordering and sign tests hold on the entire cube. Put $M=\max m_i$ for the step case and $M=1$ otherwise. We use induced matrix infinity norms, i.e. the largest absolute row sum. Throughout the cube,
+\begin{equation}\label{var}
+ \|J(x)-J(\bar x)\|_\infty\le24 kM^2 R.
+\end{equation}
+Indeed $|S'_r|\le4$, $|S''_r|\le16$ and the total absolute change of weights is bounded by $2(k-1)R$. The sum of time-column changes in a row is at most $8(k-1)MR+16M^2R$ using positivity and sum one. This also bounds a single combined time column with index multipliers. The $k-1$ weight columns change by at most $8MR$ each. This proves \eqref{var}, also for fixed weights after dropping the absent columns.
+
+Enclose $W=J(\bar x)^{-1}$, $O=\|W\|_\infty$ and check
+\[
+ q_0=24 kM^2 R O<1/4,\qquad \eta=\|W F_0(\bar x)\|_\infty<R/4.
+\]
+The map $x\mapsto x-W F_0(x)$ is a contraction into the cube. This verifies existence and uniqueness in the cube, as well as invertibility there. For the first-deadline systems we also check $O<10^{41}$, $q_0<10^{-20}$ and $\eta/R<10^{-8}$. At the true root $x_*$,
+\[
+ \|J(x_*)^{-1}-W\|_\infty\le \frac{q_0 O}{1-q_0}\le2q_0 O
+\]
+by the geometric series for the inverse. We enlarge every entry of the relevant row by this full norm bound before multiplying by the enclosed last weight with negative sign in \eqref{dual}.
+
+\subsection{Signs on a continuum}
+For $l\ge1$ the coefficient of $z^l$ in $G$ is
+\begin{equation}\label{coefs}
+ \frac{(-4)^l}{(2l)!}
+ \left(\binom{2l}{l}+2\sum_{j=1}^{\lfloor l/n\rfloor}(-1)^j
+                   \binom{2l}{l-jn}\right)
+ \sum_{r=1}^h c_r\sigma_r^{2l}.
+\end{equation}
+The constant is $\sum c_r$. In the cosine expansion of \eqref{sine} the mean of $\sin^{2l}(\pi m/n)$ over residues $m$ equals $4^{-l}$ times the parenthesis. To see this, expand $(2-\omega^m-\omega^{-m})^l$ and retain only exponents divisible by $n$. Oddness gives $(-1)^{jn}=(-1)^j$.
+
+Truncate after $K=\lfloor5n/2\rfloor+48$. Let $U$ be a positive upper bound for the enclosed $T^2$, $C\ge\sum_r|c_r|$, and $P$ the polynomial. We verify $32U<(2K)^2$. For each derivative order $d=0,1,2$ and $0\le z\le U$,
+\begin{equation}\label{tail}
+ |(G-P)^{(d)}(z)|
+ \le 2 C (K+1)^2 \frac{(16U)^{K+1}}{(2K+2)!}U^{-d}
+ \le E ,
+\end{equation}
+where $E$ replaces $U^{-d}$ by $1+U^{-1}+U^{-2}$. Indeed all frequencies have modulus at most four, and the successive majorants $l^2(16U)^l/(2l)!$ for $l\ge K+1$ have ratio at most $16U/(2K)^2<1/2$.
+
+Partition $[0,T^2]$ at midpoints between consecutive true $z_i$. Around $z_i$ use the variable $u=z-z_i$. Take $m=2$ at interior contacts and $m=1$ at either endpoint contact. Drop the first $m$ coefficients of $P(z_i+u)$ and shift the remaining powers down by $m$. Multiply by $-1$ at $T^2$ and by $+1$ elsewhere. The resulting polynomial approximates the correspondingly signed $G(z_i+u)/u^m$, including its removable value, with error at most $E$. Indeed $G$ vanishes to the required order by \eqref{dual}. Apply Taylor's theorem with remainder to $G-P$ at the true contact, cancelling the terms of order below $m$ before division. No lower bound on $|u|$ is needed.
+
+Compute these polynomials with interval contact centers, enclosing the full possible half-gaps. Bisect if the lower bound on a piece does not exceed $E$. All 128 cases pass with 14\,883 accepted intervals in total. The smallest recorded lower margin after subtraction exceeds $10^{-18}$. This proves positivity away from the contacts and the asserted strict derivative signs there. Direct ball comparisons distinguish the two extreme classes. The code also checks each CSV summary against the enclosed value, using one-sided bounds for strict comparisons.
+
+\subsection{Independent check in position coordinates}
+The file \texttt{tests/site\_certificates.py} reads the integer data separately and uses $6n+288$ bits. It computes amplitudes directly from $\exp(2\ii t\cos(2\pi j/n))$, differentiates them, and works with $V_j(t)=np_j(t)-1$ for $1\le j\le h$. By symmetry and normalization these are independent coordinates, related to $S$ by the invertible matrix $2\cos(2\pi jr/n)$. Here invertibility follows from Fourier inversion, since a symmetric zero-sum vector vanishing off zero vanishes everywhere.
+
+Let $B_0$ be an interval enclosure of the entire site Jacobian on the cube, and $P_0$ the midpoint of an enclosure of the inverse at the center. Writing $F_{\rm site}$ for the corresponding mean, the tests are
+\[
+ \|I-P_0 B_0\|_\infty<1/2,\qquad
+ \|P_0F_{\rm site}(\bar x)\|_\infty<R/3.
+\]
+These imply invertibility and contraction independently of \eqref{var}. The dual vector $y_0$ in site coordinates solves the transpose equation with right side $-w_ke_s$ by preconditioning with $P_0$. Explicitly the enclosure uses $P_0^{\mathsf T}(P_0B_0)^{-\mathsf T}(-w_ke_s)$. The site test values $0,ny_{0,1}/2,\ldots,ny_{0,h}/2$ differ from the earlier $a_j$ by one common constant, since each nonzero class has two sites. This independently verifies the extreme classes, slope and terminal time.
+
+This time compute the Taylor coefficients by power sums. With $\beta_j=2-2\cos(2\pi j/n)$ and $c_r=2\sum_{j=1}^h y_{0,j}\cos(2\pi jr/n)$, the coefficient for $l\ge1$ is
+\[
+ \frac{2(-1)^l}{n(2l)!}
+ \left(\sum_{j=1}^h\beta_j^l\right)\left(\sum_{r=1}^h c_r\beta_r^l\right).
+\]
+Use $K=3n+40$, $U=(T+1)^2>1$ with outward rounding and the bound \eqref{tail} with $U^{-d}$ replaced by two. Recheck the ratio. In the $z$ coordinate take the images of the nonnegative parts of $[t_i-1/32,t_i+1/32]$. They are disjoint, as verified by the code. Check $G''>0$ throughout the interior neighborhoods, $G'>0$ around a contact at zero, $G'<0$ around the final contact and $G>0$ in all remaining gaps up to the final neighborhood. These tests use shifted polynomials and bisection without dividing out the contacts. They pass on 239\,249 subintervals in total. This completes the finite proof of Theorem~\ref{tested} and the separate root checks for 30 clock examples.
+
+\subsection{Cost, discovery and formal coverage}
+For one length, direct response and dense linear algebra take $O(n^3)$ scalar operations for the indicated number of atoms. Computing coefficients takes $O(nK)$ arithmetic steps besides integer binomials and factorials, which can be updated by recurrences. With elementary polynomial translation, $k$ shifts and $M_0$ interval evaluations cost $O(kK^2+M_0K)$ operations, with a constant multiple of $k$ shifts in the second check. Working storage can be $O(n^2+K)$ scalar entries plus the subdivision stack. These are arithmetic counts. They do not bound bit costs or subdivisions at untested lengths.
+
+The optional \texttt{code/contact\_search.py} uses rough seeds on small cycles and extrapolates times and log weights within one residue class modulo four, aligning entries to the nearer end. Newton refinement increases precision. For clocks a linear program finds a simplex, then the parameter moves toward a face by dropping an atom and solving a square system. Equal weights use multiple starting guesses. All discovery is heuristic. The certificates stand independently. The separate tests in \texttt{tests/sparse\_checks.py} include a direct matrix exponential check of the derivative in \eqref{taylor}, perturbations of certificates that should fail and an experiment on the rank loss at 23.
+
+For Section~\ref{noise}, two more diagnostics test the noise expansion by eigendecomposition with two different centered laws, and the angular remainder against a Bessel series.
+
+In the Lean development, \texttt{Chirp.lean} verifies the group correlation, its derivative and the prime nonvanishing factor in \eqref{der} before normalization. The theorem \texttt{certified\_horizon} in \texttt{Contact.lean} derives the endpoint lower bound and uniqueness from the actual matrix mixing condition given nonnegativity, contact localization, affine interpolation on those contacts and an exact law with terminal mass. Independent weight columns give that interpolation over a finite set by linear algebra. The theorem \texttt{chirp\_rigidity\_iff} in \texttt{Rigidity.lean} proves the exact squarefree criterion for a trivial kernel of the differential at a unit quadratic phase for odd $n$, on even angular perturbations with angle zero fixed. It tests just the positive representatives. For $C_3$ and $C_5$, \texttt{SmallOdd.lean} proves the closed-form deadlines and uniqueness over Borel laws without interval inputs. Transversality and the interval calculations for larger cases have not been formalized. See the verification record for the full scope.
+
+\section{An observation clock with bounded timing noise}\label{noise}
+Suppose the experimenter chooses a nominal time $s$, and the actual readout is at $s+\eta X$. Here $X$ is independent of $s$, has mean zero and variance $v$, and has essential infimum $-1$ and essential supremum $1$. Its law is fixed and known, and $\eta\ge0$. Impose $s\ge\eta$ so the actual time is nonnegative. If the nominal law has upper endpoint $L$, the actual upper endpoint is $L+\eta$ by independence. We minimize the nominal endpoint over laws producing exact uniformity, with the timing noise included in the expectation. This is a classical uncertainty in the readout time. Evolution before readout remains unitary.
+
+\begin{theorem}\label{jitterthm}
+Assume the root and contact hypotheses of Theorem~\ref{contactthm}, without requiring uniqueness of the extreme site classes. Put $H(t)=G(t^2)$ and
+\begin{equation}\label{noiseparams}
+ \kappa_n=\frac{\sum_i w_i H''(t_i)}{2w_k},\qquad
+ \zeta_n=\frac{\ind_{\{t_1=0\}} w_1 H''(0)}{2w_k}.
+\end{equation}
+For sufficiently small $\eta\ge0$ the optimal nominal law is unique, uses $k$ times, and varies analytically at zero. Its last time is
+\begin{equation}\label{noiseexp}
+ L(\eta)=T_n+(\zeta_n+v\kappa_n)\eta^2+O(\eta^3).
+\end{equation}
+If the law of $X$ is symmetric the remainder is $O(\eta^4)$. For every odd $3\le n\le257$ one has $\kappa_n>0$, and the correction for equal probabilities of $\pm1$ satisfies
+\begin{equation}\label{res}
+ R_n=2T_n(\kappa_n+\zeta_n)-1,\qquad
+ \tfrac12\e^{-n/2}<(-1)^{h+1}R_n<2\e^{-2n/5}.
+\end{equation}
+The sign and two inequalities in \eqref{res} are finite, computer-assisted statements.
+\end{theorem}
+
+\begin{proof}
+Use $S_\eta(s)=\E S(s+\eta X)$ in \eqref{root}. When $t_1=0$ fix the corresponding nominal point at $\eta$. The averaged response is jointly real analytic by \eqref{sine} and boundedness of $X$. The implicit function theorem gives an analytic branch with invertible derivative, positive weights and separated times. The time between the first and last nominal points can be zero when $k=1$. If the zero endpoint is absent the first time remains strictly above $\eta$.
+
+Define $c_\eta$ by the same transpose formula at this root. Its test $H_\eta(s)=c_\eta^{\mathsf T}S_\eta(s)$ vanishes at all its nodes. At positive interior nodes it has zero derivative and positive second derivative, while $H_\eta'(L(\eta))=-1$. If the original first time was zero, $H''(0)=2G'(0)>0$, and
+\[
+ H_\eta'(\eta)=c_\eta^{\mathsf T}\E S'(\eta(1+X))
+             =\eta H''(0)+O(\eta^2).
+\]
+Strict convexity persists throughout a fixed small neighborhood of zero, giving the required sign immediately to the right of $\eta$. The gap and endpoint argument of Theorem~\ref{contactthm} now applies on $[\eta,L(\eta)]$, proving global optimality and uniqueness.
+
+At fixed free parameters, the linear change of the mean is zero since $\E X=0$ and $S'(0)=0$. Consequently the derivatives of all free parameters at zero vanish. The direct quadratic coefficient of the mean is
+\[
+ b=\tfrac12\left(v\sum_i w_i S''(t_i)+\ind_{\{t_1=0\}}w_1 S''(0)\right).
+\]
+The second term is due to the moving lower endpoint, since $\E(1+X)^2=1+v$. The quadratic correction to the parameters is $-J^{-1}b$, whose terminal component is $c^{\mathsf T} b/w_k$ by \eqref{dual}. If $X$ is symmetric the free-node responses are even in $\eta$, and the fixed endpoint contributes $S(\eta(1+X))$ inside the expectation, also even. Uniqueness of the analytic branch gives the fourth-order remainder.
+
+For the finite assertions, \texttt{data/jitter.csv} gives $\kappa_n,\zeta_n,R_n$. The first verification takes the polynomial $P$ from Section~\ref{proofdata}. Write $Q_j$ for the coefficients of $P(z_i+u)$. Use
+\[
+ |H''(t_i)-(2Q_1+8z_i Q_2)|\le (2+4z_i)E
+\]
+from \eqref{tail}. The second instead differentiates site amplitudes $U=\exp(\ii tA)e_0$ by $U'=\ii AU$, $U''=-A^2U$. Thus the second derivative of $np_j-1$ is $2n(|U'_j|^2+\operatorname{Re}(\overline U_j U''_j))$. Multiplying by the site dual coefficients gives the same curvature in a separate enclosure. Both routines test \eqref{res} directly in interval arithmetic before rounding and compare all nonzero decimal entries to relative tolerance $10^{-18}$. The exact zeros of $\zeta_n$ are indicated by zero. For instance $R_{257}\simeq-1.66974\cdot10^{-49}$. Subtracting one from the rounded summaries would lose this sign.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.95\linewidth]{../figures/jitter.pdf}
+\caption{The variance and lower endpoint contributions in \eqref{noiseexp}, rescaled by $2T_n$. We omit the identically zero endpoint term at $n=4j+3$. The right panel takes logarithms of separately certified residuals and distinguishes their signs. This does not determine a limit.}
+\label{fig-jitter}
+\end{figure}
+
+\subsection{Why the coefficient is compared with the radial shift}
+For all odd $n$, even without a regular certificate, any exact law on $[0,T]$ gives a constructive bound for binary noise. Independently add $\pm\eta$ with equal probabilities after replacing each ideal time $t$ by $\sqrt{t^2+\eta^2}$. The nominal endpoint is at most $\sqrt{T^2+\eta^2}$, with quadratic correction $1/(2T)$. The actual times are nonnegative. For $u>0$ define
+\begin{equation}\label{alias}
+ D_n(T,u)=64\frac{\exp(2u+4T\sinh u-2nu)}{1-\exp(-2nu)}.
+\end{equation}
+
+\begin{prop}\label{transport}
+For $0\le\eta<1$, the total variation error of this rule is at most
+\begin{equation}\label{etaerr}
+ \frac{h\eta^2}{2}D_n(T,u)+\frac{\e^8\eta^4}{2(1-\eta^2)}.
+\end{equation}
+At first deadlines with the full hypotheses of Theorem~\ref{contactthm},
+\begin{equation}\label{noiseprod}
+ \rho_n |R_n|\le T_n h D_n(T_n,u).
+\end{equation}
+In particular the right side with $u=1$ is $O(\exp(-0.53n))$ along odd lengths by \cite{Limit}. The same asymptotic bound holds for the coefficient of $\eta^2$ in \eqref{etaerr} with $T=T_n$, without the contact hypotheses.
+\end{prop}
+
+\begin{proof}
+For an even entire function $P$ put
+\[
+ (\cT_\eta P)(t)=\tfrac12\left(P(\sqrt{t^2+\eta^2}+\eta)+P(\sqrt{t^2+\eta^2}-\eta)\right).
+\]
+This is even entire in $\eta$ since the sum is even in the square root. The quadratic coefficient is $(P''(t)+P'(t)/t)/2$ for $t>0$, extending to $P''(0)$ at zero. For the entire continuation $p_j(z)=U_j(z)U_j(-z)$ of the site probability, Cauchy--Schwarz and $\|A\|_2\le2$ give $\sum_j|p_j(z)|\le\exp(4|\operatorname{Im}z|)$. Since $|\operatorname{Im}\sqrt{t^2+\eta^2}|\le|\eta|$ for real $t$, the sum of moduli for $\cT_\eta p$ on the complex circle $|\eta|=1$ is bounded by $\e^8$. The vector Cauchy formula bounds the sum of moduli of the coefficients at each order by $\e^8$. The even tail from degree four gives the second term in \eqref{etaerr} after division by two.
+
+Write $b_r=4\sigma_r$. The angular average \eqref{sine} and the Bessel generating function \cite{DLMF} yield
+\[
+ S_r(t)=J_0(b_rt)+2\sum_{q\ge1}J_{2qn}(b_rt).
+\]
+Indeed in the real part of $\exp(\ii b_rt\sin\theta)$ only even indices occur. Averaging over $\theta=\pi j/n$ then retains multiples of $2n$. The series converges normally on compact sets by the power series or the generating function. By Bessel's equation, with continuous extension at zero,
+\begin{equation}\label{radial}
+ \cR_r(t)=S_r''(t)+S_r'(t)/t+b_r^2 S_r(t)
+       =2\sum_{m\in 2n\N,\ m>0}\frac{m^2}{t^2}J_m(b_rt).
+\end{equation}
+Apply $2mJ_m(x)/x=J_{m-1}(x)+J_{m+1}(x)$ twice. Then $(m/x)^2 J_m(x)$ is a positive linear combination of $J_{m-2},J_m,J_{m+2}$ with coefficient sum $m^2/(m^2-1)<2$. The generating function on the circle of radius $\e^u$ gives $|J_j(x)|\le\exp(-ju+x\sinh u)$ for $x\ge0$. With $b_r\le4$ the geometric series gives $|\cR_r(t)|\le D_n(T,u)$ on the interval.
+
+Averaging against any ideal exact law removes the term $b_r^2 S_r$. The quadratic coefficient for each mode is therefore bounded in modulus by $D_n(T,u)/2$. By \eqref{inv} this proves \eqref{etaerr}. For the first law, sum \eqref{radial} with coefficients $c_r$ and weights $w_i$ at $t_i$. The contribution of $H'(t_i)/t_i$ is zero in the interior, $H''(0)$ at a zero contact and $-1/T_n$ at the terminal point, before weighting. Thus
+\[
+ \sum_{i,r}w_i c_r\cR_r(t_i)
+  =2w_k(\kappa_n+\zeta_n)-w_k/T_n=w_k R_n/T_n.
+\]
+By Fourier inversion $|c_r|\le\max a_j-\min a_j$, subtracting the midrange from $a$ before computing its coefficient. Use \eqref{taylor} to get \eqref{noiseprod}. Finally $4T_n/n<5/4$ eventually by \cite{Limit}, and $2-(5/4)\sinh(1)>0.53$, leaving a strict margin for polynomial factors. This proves the asserted exponential bounds. The estimate for the product controls no sign, and division by $\rho_n$ can be costly. We make no extrapolation of \eqref{res}.
+\end{proof}
+
+\section{Questions left by the two minimizations}
+The regular support size and the first-deadline support coincide in the finite odd range tested here. Whether this holds at every odd length remains open. In particular a proof would need to control the sign of the dual test with many nearly cancelling terms. Does the slope in \eqref{rate} stay positive for all lengths? How fast can it decay? For the single target without a deadline, neither dimension counting nor the regular solution density excludes a smaller singular representation. Even on prime cycles this is a separate problem. Finally the phase argument leaves open which singular quadratic points at nonsquarefree orders can be replaced by suitable collections of other phases.
+
+\clearpage
+\input{references-sparse}
+\end{document}
