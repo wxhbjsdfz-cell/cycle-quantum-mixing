@@ -26,6 +26,7 @@ FILES = [
         "TwoTimes",
         "Evolution",
         "Odd",
+        "Even",
     )
 ] + ["CycleMixing"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

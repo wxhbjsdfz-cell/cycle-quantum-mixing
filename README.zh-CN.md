@@ -8,13 +8,14 @@
 
 第一篇论文给出计算机辅助证明，结论对**每个简单环图**都成立。第二篇研究给观测设置最后期限后的误差。当跃迁能量绝对值和 $\hbar$ 均取一时，关键时间尺度是 $n/4$。超过这一时间尺度后，奇环和偶环可达到的精度出现显著差异。
 
-用 $T_n$ 表示能实现精确均匀的最早截止时间。第三篇证明，沿奇数环长，$4 T_n/n$ 收敛到常数 $\gamma$，且 **$1.249792<\gamma\le 1.249799$**。即使允许 $\exp(-5n/8)$ 的总变差误差，极限仍相同。该结论改进了第二篇给出的奇环上下界。
+用 $T_n$ 表示能实现精确均匀的最早截止时间。第三篇证明，沿奇数环长，$4 T_n/n$ 收敛到常数 $\gamma$，且 **$1.249792<\gamma\le 1.249799$**。即使允许 $\exp(-5n/8)$ 的总变差误差，极限仍相同。第四篇证明，沿偶数环长有 **$T_n=\Omega(n^{8/7})$**，所以无论常数取多大，按环长的固定倍数设置截止时间，最终都无法精确混合。两项结果分别改进了第二篇中的奇环与偶环时间界。
 
 | 论文 | 中文 | English |
 |---|---|---|
 | 精确混合、代数时刻最少点数、笛卡尔积与网格证书 | [PDF](Viren-S7-Cycles/paper/paper-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper-zh.tex) | [PDF](Viren-S7-Cycles/paper/paper.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper.tex) |
 | 观测时间界、最优误差与六环极值分布 | [PDF](Viren-S7-Cycles/paper/time-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/time-zh.tex) | [PDF](Viren-S7-Cycles/paper/time.pdf) · [LaTeX](Viren-S7-Cycles/paper/time.tex) |
 | 奇环精确混合时间的变分极限 | [PDF](Viren-S7-Cycles/paper/limit-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/limit-zh.tex) | [PDF](Viren-S7-Cycles/paper/limit.pdf) · [LaTeX](Viren-S7-Cycles/paper/limit.tex) |
+| 偶环精确混合时间的幂次下界 | [PDF](Viren-S7-Cycles/paper/even-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/even-zh.tex) | [PDF](Viren-S7-Cycles/paper/even.pdf) · [LaTeX](Viren-S7-Cycles/paper/even.tex) |
 
 这项工作回答 [Viren 第 7 节](https://arxiv.org/pdf/2612.12347v2#page=12) 所问其他图族中的环图情形，也涉及 [Coutinho 和 Guo 的问题 4.6](https://doi.org/10.1515/spma-2024-0025)。所有图的一般分类和在单个确定时刻达到均匀的环图问题仍然开放。形式化范围见 [Lean 说明](Viren-S7-Cycles/formal/README.md)。
 

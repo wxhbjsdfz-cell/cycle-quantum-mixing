@@ -41,6 +41,15 @@ Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c
 'CycleMixing.positive_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.secant_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.correction_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.site_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.site_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.displacement_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.phase_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.diagonal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.grid_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.parity_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.grid_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.grid_small' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.matrix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.square_law' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,4 +60,6 @@ Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c
 'CycleMixing.orbit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.odd_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.positive_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
-10 files checked, 52 reports, 42 distinct declarations.
+'CycleMixing.grid_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.site_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+11 files checked, 63 reports, 51 distinct declarations.

@@ -31,7 +31,8 @@ python3 verify.py full
 | `existence` | All short-relation, coefficient and endpoint checks and the primary integer replay for every required size |
 | `horizons` | Hexagon, both Paper II odd bounds, integer grid through 256, half-step grid through 255, quadrature illustration and additional tests |
 | `extra` | 26 larger odd half-step examples, ending at 2049 |
-| `limit` | Both interval certificates for Paper III and four independent diagnostic tests |
+| `limit` | Both interval certificates for Paper III, four diagnostic tests and a separate check on scalar margins |
+| `even` | Seven numerical diagnostics for the analytic theorem in Paper IV |
 | `full` | All preceding computations, including the full second orbit replay and all large half-step examples |
 
 The largest dense high-precision grid solve can use several GB of memory and take many minutes. A low-precision enclosure can be inconclusive. It cannot be accepted by interpreting a midpoint or rounding an uncertain weight to zero. The larger tests can be checked separately with `python3 code/grid_check.py --extra --case 1537`, for example. The [Lean replay](formal/README.md) is separate.
@@ -94,17 +95,28 @@ For [Paper II](paper/time.pdf), the proofs of the profile, the Airy obstruction,
 - [curved.py](code/curved.py) encloses the disk submean estimates with a deformed boundary and the positive combination of 361 inequalities at 144 bits. The lower bound on the secant value at $5/4$ exceeds 1.46255. Every dual multiplier exceeds 0.00096. The value $1.2497923256385\pm4.24\times10^{-14}$ encloses the **dual certificate**, not the unknown limit itself. Paper III §8 bounds the quadrature errors and proves why each inequality is necessary.
 - [periodic.py](code/periodic.py) verifies the explicit periodic example at 1.249799 using 208-bit Arb. The inputs are integral coefficients scaled by $10^{-12}$. The enclosed Fourier coefficients through order 5,400, uniform tail estimates, Bernstein coefficients on 33 accepted radial intervals, and angular derivative bounds certify the horizontal maximum condition on a continuum. Splits in the log mark inconclusive parent intervals that were replaced by verified children. Sections 6 and 7 show how the checks control the unbounded domain. The program also checks the interpolation and correction constants of §§2 and 5.
 - [limit_checks.py](tests/limit_checks.py) tests the two printed coefficient tables, compares the complex formula with the Fourier series and checks a loss of the required sign when the same coefficients are used at 1.249789. It integrates in boundary angle and solves a primal system independently. In development, using one 100-point floating-point panel for the log-angle tail produced an offset of about $6\times10^{-13}$ relative to the dual. Computing those weights at high precision removed the discrepancy. The distributed test uses composite 16-point quadrature with 44 and 88 panels. Both gave 1.249792325638516 to the displayed precision. These diagnostics provide no rigorous bound.
-- An additional standalone check, [strip_margins.py](tests/strip_margins.py), repeats the scalar inequalities used for the smoothing loss, strip widths, bounds on analytic functions, contraction and quadrature errors at 160 bits. The check is separate from the full replay. It verifies numerical margins after the analytic reductions in the text.
+- An additional standalone check, [strip_margins.py](tests/strip_margins.py), repeats the scalar inequalities used for the smoothing loss, strip widths, bounds on analytic functions, contraction and quadrature errors at 160 bits. The 1.2 replay runs this check in both `limit` and `full` modes. It verifies numerical margins after the analytic reductions in the text.
 - [Odd.lean](formal/CycleMixing/Odd.lean) proves the equivalence with the matrix condition for odd cycles, a finite dual implication and two scalar implications with explicit inputs. The proofs of convergence and the interval algorithms require independent review.
 
 The bound $1.249792<\gamma\le1.249799$ applies to the limit along odd sizes. It provides no universal bound for each finite deadline and does not prove the half-step conjecture.
 
 ```sh
 python3 verify.py limit
-python3 tests/strip_margins.py
 ```
 
-## 6. Cross-checks and figures
+## 6. Polynomial lower bound for the even-cycle horizon
+
+[Paper IV](paper/even.pdf) proves an analytic bound on the optimal error throughout $1\le A\le c n^{1/7}$ and deduces $T_n=\Omega(n^{8/7})$. Its constants are existential. The proof uses two estimates on the same observation law. Each can be wrong if the interference signs or normalizations are changed. In particular §8 proves that the weighted diagonal alone can be negative. The two-grid interpolation and phase information are essential to this argument.
+
+[even_checks.py](tests/even_checks.py) makes seven floating-point checks. They include matrix exponentials at even sizes 4 to 48 on a selected list, signed Bessel pairs, the two angular grids, a Gaussian projection compared with a discrete Fourier transform of the weighted integrand, and a double angular integral compared with a Bessel sum. The normalized leading-term checks cover eight cases with $n=16384,65538$. The largest discrepancy was approximately 0.011754 on the scale defined in §8. A deliberately chosen phase at $n=65536$ gives a negative diagonal of approximately $-0.639$. No finite-size optimum or uniform error bound follows from these diagnostics.
+
+[Even.lean](formal/CycleMixing/Even.lean) checks the exact two-grid condition for real arguments, the two total variation estimates directly from matrix probabilities, the kernel factors at each nonnegative Fourier index, a phase inequality and the diagonal rearrangement. The contour estimates and asymptotic conclusion are outside the formalization.
+
+```sh
+python3 verify.py even
+```
+
+## 7. Cross-checks and figures
 
 [checks.py](tests/checks.py) runs nine tests. It compares the exponential of an explicitly built adjacency matrix with the spectral modes and winding sums, checks the four- and six-site examples, checks grid conventions, rejects deliberately bad primal, dual and orbit certificates, compares orbit scores with pairwise cosines, searches short relations via direct cyclotomic remainders, expands a small Laurent polynomial by convolution, integrates the slit problem in the boundary angle, and samples the complex inequality used in the disk proof. The last two checks are diagnostics independent of the certified arithmetic. Small cyclotomic enumerations test the bounds on a sample and do not replace the descent.
 
@@ -118,9 +130,9 @@ python3 code/plot_time.py
 bash paper/build.sh
 ```
 
-To generate the numerical table afresh in place, use `python3 code/readout.py --regenerate`. The plot scripts regenerate their respective figures and the integer plot script rewrites the summary CSV. The papers use the included vector figures. Tectonic 0.17.0 in deterministic mode compiled six PDFs. The build checks for unresolved references, missing glyphs and overflowing boxes. PDF checks included rendering all pages, checking author metadata and embedded fonts, and inspecting the formulas, figures, margins and hyperlinks.
+To generate the numerical table afresh in place, use `python3 code/readout.py --regenerate`. The plot scripts regenerate their respective figures and the integer plot script rewrites the summary CSV. The papers use the included vector figures. Tectonic 0.17.0 in deterministic mode compiled eight PDFs. The build checks for unresolved references, missing glyphs and overflowing boxes. PDF checks included rendering all pages, checking author metadata and embedded fonts, and inspecting the formulas, figures, margins and hyperlinks.
 
-## 7. Optional search procedures
+## 8. Optional search procedures
 
 The search procedures may fail or produce different bases. A solution becomes a certificate only after the corresponding independent check. Use fresh filenames for search outputs.
 
@@ -148,8 +160,8 @@ The optional [periodic search](code/periodic_search.py) prints candidates for Pa
 python3 code/periodic_search.py
 ```
 
-## 8. What is left for review
+## 9. What is left for review
 
 The source code is open for inspection and the implementations have no machine-checked correctness proof. The long analytic arguments and their interfaces with the finite tables need independent expert review. The minimum support theorem assumes algebraic times, and the integer and half-step results do not certify a continuous optimum. The six-site result makes this distinction explicit. The analysis assumes a single excitation, exact unitary evolution, localized input and one final measurement. It makes no assumption that a physical instrument can realize transcendental weights exactly.
 
-**中文摘要**　完整运行的原始输出见 [replay.txt](data/replay.txt)。主定理的有限部分由两套算法独立重算，其余环长由统一的解析估计和有限有理数表处理。网格实例有原始正权重和对偶严格分离两侧的区间证书。第二篇的两个奇环常数含严格的区间算术核验，图中观测方案只提供浮点示例。Lean 范围见[单独说明](formal/README.md)。第三篇证明了奇环最早时间按环长归一化后收敛。第三篇的两项区间核验与四项独立诊断可用 `python3 verify.py limit` 复现。尚待解决的有极限常数的闭式与收敛速度、偶环匹配上界及半步取整式的一般证明。
+**中文摘要**　完整运行的原始输出见 [replay.txt](data/replay.txt)。主定理的有限部分由两套算法独立重算，其余环长由统一的解析估计和有限有理数表处理。网格实例有原始正权重和对偶严格分离两侧的区间证书。第二篇的两个奇环常数含严格的区间算术核验，图中观测方案只提供浮点示例。Lean 范围见[单独说明](formal/README.md)。第三篇证明了奇环最早时间按环长归一化后收敛。第三篇的两项区间核验与四项独立诊断可用 `python3 verify.py limit` 复现。第四篇为解析证明，`python3 verify.py even` 可重跑七项浮点诊断。尚待解决的有极限常数的闭式与收敛速度、偶环匹配上界及半步取整式的一般证明。

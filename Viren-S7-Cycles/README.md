@@ -17,13 +17,14 @@ $$
 
 We give a computer-assisted proof that **every $C_n$ admits such a law**. One law works simultaneously for all starting vertices. The equality concerns the distribution across repeated independent preparations, each with a single readout. It does not require uniformity at each sampled time. Taking the infinite uniform time average, choosing one deterministic time and choosing an arbitrary probability law are different problems.
 
-## Three companion papers
+## Four companion papers
 
 Study | English | 中文
 ---|---|---
 Exact mixing on cycles | [PDF](paper/paper.pdf) · [TeX](paper/paper.tex) | [PDF](paper/paper-zh.pdf) · [TeX](paper/paper-zh.tex)
 Observation horizons | [PDF](paper/time.pdf) · [TeX](paper/time.tex) | [PDF](paper/time-zh.pdf) · [TeX](paper/time-zh.tex)
 Exact limit on odd cycles | [PDF](paper/limit.pdf) · [TeX](paper/limit.tex) | [PDF](paper/limit-zh.pdf) · [TeX](paper/limit-zh.tex)
+A polynomial lower bound on even cycles | [PDF](paper/even.pdf) · [TeX](paper/even.tex) | [PDF](paper/even-zh.pdf) · [TeX](paper/even-zh.tex)
 
 ### 1. Exact mixing and the clock
 
@@ -41,7 +42,7 @@ In the second paper $A$ denotes a real scale factor, and $A_n$ the adjacency mat
 - For fixed $A\ge0$ the optimum tends to $\max(1-A,0)$. For fixed $0<A<1$ the first improvement over $1-A$ is asymptotic to $A^{1/3}(\log n/n)^{2/3}/2$.
 - Throughout $|A-1|=O(n^{-2/3})$, the optimal error is of order $n^{-2/3}$. At the critical scale every asymptotically uniform protocol has the same limiting density $r/\sqrt{1-r^2}$ on $(0,1)$ for $r=4t/n$.
 - For each fixed $A>1$, odd cycles allow exponentially small error. Paper II obtained the preliminary estimates $1.24965\le\liminf 4T_n/n\le\limsup 4T_n/n\le1.343$ along odd lengths.
-- For even lengths the optimum at fixed $A>1$ has order $1/n$. Uniformly for $0\le\delta\le1/4$ it has order $1/(n\sqrt{\delta+n^{-2/3}})$ at $A=1+\delta$. Exact mixing needs $T_n=\Omega(n\sqrt{\log n})$ along even lengths. A matching upper bound is open.
+- For even lengths the optimum at fixed $A>1$ has order $1/n$. Uniformly for $0\le\delta\le1/4$ it has order $1/(n\sqrt{\delta+n^{-2/3}})$ at $A=1+\delta$. Paper II proves the preliminary lower bound $T_n=\Omega(n\sqrt{\log n})$ along even lengths.
 - On $C_6$ the unique earliest rule uses three times and ends at $2.6957875757\ldots$. A two-time rule exists, but the earliest one ends strictly later at $2.6973626544\ldots$. The algebraic formulas and optimality proofs are in §9.
 
 ![Errors of explicit observation protocols](figures/protocols.png)
@@ -63,15 +64,26 @@ The limit is an attained minimum in a planar potential problem. The required Fou
 
 Thus $5/4$, suggested by the half-step examples, cannot be the continuous limit. The true half-step limit is still unknown. The result gives no explicit size of onset, closed form for $\gamma$ or matching bound for even cycles.
 
+### 4. A polynomial obstruction on even cycles
+
+For some absolute constants $c,C>0$, all sufficiently large even $n$ satisfy
+
+$$
+\mathcal E_n(A)\ge \frac{1}{n}\exp(-C A^2)
+\quad (1\le A\le c n^{1/7}),\qquad T_n\ge(c/4)n^{8/7}.
+$$
+
+The first inequality covers arbitrarily chosen observation laws on the indicated interval. The second follows by taking the largest allowed $A$. Even cycles have two alternating angular grids in the Fourier response. Interpolating them constrains the phases of paths going around the ring. A separate weighted sum of the probabilities near the opposite site detects an obstruction that these phases cannot cancel. The proof is analytic. The last section gives an example showing why the phase constraint is essential. The sharp exponent and a matching upper bound remain open.
+
 ## Evidence and originality
 
 The argument combines the Fourier response of a cycle with integer certificates for a finite part, then uses a uniform moment inequality for the rest. The complex-variable polynomial in the first paper's §8 already occurs in [Quantum4242's path manuscript](https://github.com/Quantum4242/path-uniform-mixing-classification/blob/main/paper/detailed-proof.md). We credit it explicitly. The cycle-specific analysis includes the real parity decomposition, counts of short folded relations, and a proof of strict separation failure for all lengths. The timing results are a separate optimization. [The literature review](SOURCES.md) did not locate an earlier public proof with this scope. Priority remains uncertain.
 
-Lean verifies the matrix-to-Fourier reduction, conservation, the square and hexagon results, the exact sine-node criterion for odd cycles and selected implications. It does not verify the entire cycle theorem or the asymptotic analysis. The numerical illustrations are independent of the proofs.
+Lean verifies the matrix-to-Fourier reduction, conservation, the square and hexagon results, the odd-cycle sine-node criterion, the two-grid criterion, total variation inequalities and selected implications. It does not verify the entire cycle theorem or the asymptotic analysis. The numerical illustrations are independent of the proofs.
 
 ## Reproduce
 
-From this directory, with Python 3.13 and a C++17 compiler, use an isolated environment. After setup, the quick check samples the first two studies. Use `limit` for Paper III. The full run includes all three studies, both complete orbit replays and all grid proofs.
+From this directory, with Python 3.13 and a C++17 compiler, use an isolated environment. After setup, the quick check samples the first two studies. Use `limit` for Paper III and `even` for the Paper IV diagnostics. The full run includes all four studies, both complete orbit replays and all grid proofs.
 
 ```sh
 python3 -m venv .venv
@@ -79,7 +91,8 @@ python3 -m venv .venv
 python3 -m pip install -r requirements.txt
 python3 verify.py quick
 python3 verify.py limit
+python3 verify.py even
 python3 verify.py full
 ```
 
-The largest grid check needs several GB of memory. For the existence proof alone, `python3 verify.py existence` needs no third-party Python packages. To build all six PDFs, use `bash paper/build.sh` with Tectonic 0.17.0 and the included figures. See [verification details](VERIFICATION.md) and [Lean replay](formal/README.md) for the exact scope and outputs.
+The largest grid check needs several GB of memory. For the existence proof alone, `python3 verify.py existence` needs no third-party Python packages. To build all eight PDFs, use `bash paper/build.sh` with Tectonic 0.17.0 and the included figures. See [verification details](VERIFICATION.md) and [Lean replay](formal/README.md) for the exact scope and outputs.

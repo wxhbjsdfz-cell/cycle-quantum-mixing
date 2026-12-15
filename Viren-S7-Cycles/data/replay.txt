@@ -34,7 +34,7 @@ Tail inequalities verified.
 9040 cycles / 193019 samples / max support 119 / max integer bits 1784
 min saved Haar fraction 0.00813464235624 at n=106
 scores SHA256 c96eb1a3e662d03c81331c17b1722d37da4ac87edc30fdd4bd42393e19fab5e6
-Full finite part verified in 193.1 s.
+Full finite part verified in 192.5 s.
 
 >>> tests/second_orbits
 cycles checked 1000
@@ -511,7 +511,7 @@ test_orbits_by_cosines (__main__.Dynamics.test_orbits_by_cosines) ... ok
 test_special_laws (__main__.Dynamics.test_special_laws) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.501s
+Ran 9 tests in 1.484s
 
 OK
 
@@ -611,7 +611,26 @@ ok
 test_witness_sensitivity (__main__.Limit.test_witness_sensitivity) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 3.644s
+Ran 4 tests in 3.641s
+
+OK
+
+>>> tests/strip_margins
+Scalar margins for smoothing, the periodic witness and the disk map verified.
+
+>>> tests/even_checks -v
+test_angular_kernel (__main__.Even.test_angular_kernel) ... ok
+test_gaussian_projection (__main__.Even.test_gaussian_projection) ... ok
+test_matrix_and_windings (__main__.Even.test_matrix_and_windings) ... ok
+test_phase_necessity (__main__.Even.test_phase_necessity) ... Single diagonal near the node 65536 2.000052188737297 -0.6388307605217536
+ok
+test_relative_growth_and_angles (__main__.Even.test_relative_growth_and_angles) ... ok
+test_stationary_diagonal (__main__.Even.test_stationary_diagonal) ... Largest diagonal discrepancy on the reference scale 0.011753285826105832
+ok
+test_two_grids_and_total_variation (__main__.Even.test_two_grids_and_total_variation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.595s
 
 OK
 

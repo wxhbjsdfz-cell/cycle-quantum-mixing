@@ -1,4 +1,4 @@
-import CycleMixing.Odd
+import CycleMixing.Even
 
 /-! The root imports all proofs. These declarations expose their final scope. -/
 #print axioms CycleMixing.matrix_test
@@ -11,3 +11,5 @@ import CycleMixing.Odd
 #print axioms CycleMixing.orbit_certificate
 #print axioms CycleMixing.odd_readout
 #print axioms CycleMixing.positive_combination
+#print axioms CycleMixing.grid_small
+#print axioms CycleMixing.site_small

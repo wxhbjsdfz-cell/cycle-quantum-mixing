@@ -8,13 +8,14 @@ Can a particle walking coherently on a ring be observed at a single random time 
 
 We give a computer-assisted proof of existence on **every simple cycle**. We also study the price of imposing a deadline. With hopping energy of magnitude one and $\hbar=1$, the ballistic time scale is $n/4$. Beyond this scale the parity of the ring changes the accuracy one can achieve.
 
-On odd cycles, let $T_n$ be the smallest deadline giving exactly uniform probabilities. We show that $4 T_n/n$ tends to a constant $\gamma$ with **$1.249792<\gamma\le 1.249799$**. Permitting a total variation error of $\exp(-5n/8)$ leaves the limit unchanged. The third study proves convergence and improves the earlier bounds in the second.
+On odd cycles, let $T_n$ be the smallest deadline giving exactly uniform probabilities. We show that $4 T_n/n$ tends to a constant $\gamma$ with **$1.249792<\gamma\le 1.249799$**. Permitting a total variation error of $\exp(-5n/8)$ leaves the limit unchanged. On even cycles, the fourth study proves **$T_n=\Omega(n^{8/7})$**. In particular no fixed multiple of $n$ suffices on every even cycle. These conclusions improve the exact-deadline bounds in the second study.
 
 | Study | English | 中文 |
 |---|---|---|
 | Exact mixing, minimum support on algebraic clocks, products and certified grids | [PDF](Viren-S7-Cycles/paper/paper.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper.tex) | [PDF](Viren-S7-Cycles/paper/paper-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/paper-zh.tex) |
 | Bounded observation times, optimal errors and the hexagon | [PDF](Viren-S7-Cycles/paper/time.pdf) · [LaTeX](Viren-S7-Cycles/paper/time.tex) | [PDF](Viren-S7-Cycles/paper/time-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/time-zh.tex) |
 | The exact limit on odd cycles and a variational characterization | [PDF](Viren-S7-Cycles/paper/limit.pdf) · [LaTeX](Viren-S7-Cycles/paper/limit.tex) | [PDF](Viren-S7-Cycles/paper/limit-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/limit-zh.tex) |
+| A polynomial lower bound for even cycles | [PDF](Viren-S7-Cycles/paper/even.pdf) · [LaTeX](Viren-S7-Cycles/paper/even.tex) | [PDF](Viren-S7-Cycles/paper/even-zh.pdf) · [LaTeX](Viren-S7-Cycles/paper/even-zh.tex) |
 
 The papers address the cycle family in the question of [Viren, §7](https://arxiv.org/pdf/2612.12347v2#page=12) and contribute to [Coutinho and Guo, Problem 4.6](https://doi.org/10.1515/spma-2024-0025). They leave the general classification of graphs and the separate single-deterministic-time problem open. [What the Lean proofs cover](Viren-S7-Cycles/formal/README.md).
 

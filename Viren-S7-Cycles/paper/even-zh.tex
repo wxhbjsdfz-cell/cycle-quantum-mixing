@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\newif\ifcn\cntrue
+\input{layout}
+\renewcommand{\preprintdate}{\both{16 December 2026}{2026 年 12 月 16 日}}
+\newcommand{\shorttitle}{偶环精确混合时间的幂次下界}
+\newcommand{\err}{\mathcal E}
+\newcommand{\odds}{\mathcal Q}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\osc}{\mathcal I}
+\newcommand{\tmu}{\mathbb E_{\mu}}
+\begin{document}
+\front{偶环随机观测精确混合时间的幂次下界}{偶环随机观测精确混合时间的幂次下界}
+\summary{%
+在长度为偶数 $n$ 的简单环上，从任一顶点开始连续时间量子行走，在 $[0,T]$ 内随机抽取一个时刻，只测量一次位置。本文证明，在单位跃迁强度下，精确均匀要求 $T=\Omega(n^{8/7})$。更一般地，若 $4T/n=A$ 且 $1\le A\le c n^{1/7}$，则平均位置分布的总变差误差至少为 $n^{-1}\exp(-C A^2)$，其中 $c,C$ 是绝对常数。我们在两组 Fourier 模上分别作复插值，约束奇数次绕行的振荡相位。随后对相对对跖点的奇偶位移赋予略有差别的角度权重，以检出这些绕行的贡献。围道估计在权重指数增长时仍保留相对精度。证明允许任意观测分布，不依赖有限计算。}
+{连续时间量子行走，均匀平均混合，环图，Bessel 函数，驻相法，观测时间}
+
+\section{时间尺度与障碍}
+设 $B_n$ 为简单环图的邻接矩阵，$p_j(t)=|(\exp(\ii tB_n))_{j0}|^2$。从支撑在 $[0,An/4]$ 内的 Borel 概率测度 $\mu$ 抽取时刻 $t$。记
+\[
+ \bar p_j=\tmu p_j(t),\qquad
+ \err_n(A)=\min_\mu\frac12\sum_{j=0}^{n-1}|\bar p_j-1/n|.
+\]
+由紧性，最小值可以取到。以 $T_n$ 表示使误差为零的最早截止时间。由平移不变性，初始顶点取零就代表任意初始顶点，同一分布对全部顶点有效。行走过程中没有中间测量。实际跃迁能量为 $J\ne0$ 时，采用无量纲时间 $t=|J|t_{\rm lab}/\hbar$。改变 $J$ 的符号使振幅取共轭。幺正性保证总概率守恒。
+
+这一观测模型源于对随机变量下混合矩阵平均值的研究 \cite{BCM}。我们的出发点是 \cite[第 7 节]{V} 中关于其他图族的问题。所有环图都存在精确混合的观测分布 \cite{Main}。若再限制观测截止时间，就有了新的优化问题。色散关系 $2\cos u$ 所对应的速度上限给出特征时间 $n/4$。对每个固定的 $A>1$，偶环最优误差为 $1/n$ 阶 \cite{Time}。沿奇数环长，归一化的精确混合截止时间 $4T_n/n$ 甚至有有限极限 \cite{Limit}。前文 \cite{Time} 已在偶环上给出 $n\sqrt{\log n}$ 量级的下界。本文把它加强如下。
+
+\begin{theorem}\label{thm}
+存在绝对常数 $c,C>0$，使对所有充分大的偶数 $n$ 及每个 $1\le A\le c n^{1/7}$，都有
+\begin{equation}\label{main}
+ \err_n(A)\ge n^{-1}\exp(-C A^2).
+\end{equation}
+特别地，$T_n\ge(c/4)n^{8/7}$。若容许误差至多为 $n^{-1}\exp(-C' n^{2/7})$，其中 $C'>Cc^2$，同一下界仍成立。
+\end{theorem}
+
+证明沿用 \cite{Time} 中的两个检验，并作三处改进。首先，在中间频率附近按奇偶性分别进行复圆盘内的插值，再沿虚方向取高斯平均，把增长权重直接放入 Bessel 积分。其次，区分对跖点两侧位移的奇偶性。两类权重稍有差别，正好能在移动前沿保留一个正项，否则这里的驻相公式可能给出两个几乎相等的量之差。最后，角度权重的变化尺度为 $A^{-3}$，最大值随 $A^2$ 指数增长。我们用相应驻点处的权重度量局部误差。当曲率为 $A^{-1}$ 阶时，驻相宽度可达 $\sqrt{A/n}$ 阶。要求这一宽度相对于 $A^{-3}$ 足够小，就解释了证明中的指数七。我们不主张这一指数最优。
+
+\section{两个精确变换}\label{transforms}
+假设 \eqref{main} 不成立。令 $c\downarrow0$ 且 $C\to\infty$，可取一列趋于无穷的偶数 $n=2m$ 及相应误差为 $\epsilon$ 的观测分布，使得
+\begin{equation}\label{seq}
+ A\to\infty,\qquad A^7/n\to0,\qquad
+ n\epsilon\,\exp(KA^2)\to0 \quad\text{对每个固定的 } K>0 .
+\end{equation}
+若 $A$ 沿某子列有界，可将其适当增大，使之充分缓慢地趋于无穷。例如，把 $A$ 与 $n^{1/14}$ 和 $(-\log(n\epsilon))^{1/4}$ 中较小者取最大值，误差为零时把第二项视为无穷。这仍满足支撑限制。下文所有极限均沿上述序列。带下标 $D$ 的常数可依赖于固定数 $D\ge1$。先对固定的 $D$ 令 $n\to\infty$，再考虑任意大的 $D$。记 $P(s)$ 为受绝对常数乘以 $1+s$ 的某个固定幂所控制的量，不同处可有不同含义。
+
+令 $a=4t/n\in[0,A]$。对 $r\in\Z$，记 $s_r=\sin(\pi r/n)$，并写成
+\begin{align}
+ S_r(a)&=\sum_j p_j(t)\exp(-2\pi\ii jr/n)
+  =\frac1n\sum_{j=0}^{n-1}
+  \cos\big(n a s_r\sin(\pi(2j+r)/n)\big),\label{S}\\
+ G_l(z)&=\tmu\frac1n\sum_{j=0}^{n-1}
+  \cos\big(n a z\sin(\pi(2j+l)/n)\big),\qquad l=0,1 .
+\end{align}
+在 Fourier 基下展开振幅的模平方即可得到第一个恒等式。特征值 $2\cos(2\pi j/n)$ 之差出现在指数中，配对后得到式中的余弦。误差条件推出
+\begin{equation}\label{small}
+ |G_{r\bmod 2}(s_r)|\le 2\epsilon\quad(n\nmid r),
+ \qquad |\bar p_j-1/n|\le\epsilon .
+\end{equation}
+对第二个变换，记 $\odds=\{q\in\N:q\ \text{为奇数},\,1\le q\le2A+2\}$，并令 $\omega_q=(-1)^{(q-1)m/2}$。记 $J_j$ 为第一类 Bessel 函数。当 $|k|\le n/4$ 时，
+\begin{align}
+ p_{m+k}(t)
+ &=\left(\sum_{q\in\odds}\omega_q
+    \{J_{qm+k}(ma)+(-1)^k J_{qm-k}(ma)\}\right)^2+O(\exp(-c_1 n)).\label{pair}
+\end{align}
+事实上，利用生成函数 \cite{DLMF} 可得振幅为 $\sum_{j\equiv m+k\bmod n}\ii^jJ_j(ma)$。把 $qm+k$ 与 $-qm+k$ 配对，使用 $J_{-j}=(-1)^jJ_j$。共同相位为 $\ii^{m+k}$。在积分
+\begin{equation}\label{bessel}
+ J_j(x)=\frac1{2\pi}\int_{-\pi}^{\pi}\exp(\ii(ju-x\sin u))\dd u
+\end{equation}
+中，沿虚轴向上平移一个固定小量，舍去的正阶项就有可求和的指数尾界。这里和下文均可适当减小指数尾界中的正常数。
+
+\subsection{必须有一部分观测越过首个前沿}
+对 $q\in\odds$，定义
+\begin{equation}\label{data}
+ b_q=\sqrt{(a^2-q^2)_+},\quad
+ \theta_q=\begin{cases}\arccos(q/a)&a>q,\\0&a\le q,\end{cases}\qquad
+ \Phi_q=m(b_q-q\theta_q)-\pi/4 .
+\end{equation}
+固定 $D\ge1$，设
+\[
+ W_q=b_q^{3/2}\exp(D b_q^2),\qquad W=\tmu W_1.
+\]
+我们先证明，存在绝对常数 $c_2,c_3>0$，使得对充分大的 $n$ 有
+\begin{equation}\label{Wlower}
+ W\ge c_2\exp(c_3 D)
+\end{equation}
+在 $k=1$ 时，\eqref{pair} 中的括号等于 $-2J'_{qm}(ma)$。若 $a\ge1/2$，则 $\sqrt n|J'_{qm}(ma)|\le C/\sqrt a$。为此将 \eqref{bessel} 求导，并按距 $0,\pm\pi$ 的距离 $s$ 作二进分割。相位 $qu-a\sin u$ 的二阶导数绝对值至少为 $c a s$，振幅 $\sin u$ 的上确界与变差之和为 $O(s)$。由二阶导数估计 \cite[第八章]{Stein}，每段归一化积分的界为 $C\sqrt{s/a}$，可以求和。移动围道可知 $q>2a+1$ 的项之和指数小，$a<1/2$ 时所有项之和也指数小。因此 $n p_{m+1}\le C(1+a)$。
+
+当 $\delta$ 足够小且 $a\le1+\delta$ 时，只有 $q=1$ 可能有主要贡献。先限制在 $|u|\le\delta^{1/3}$，若 $a\ge1/2$，归一化后的贡献为 $O(\delta^{1/6})$。在其余部分，对这个固定的小 $\delta$，$1-a\cos u$ 与零保持正距离。分部积分后归一化即得 $o(1)$。固定一个充分小的 $\delta>0$，使对大 $n$ 在此范围内有 $n p_{m+1}\le1/4$。由于 $n\bar p_{m+1}\to1$，可得 $\tmu[(1+a)\ind_{a\ge1+\delta}]\ge c>0$。在这条半直线上，$W_1/(1+a)\ge c_2'\exp(c_3D)$，故 \eqref{Wlower} 成立。
+
+
+\section{中间频率附近的插值}\label{middle}
+第一项检验给出的结论为
+\begin{equation}\label{phase}
+ \sum_{q\in\odds}\tmu\big[W_q\cos(2\Phi_q+\pi/4)\big]=o_D(1+W).
+\end{equation}
+先推出一个期望很小的精确积分。求其渐近式时要用到两项检验所共有的估计。
+
+\begin{lemma}\label{analytic}
+取 $g(x)=x^2\exp(Dx^2)$，则
+\begin{equation}\label{moment}
+ \tmu\sum_{q\in\odds}\frac{\sqrt n}{2\pi}\int_{-\pi}^{\pi}
+ \exp\big(\ii n(qu-a\sin u)\big)\,g(a\sin u)\dd u=o_D(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+设 $X$ 是方差为 $2D$ 的中心实高斯变量。对实数 $y$，
+\[
+ \E_X\frac{X^2-2D}{4D^2}\exp(Xy)=g(y).
+\]
+我们证明，按以上权重对两个 $G_l(1+\ii X/n)$ 分别取高斯积分，结果均为 $o_D(n^{-1/2})$。实轴上有 $|G_l(1+\ii x/n)|\le\exp(A|x|)$，所以只要 $L_D$ 充分大，由高斯尾界，舍去 $|x|>B=L_D\sqrt{A^2+\log n}$ 只引入 $O_D(n^{-2})$ 的误差。
+
+写 $F_l(w)=G_l(1-Bw/n)$。取小的绝对常数 $\alpha>0$ 和充分大的固定常数 $K_D$，设 $M=\lceil K_D A^2+\alpha\log n\rceil$。在下列 $M$ 个点处插值 $F_l$，
+\[
+ w_j=\frac{n}{B}(1-\cos(\pi d_j/n))\in[1,2],\qquad
+ m+d_j\equiv l\pmod2 .
+\]
+可以按升序选取这些点，使其间距至少为 $1/(2M)$。事实上，$d_j$ 为 $\sqrt{nB}$ 阶，在此范围内相邻可用整数带来的步长为 $O(1/\sqrt{nB})$。由于 $M/\sqrt{nB}\to0$，可以逼近 $M$ 个等长子区间的中点。相应频率的下标模 $n$ 均不为零。由 \eqref{small} 知每个函数值的模至多为 $2\epsilon$。在 $|w|\le1$ 上，插值多项式的模以 $2\epsilon C_0^M$ 为界，其中 $C_0$ 为绝对常数。各 Lagrange 基函数的模之和不超过
+\[
+ (6M)^{M-1}\sum_{j=1}^M\frac1{(j-1)!(M-j)!}\le C_0^M .
+\]
+由圆周 $|w|=R>4$ 上的插值余项围道公式，单位圆盘内的剩余误差至多为
+\[
+ 2\exp(RAB)\left(\frac{3}{R-2}\right)^M .
+\]
+这是对 $F_l(\zeta)/(\zeta-w)$ 乘以 $(w-w_j)/(\zeta-w_j)$ 的连乘积后作围道积分得到的，其中 $|F_l(\zeta)|\le\exp(RAB)$。先取 $\alpha$ 使 $\alpha\log C_0<1/4$，再取 $R$ 使 $\alpha\log((R-2)/3)>4$。因 $RAB\le C_{D,R}A^2+\log n$，故可取 $K_D$ 使余项为 $O(n^{-2})$。由 \eqref{seq}，多项式为 $o_D(n^{-1/2})$。代入 $w=-\ii X/B$ 即得所需积分估计。
+
+在 \eqref{S} 的两组角度网格上分别平均 $\exp(-\ii n a\sin u)g(a\sin u)$。虚部由对称性抵消。由上述计算，两个网格平均值之差的期望为 $o_D(n^{-1/2})$。Fourier 展开筛出 $n$ 的奇数倍，系数为二。由于 $n$ 是偶数，作代换 $u\mapsto\pi-u$ 可见每个倍数取正负两种符号时积分相同。因此，两者之差除以四，正好给出 \eqref{moment} 中乘 $\sqrt n$ 和截断阶数 $q$ 之前的和。沿虚轴向上移动一个固定小量后，省略的各阶具有可求和的指数小尾界。移后的新因子绝对值至多为 $P(A)\exp(C_D A^2)$。这也说明可以使用 Fourier 级数。
+\end{proof}
+
+\section{同时利用奇偶位移的检验}\label{weight}
+固定 $L=1+1/100$。对实数 $z\in[0,1]$，定义
+\begin{equation}\label{h}
+ R_z=\frac1{z+A^{-6}},\qquad
+ h(z)=\frac{R_z^{5/4}\exp(D(R_z-1))}{1+\exp(2D(R_z-2A^2))},
+ \qquad P_0(x)=h(\sin^2(x/2)).
+\end{equation}
+所用角度权重为实值、偶对称、$2\pi$ 周期的函数，
+\begin{equation}\label{H}
+ H(x)=P_0(x)+L P_0(\pi+x)=\sum_{k\in\Z} c_k\exp(\ii kx).
+\end{equation}
+特别地，$H(0)=L+o_D(1)$，$H(\pi)=1+o_D(1)$。对零点的正则化使权重解析，分母则压低了极小角度处的人为尖峰。
+
+\begin{lemma}\label{strip}
+存在固定的 $\kappa_D>0$，使得取 $s=\kappa_D A^{-3}$ 后，函数 $P_0$ 可解析延拓至 $|\im x|\le4s$，上确界至多为 $\exp(C_D A^2)$。对实数 $x$ 和 $|y|\le 4s$，有
+\begin{equation}\label{localh}
+ |P_0(x+\ii y)|+A^{-3}|P_0'(x+\ii y)|\le C_D\big(P_0(x)+A^{-12}\big).
+\end{equation}
+对实角度位移 $v$，有
+\begin{equation}\label{transport}
+ P_0(x+v)+A^{-12}\le (P_0(x)+A^{-12})\exp(C_D A^3 |v|).
+\end{equation}
+若 $\sin^2(x/2)$ 与零保持正距离，则在此带内前两阶导数关于 $A$ 一致有界，常数可依赖于 $D$ 及距离下界。在模 $2\pi$ 意义下 $|x|\le1/(3A)$ 的区域，也有相同的导数有界性。
+\end{lemma}
+\begin{proof}
+对实数 $x$ 写 $z=\sin^2(x/2)$ 和 $R=R_z$。大小为 $|y|\le4s$ 的竖直位移使 $z$ 的改变量至多为 $C(|y|\sqrt z+y^2)$。因此 $R$ 的相对改变量至多为 $C\kappa_D$，绝对改变量至多为 $C |y| R^{3/2}$。于是 $R^{5/4}$ 在实轴上取正值的分支在此有良好定义。当 $R\le8A^2$ 时，取 $\kappa_D$ 充分小，使 $D R$ 的改变量之模不超过 $1/10$。此时 \eqref{h} 的分母模与实轴上的值同阶。求导时使用 $|R'|\le C R^{3/2}$，这里的撇号表示对角度求导。因而 \eqref{localh} 在这一区域成立。
+若 $R>8A^2$，扰动后倒数的实部至少为 $3R/4$。把分子与分母同时除以分母中的指数项，得函数及其前两阶导数的模都不超过 $P(A) C_D\exp(-2D A^2)$。当 $A$ 足够大时，这也处理了 $|x|\le1/(3A)$。另一个导数界在离开零点的紧角度集合上直接成立。相同估计给出全局界，再沿实轴积分 $P_0+A^{-12}$ 的对数导数即得 \eqref{transport}。
+\end{proof}
+
+特别地，由移动围道可得 $|c_k|\le \exp(C_D A^2-2s|k|)$。因此
+\begin{equation}\label{angleleft}
+ n\sum_{k\in\Z}c_k\bar p_{m+k}=H(0)+o_D(1)=L+o_D(1)
+\end{equation}
+这里用到 \eqref{small} 和 \eqref{seq}，位置按模 $n$ 计算。
+
+对实角度的函数 $f$，定义
+\[
+ \osc_{q,N}^{\pm}(f)=\frac{\sqrt N}{2\pi}\int_{-\pi}^{\pi}
+   \exp(\pm\ii N F_q(u))f(u)\dd u,\qquad
+ F_q(u)=q u-a\sin u,\qquad N=m\ \text{or}\ n .
+\]
+用张量积记号表示关于 $u,v$ 的独立积分。定义
+\begin{equation}\label{Bp}
+ \cB_{pq}=2(\osc_{p,m}^+\otimes\osc_{q,m}^-)(\mathcal K),\qquad
+ \mathcal K(u,v)=2\big[H(u-v)+H(\pi+u+v)\big].
+\end{equation}
+外部因子二来自 $n=2m$。直接展开 \eqref{pair}，得到
+\begin{equation}\label{angletotal}
+ L+o_D(1)=\tmu\sum_{p,q\in\odds}\omega_p\omega_q\cB_{pq}.
+\end{equation}
+事实上，对每一对实 Bessel 因子，分别取指数中符号相反的积分表示后相乘。含 $k$ 的因子是 $(\exp(\ii ku)+(-1)^k\exp(-\ii ku))$ 及其在 $v$ 处的共轭。两者乘积的加权和就是 $\mathcal K$。可以先截断到 $|k|\le n/4$，再利用 Fourier 尾界及 $|J_j(ma)|\le1$ 将积分扩展至所有 $k$。\eqref{pair} 中原有的指数小误差仍可忽略。特别地，\eqref{angletotal} 中的对角项不再带有绕行符号。
+
+
+\section{积分的一致估计}\label{contours}
+以下给出所需的围道估计。由于观测分布可随 $n$ 任意变化，对未知时间 $a$ 的一致性十分关键。权重在驻点以外可以比驻点处大一个指数因子。
+
+固定 $\lambda=1/100$。若 $a>q$ 且 $\theta_q\ge\lambda/A$，称 $q$ 为常规指标。若 $a\le q(1-\lambda^2/A^2)$，称为非活跃指标。其余称为过渡指标。此时 $|a-q|\le 2q\lambda^2/A^2$，所以至多有一个过渡指标。对非活跃指标，将 $\osc_{q,N}^{\pm}$ 中的 $u$ 平移 $\pm\ii s$。移后的指数因子之模至多为 $\exp(-c_D n q/A^5)$，这是因为
+\[
+ q s-a\cos u\,\sinh s\ge c q s/A^2\qquad (u\ \text{为实数}).
+\]
+两项检验中相应的项求和后均为 $O_D(n^{-10})$。事实上，$n/A^5$ 的增长快于 $A^2$ 和 $\log n$，足以抵消多项式因子及 $g,H$ 的全局界。
+
+\subsection{常规驻点}
+对常规指标 $q$，简记 $\theta=\theta_q$，$b=b_q=a\sin\theta$，则 $b\ge c a/A$。在 $0\le t\le\pi$ 上，将 $\osc_{q,N}^+$ 中的路径变形为
+\begin{equation}\label{bend}
+ u=t+\ii\,\operatorname{sgn}(t-\theta)\min(|t-\theta|,s).
+\end{equation}
+在负半圆上用反射 $u\mapsto-\bar u$。对 $\osc^-$ 取共轭围道。两段在零点相接，在 $\pm\pi$ 处则由周期性相合。令 $d$ 表示实部到该半圆中驻点的距离，指数因子的模以如下表达式为界，
+\begin{equation}\label{dec}
+ \exp\{-c n b d\min(d,s)\}.
+\end{equation}
+事实上，在正半圆上，由余弦差的和差化积公式有 $|q-a\cos t|\ge c b|t-\theta|$。记 $y=\im u$，$\im F_q(t+\ii y)$ 与 $y F_q'(t)$ 之差为 $O(a|y|^3)$。由于 $as/b=O_D(A^{-2})$，该差可以吸收。
+
+下面给出三个推论，并保留 $b$ 很小时所需的精度。
+\begin{enumerate}
+\item 当 $j=0,1$ 时，把绝对值界 \eqref{dec} 乘以 $\sqrt N\,d^j\exp(C_D A^3d)$ 后在一个半圆上积分，结果为
+\begin{equation}\label{mom}
+ O_D\!\left(b^{-1/2}(nb)^{-j/2}\right).
+\end{equation}
+对 $d\le s$，使用高斯积分，因为 $A^3/\sqrt{nb}\to0$ 一致成立。对 $d>s$，线性衰减率 $c n b s$ 比 $C_D A^3$ 增长更快，并且 $s\sqrt{nb}\to\infty$。这些论断恰好用到了 $A^7/n\to0$。若 $j=0$ 且去掉增长的指数因子，则每个固定 $D$ 下，当 $n$ 充分大时隐含常数均可取为绝对常数。
+
+\item 若振幅为一，则在包含 $\osc_{q,N}^+$ 的归一化因子后，正半圆在 \eqref{bend} 围道上的贡献为
+\begin{equation}\label{saddle}
+ \frac{\exp(-\ii\Phi_{q,N})}{\sqrt{2\pi b}}+
+ O\left(\frac{a}{\sqrt n b^2}\right),\qquad
+ \Phi_{q,N}=N(b-q\theta)-\pi/4 .
+\end{equation}
+负半圆取其共轭。为了得到一致误差，把弯曲围道积分与实半圆积分比较。由 $a-q=b^2/(a+q)$，两条端点连接段的代价为 $O(1/(\sqrt n (a-q)))=O(a/(\sqrt n b^2))$。对振幅为一的情形，可另取弯折高度 $s'=c_4 b/a$，其中 $c_4>0$ 为充分小的绝对常数。以 $s'$ 代替 $s$ 后，\eqref{dec} 和连接段的界仍成立。当 $d\le s'$ 时，用 $F_q(\theta)+b(u-\theta)^2/2$ 替换相位。积分误差至多为
+\[
+ C\sqrt n\, n a\int_0^\infty v^3\exp(-c n b v^2)\dd v
+ \le C a/(\sqrt n b^2),
+\]
+其中 $v$ 表示距离。沿两个指数之间的线段积分导数即得这一估计，二者的实部均满足所示上界。由 \eqref{dec}，延长高斯积分及其余围道的代价至多为 $C/(\sqrt n b s')$。沿斜率为一的直线计算高斯积分得到 \eqref{saddle}。特别地，
+\begin{equation}\label{Z}
+ Z_q:=\sqrt n J_{qm}(ma)=\frac{2\cos\Phi_q}{\sqrt{\pi b_q}}+
+ O(a/(\sqrt n b_q^2)).
+\end{equation}
+
+\item 对两个常规指标 $p,q$，在 $\mathcal K$ 中代入 $u=\pm\theta_p,\ v=\pm\theta_q$，并乘以符号相应的两个 \eqref{saddle} 主项，即得 $\cB_{pq}$ 的主项。对该表达式中每一处角度 $x$ 上的 $P_0$，相应误差至多为
+\begin{equation}\label{rel}
+ \frac{o_D(1)}{\sqrt{b_p b_q}}(P_0(x)+A^{-12})
+\end{equation}
+这是对两个指标和 $a$ 的一致界。确实，在积分前先减去常数 $P_0(x)$。由 \eqref{localh} 和 \eqref{transport}，这个因子的改变量不超过
+\[
+ C_D(P_0(x)+A^{-12}) A^3(d_1+d_2)
+       \exp(C_D A^3(d_1+d_2)),
+\]
+其中 $d_i$ 是两个实距离。对各变量分别使用 \eqref{mom}。对常数部分，\eqref{saddle} 中的加性误差相对其主项为 $O(a/(\sqrt n b^{3/2}))=o(1)$。因此 \eqref{rel} 是以局部权重为尺度的绝对误差界，与各项之和的符号无关。
+
+对角项 $p=q$ 在 $\sin^2(x/2)\ge1/2$ 时还有更强的误差估计
+\begin{equation}\label{smooth}
+ C_D a/(\sqrt n b_q^2)+O_D(n^{-10}).
+\end{equation}
+当 $d_1+d_2\le1/10$ 时，角度因子的一阶导数有界。把这个 Lipschitz 界代入 \eqref{mom}，并使用 $b_q\le a$。在其余部分使用 \eqref{dec} 和全局权重界，因为 $n b_q s\ge c_D n/A^4$。常数部分由 \eqref{saddle} 处理。每个 $a$ 处，\eqref{smooth} 对所有常规指标求和后都一致趋于零，因为指标数至多为 $a$ 且 $b_q\ge c a/A$。
+\end{enumerate}
+
+\subsection{前沿附近的积分}\label{moving}
+以下用到两种实短区间。对过渡指标 $q$，取 $r=1/(10A)$。若 $q\ge3$ 且 $|a-q|\le10^{-4}$，即使 $q$ 是常规指标，也会用到 $r=1/(10\sqrt a)$。两种情形都把 $[-r,r]$ 留在实轴上，将圆周其余部分平移 $\pm\ii s$，在短区间的两个端点用竖直线段连接。即便使用权重的全局指数界，平移后的部分仍可忽略。事实上，当实数 $u$ 满足 $r\le|u|\le\pi$ 时，由 $1-\cos r\ge r^2/3$，第一种情形下 $F_q'(u)\ge c q/A^2$，第二种情形下 $F_q'(u)\ge c$。在竖直线段上，导数实部也满足相差至多一个常数因子的相应下界。
+
+对任一选择的 $r$，记 $I$ 为 $\osc_{q,N}^{\pm}$ 限制到实短区间及其两条竖直连接段所得的积分，方向与变形后的围道一致。若 $f$ 在这些部分的邻域解析，则
+\begin{equation}\label{cluster}
+ \left| I(f)-\sqrt N J_{qN}(Na)f(0)\right|
+ \le C\left(\sqrt{r/a}+\frac{A^2 r}{\sqrt n}\right)
+ \sup |f'| + O_D(n^{-10}) |f(0)|.
+\end{equation}
+上确界取遍这些部分。对常数项，补回可忽略的平移围道。对剩余项，在实短区间的二进分段上使用 $f(u)-f(0)$，方法与第 \ref{transforms} 节相同。距零点为 $d$ 处的振幅和变差以 $C d\sup|f'|$ 为界，且 $|F_q''|\ge c a d$。求和得 $C\sqrt{r/a}\sup|f'|$。连接段上的估计来自对沿竖直方向的指数衰减作积分。对充分大的 $n$，连接段短于 $r$。两种指数符号下上述估计均成立。
+
+
+\section{相位和对角项的估计}\label{diagonal}
+\subsection{完成第一项检验}
+对常规指标，将 \eqref{mom} 及 \eqref{saddle} 用于 \eqref{moment} 中 $N=n$ 的项。两个驻点处的振幅均为 $b_q^2\exp(D b_q^2)$。由 $a^2s^2=o(1)$，变形后整条围道上的角度导数以 $C_D a^2(1+a^2)\exp(D a^2)$ 为界。减去驻点处的值可得一致公式
+\begin{align}
+ &\osc_{q,n}^+\big(g(a\sin(\cdot))\big)
+ =\sqrt{2/\pi}\,W_q\cos(2\Phi_q+\pi/4) \nonumber\\
+ &\hspace{36mm}+
+ O_D\!\left(\frac{\exp(D a^2)}{\sqrt n}
+   \left(a+\frac{a^2(1+a^2)}{b_q}\right)\right).
+ \label{gasy}
+\end{align}
+这里 $\Phi_{q,n}=2\Phi_q+\pi/4$。对常规指标求和后误差为 $o_D(1+W_1)$。具体而言，
+\[
+ \sum_{\text{常规 }q}\frac1{b_q}\le C(1+A/a).
+\]
+小于 $a$ 的最近指标的代价至多为 $C A/a$。其余指标使用 $b_q\ge\sqrt{a(a-q)}$，对平方根的倒数求和。当 $a\ge2$ 时，所得误差除以 $1+W_1$ 后总计至多为 $C_D A^{5/2}/\sqrt n$。当 $1\le a<2$ 时，相应界为 $O_D(A/\sqrt n)$。
+
+对过渡指标，取 $r=1/(10A)$，使用 \eqref{cluster} 和 $g(0)=0$。短区间及连接段上的角度导数至多为 $C_D a^2/A$。所以这一贡献和相应的 $W_q$ 都为 $O_D((a/A)^{3/2})$，一致地为 $o_D(1+W_1)$。对非活跃指标有 $W_q=0$。在 \eqref{gasy} 中取期望，再用引理 \ref{analytic} 即证 \eqref{phase}。
+
+对所有 $q\in\odds$，都有 $W_q\le\exp(-D(q^2-1))W_1$。下列初等不等式
+\[
+ \cos(2x+\pi/4)\le-1/\sqrt2+2|\cos x|
+ \le-1/\sqrt2+1/4+4\cos^2x
+\]
+可由展开余弦及配方得到。因此，由 \eqref{phase} 及 \eqref{Wlower}，对每个充分大的固定 $D$，只要 $n$ 充分大就有
+\begin{equation}\label{cos}
+ \tmu[W_1\cos^2\Phi_1]\ge W/12
+\end{equation}
+特别地，第一次绕行在上述权重下不能集中于其位置概率振荡因子的零点附近。
+
+\subsection{常规对角项}
+余下证明中，取平均前的估计均对 $a$ 逐点成立。对常规指标 $q$，记
+\[
+ R_q^*=h(q^2/a^2),\qquad S_q^*=h(1-q^2/a^2),\qquad \eta=L-1=1/100 .
+\]
+这两个值对应两个互余角。加星号是为了与 \eqref{h} 中的倒数和 \eqref{S} 中的响应区分。对 \eqref{Bp} 进行四个驻点的计算后，$\cB_{qq}$ 主项为
+\begin{align}
+ &\frac4{\pi b_q}
+  \big\{H(0)+R_q^*+L S_q^*+
+           \big(H(\pi)+S_q^*+L R_q^*\big)\cos(2\Phi_q)\big\}\nonumber\\
+ &=\frac4{\pi b_q}
+ \big\{2(H(\pi)+S_q^*+L R_q^*)\cos^2\Phi_q
+      +\eta(h(1)-h(0)+S_q^*-R_q^*)\big\}.
+ \label{diag}
+\end{align}
+具体地，$u,v$ 同号的驻点在 $\mathcal K$ 中给出 $2[H(0)+H(\pi+2\theta_q)]$，异号时则给出 $2[H(2\theta_q)+H(\pi)]$。这解释了 $R_q^*$ 与 $S_q^*$ 的不同作用。
+
+记录由此得到的下界。用 $\sum_{\rm reg}$ 表示对所有常规指标求和。对每个固定 $D\ge1$，有
+\begin{equation}\label{positive}
+ \sum_{\rm reg}\cB_{qq}
+ \ge\frac4\pi\left\{
+  (2L-o_D(1))W_1\cos^2\Phi_1
+  -\left(\frac1{20}+o_D(1)\right)W_1
+  +\sum_{\rm reg}\frac{\cos^2\Phi_q}{b_q}\right\}-o_D(1).
+\end{equation}
+这里及下文记为 $o_D(1)$ 的误差，均可用对 $a$ 一致趋于零的标量控制。
+
+为证明此式，先注意到
+\begin{equation}\label{hR}
+ R_q^*=(1+o_D(1))(a/q)^{5/2}\exp(D b_q^2/q^2).
+\end{equation}
+事实上 $q^2/a^2\ge A^{-2}$，故加上 $A^{-6}$ 后，倒数的改变量至多为 $A^{-2}$，而 \eqref{h} 分母中的指数项至多为 $\exp(-2D A^2)$。因此，若 $q=1$ 是常规指标，则 $R_1^*/b_1\ge(1-o_D(1))W_1$。若 $1$ 不是常规指标，则 $W_1=o_D(1)$。对充分大的 $n$，\eqref{diag} 中的 $2H(\pi)$ 大于一，所以可保留 \eqref{positive} 中的最后一个和。
+
+对误差项，只要 $h$ 的自变量至少为 $1/2$，就使用 \eqref{smooth}。这些误差的和为 $o_D(1)$。\eqref{rel} 中来自 $A^{-12}$ 的贡献总计也为 $o_D(1)$。对每个指标，剩余误差不超过下式，其中在等号处同时计入了 $R_q^*$ 和 $S_q^*$，
+\[
+ \frac{o_D(1)}{b_q}
+ \left(S_q^*\ind_{b_q\le q}+R_q^*\ind_{b_q\ge q}\right).
+\]
+当 $b_q\le q$ 时，$R_q^*\le C_D$。若 $1-q^2/a^2\ge A^{-2}$，则 $S_q^*\ge R_q^*$，因为由 \eqref{h} 知对大 $A$ 函数 $h$ 在 $[A^{-2},1]$ 上递减。于是 $h(1)-h(0)+S_q^*-R_q^*\ge c_D S_q^*$，其中 $c_D>0$ 是固定常数。例如可用 $h(1)-h(0)\ge1/2$，再按 $S_q^*=2 C_D$ 分成两种情形。若 $1-q^2/a^2<A^{-2}$，则由 $h$ 在 $[1/2,1]$ 上导数有界可得 $R_q^*-h(1)\le C_D b_q^2/q^2$。此时 $b_q\le2q/A$，而 $h(0)$ 关于 $A^2$ 指数小。因此 $\eta S_q^*$ 足以吸收相应误差，除以 $b_q$ 后可能的总损失为 $O_D((1+\log A)/A)$。这正是需要 $\eta>0$ 的地方。
+
+当 $b_q\ge q$ 时，可略去 \eqref{diag} 第二项中的 $S_q^*$，并使用
+\[
+ \frac{R_q^*}{b_q}\le (1+o_D(1))\,2^{5/4} q^{-5/2} W_q .
+\]
+因为 $\sum_{q\in\odds}\exp(-D(q^2-1))\le 2$ 且 $2\eta\,2^{5/4}<1/20$，所以负项和剩余误差都在 \eqref{positive} 的容许范围内。下界得证。
+
+\subsection{过渡对角项}
+若 $q$ 为过渡指标，用 \eqref{cluster} 中 $r=1/(10A)$ 的方式将两条围道变形。在保留的各段上，\eqref{Bp} 中的核、两个一阶偏导数和混合二阶偏导数的模都不超过 $C_D$，这是引理 \ref{strip} 的推论。事实上，各自变量实部到零或 $\pi$ 的距离在 $1/(5A)$ 内，虚部至多为 $2s$。两次应用 \eqref{cluster} 可得
+\begin{equation}\label{transition}
+ \cB_{qq}=4(H(0)+H(\pi)) Z_q^2+o_D(1)(1+|Z_q|)\ge Z_q^2-o_D(1).
+\end{equation}
+更具体地说，在函数及一阶导数有界的空间上，每个受限泛函与零点评价泛函乘以 $Z_q/\sqrt2$ 之差的算子范数为 $O_D(A^{-1/2})$。计算双变量的误差时使用混合导数界。只要有一条围道处在平移过的外部区域，贡献即由全局估计知可忽略。最后一个不等式来自配方。这一处理包括 $a=q$，不必除以一个趋于零的曲率。
+
+
+\section{交叉项及证明的完成}\label{cross}
+我们证明，用掉 \eqref{positive} 和 \eqref{transition} 中最后正项的一部分后，所有可能不利的交叉项总量至多为
+\begin{equation}\label{smallcross}
+ \eta_D W_1+o_D(1),\qquad \eta_D\to0\quad(D\to\infty).
+\end{equation}
+每一对的两种顺序都计算在内，非活跃指标可以略去。设 $p<q$ 为剩余的两个正奇数指标，因此 $q\ge3$。
+
+\subsection{越过较高前沿之后}
+先设 $a\ge q+10^{-4}$。两个指标均为常规指标。取 $\alpha=\arcsin(q/a)$，$\beta=\arcsin(p/a)$。所有驻点处角度差或和到 $\pi\Z$ 的最小距离至少为 $\theta_p-\theta_q=\alpha-\beta$。因此，每个驻点值中 $h$ 的非零自变量的倒数均至多为
+\begin{equation}\label{gap}
+ \frac1{\sin^2((\alpha-\beta)/2)}
+ =\frac{4a^2\cos^2((\alpha+\beta)/2)}{(q-p)^2}
+ \le a^2-\frac{(p+q)^2}{4}.
+\end{equation}
+其中用到 $q-p\ge2$ 和 $2\sin((\alpha+\beta)/2)\ge(p+q)/a$。又因 $1-q^2/a^2\ge c/q$，有 $b_q^{-1/2}\le C q^{1/4}a^{-1/2}$，对 $p$ 也同样成立。由 \eqref{rel}、\eqref{h} 和 \eqref{gap}，对充分大的 $n$ 有
+\[
+ |\cB_{pq}|\le C (pq)^{1/4}\exp(-D(p+q)^2/4) W_1
+       +\frac{o_D(1) A^{-12}}{\sqrt{b_p b_q}} .
+\]
+这里的绝对常数与 $D$ 无关，因为每个固定 $D$ 下相对误差均趋于零。我们用到了该范围内的 $a^{3/2}\le C b_1^{3/2}$。第一项的系数之和在 $D\to\infty$ 时趋于零，第二项求和后为 $o_D(1)$。由此得到 \eqref{smallcross} 中相应的部分。
+
+\subsection{较高前沿附近}
+还需处理 $|a-q|\le10^{-4}$，给定 $a$ 时至多只有一个这样的 $q$。若把这一指标处的驻点值分别估计，一般会损失因子 $b_q^{-1/2}$。我们保留真正的中心 Bessel 值 $Z_q$，并证明
+\begin{equation}\label{pairbound}
+ |\cB_{pq}|\le C (1+D) P(a)\exp\big(D(5a/4-1)\big)(1+|Z_q|)+O_D(n^{-8}).
+\end{equation}
+这里多项式及 $C$ 与 $D$ 无关。对 $q$ 使用 \eqref{cluster} 中半径为 $r=1/(10\sqrt a)$ 的短区间，对 $p$ 使用常规围道。有 $a-p\ge 2-10^{-4}$ 以及 $b_p\ge c\sqrt a$。在 $p$ 围道上，舍去实部与两个驻点的距离都超过 $1/(20\sqrt a)$ 的部分。由 \eqref{dec}，相应指数至少衰减 $c_D n/A^3$，即使对另一条围道使用全局界也足够。
+
+在 $p$ 围道的保留部分以及 $q$ 的短区间和连接段上，$\mathcal K$ 的自变量实部与 $\pm\theta_p$ 或 $\pi\pm\theta_p$ 相差至多 $3/(20\sqrt a)$。在 $\theta_p$ 处有
+\[
+ \sin(\theta_p/2)=\sqrt{(a-p)/(2a)},\qquad
+ \cos(\theta_p/2)\ge1/\sqrt2 .
+\]
+因为 $a\ge 2.9999$，所以实部半角的正弦和余弦的平方均大于 $0.84/a$。事实上，正弦和余弦的改变量均至多为 $3/(40\sqrt a)$。大小为 $2s$ 的虚位移使平方值改变 $O_D(A^{-3})$。因此对充分大的 $n$，\eqref{h} 中倒数的模至多为 $5a/4$。它的角度导数之模受 $P(a)$ 控制，而 \eqref{h} 的分母模至少为 $1/2$。核 $\mathcal K$ 及其对短区间变量的一阶导数均以 $C(1+D)P(a)\exp(D(5a/4-1))$ 为界。对该变量用 \eqref{cluster}，对另一变量用 $j=0$ 时的绝对积分界 \eqref{mom}，即得 \eqref{pairbound}。
+
+对较小的指标和两种顺序求和，再使用对 $B\ge0$ 成立的 $B(1+|Z_q|)\le Z_q^2/4+B+B^2$，所得总界为
+\[
+ \frac14 Z_q^2 + C(1+D)^2 P(a)\exp(2D(5a/4-1))+o_D(1).
+\]
+若 $q$ 为过渡指标，则由 \eqref{transition} 吸收第一项。否则，使用 \eqref{Z} 及 $a/(\sqrt n b_q^2)\le C A^2/\sqrt n=o(1)$ 得
+\[
+ \frac14 Z_q^2\le\frac2{\pi b_q}\cos^2\Phi_q+o(1),
+\]
+此项可由 \eqref{positive} 中的最后一个和吸收。由于 $a^2-5a/2+1$ 在 $a\ge2.9999$ 时为正、递增且呈二次增长，指数余项除以 $W_1$ 后在 $D\to\infty$ 时一致趋于零。这就完成了 \eqref{smallcross} 的证明。
+
+\subsection{导出矛盾}
+对 \eqref{angletotal} 取期望，再用 \eqref{positive}、\eqref{transition}、\eqref{smallcross} 和 \eqref{cos}，得到
+\[
+ L+o_D(1)\ge
+ \left[\frac4\pi\left(\frac{2L}{12}-\frac1{20}\right)
+       -\eta_D-o_D(1)\right]W-o_D(1).
+\]
+方括号内的极限系数为正。先把 $D$ 固定得足够大，使上式在 $n$ 充分大时与 \eqref{Wlower} 矛盾，再取这样的 $n$。定理 \ref{thm} 得证。
+
+\section{检验与局限}\label{audit}
+相位控制的必要性不经数值求积也可看出。取 $D=1$，选择 $a_n\to2$ 使得 $\cos\Phi_1=0$。由于在二附近 $\partial_a\Phi_1=m b_1/a$，可在距二为 $O(1/n)$ 的范围内选到这样的值。对任意满足 $A^7/n\to0$ 的序列 $A\to\infty$，由 \eqref{diag} 得到在这些半径下 $\cB_{11}$ 的极限为
+\[
+ \frac{4\eta}{\pi\sqrt3}
+ \left(1+(4/3)^{5/4}\exp(1/3)-4^{5/4}\exp(3)\right)<0 .
+\]
+所有其他阶均为非活跃指标。因此，即使只有一个活跃的绕行阶数，也不能直接断言对角项逐点为正。
+
+本文采用解析证明，允许任意小的原子、集中在移动前沿附近的分布，以及时间上不对称的观测分布。对相位不作任何正则性或分布假设。论证使用偶环的两组交错角度网格。奇环 Fourier 响应中首个保留的绕行阶数不同，\cite{Limit} 的截止时间结论也排除了奇环上这样的下界。
+
+在 \archive 的问题目录中运行 \texttt{python3 verify.py even}，可作七项浮点诊断。它们将显式矩阵指数与带符号的 Bessel 配对比较，核对两个角度网格，独立计算高斯检验的积分，把 \eqref{Bp} 中的核与其级数比较，并测试角度分离、权重、主项和符号。取 $n=65{,}536$、$A=2.1$ 和 $a\approx2.00005219$ 时，$\cB_{11}$ 的数值约为 $-0.639$。在 $n=16{,}384$ 及 $65{,}538$ 的八个主项对照中，把绝对偏差除以 $4/(\pi b_1)$ 与 \eqref{diag} 第一行花括号内两个非负系数之和的乘积，所得最大值低于 $0.012$。这些例子并不约束渐近余项。Lean 4 从矩阵定义出发验证了两组实角度网格、\eqref{small} 中的不等式、核的单频率 Fourier 因子、\eqref{cos} 所用余弦不等式和 \eqref{diag} 中的代数恒等式。积分估计和渐近结论尚未形式化。
+
+式 \eqref{main} 中的常数没有优化。特别地，我们没有断言从哪个 $n$ 起这个下界会改善某个给定的有限计算结果。指数 $8/7$ 是否尖锐仍然未知。同阶上界需要构造精确观测分布，而本文论证只给出障碍。恢复物理单位后，所需时间下界是某个正常数乘以 $\hbar n^{8/7}/|J|$。
+
+\input{references-even}
+\end{document}

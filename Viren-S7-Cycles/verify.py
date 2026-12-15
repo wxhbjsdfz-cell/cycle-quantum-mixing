@@ -20,9 +20,9 @@ def main():
     parser.add_argument(
         "mode",
         nargs="?",
-        choices=["quick", "existence", "horizons", "extra", "limit", "full"],
+        choices=["quick", "existence", "horizons", "extra", "limit", "even", "full"],
         default="quick",
-        help="quick is a smoke test. Full includes --extra.",
+        help="quick samples Papers I and II. Full includes the extra grid and Papers III and IV.",
     )
     args = parser.parse_args()
     for name in ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"]:
@@ -51,6 +51,9 @@ def main():
         run("code/curved")
         run("code/periodic")
         run("tests/limit_checks", "-v")
+        run("tests/strip_margins")
+    if args.mode in {"even", "full"}:
+        run("tests/even_checks", "-v")
     print("\nCompleted", args.mode, "mode. Lean is a separate replay.", flush=True)
 
 

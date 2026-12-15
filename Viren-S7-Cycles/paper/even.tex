@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\newif\ifcn\cnfalse
+\input{layout}
+\renewcommand{\preprintdate}{\both{16 December 2026}{2026 年 12 月 16 日}}
+\newcommand{\shorttitle}{A polynomial obstruction on even cycles}
+\newcommand{\err}{\mathcal E}
+\newcommand{\odds}{\mathcal Q}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\osc}{\mathcal I}
+\newcommand{\tmu}{\mathbb E_{\mu}}
+\begin{document}
+\front{A polynomial obstruction to exact random-time mixing on even cycles}{A polynomial obstruction to exact random-time\\[3pt]mixing on even cycles}
+\summary{%
+On a simple cycle of even length $n$, prepare a continuous-time quantum walk at one vertex and observe its position once at a random time in $[0,T]$. We prove that exact uniformity requires $T=\Omega(n^{8/7})$ for unit hopping. More generally, if $4T/n=A$ with $1\le A\le c n^{1/7}$, then the total variation error of the averaged position law is at least $n^{-1}\exp(-C A^2)$. The constants are absolute. We use complex interpolation on two sets of Fourier modes to constrain the oscillating phases of the odd windings. An angular weight with unequal coefficients on the two parities of displacement then detects their contribution at the antipode. Contour estimates retain relative accuracy in the presence of exponentially large weights. The argument allows arbitrary observation laws and does not require finite computation.}
+{continuous-time quantum walk, uniform average mixing, cycles, Bessel functions, stationary phase, observation time}
+
+\section{The time scale and the obstruction}
+Let $B_n$ be the adjacency matrix of a simple cycle and $p_j(t)=|(\exp(\ii tB_n))_{j0}|^2$. Draw $t$ from a Borel probability measure $\mu$ supported on $[0,An/4]$. Put
+\[
+ \bar p_j=\tmu p_j(t),\qquad
+ \err_n(A)=\min_\mu\frac12\sum_{j=0}^{n-1}|\bar p_j-1/n|.
+\]
+The minimum is attained by compactness. Write $T_n$ for the least upper endpoint giving zero error. Translation invariance makes position zero representative of every initial vertex, so the same law works for all of them. There is no intermediate measurement. For a physical hopping energy $J\ne0$ we use the dimensionless time $t=|J|t_{\rm lab}/\hbar$. Changing the sign of $J$ conjugates the amplitudes. Unitarity preserves the sum of the probabilities.
+
+The observation model goes back to the study of mixing matrices averaged against random variables \cite{BCM}. Our starting point was the question on additional graph families in \cite[Section 7]{V}. Exact laws exist on all cycles \cite{Main}. A time constraint adds a different question. The speed bound suggested by the dispersion $2\cos u$ gives a characteristic time $n/4$. At each fixed $A>1$ the optimal error on even cycles is of order $1/n$ \cite{Time}. On odd cycles the scaled exact deadline $4T_n/n$ even has a finite limit \cite{Limit}. An obstruction on even cycles was previously established on the scale $n\sqrt{\log n}$ in \cite{Time}. We prove the following strengthening.
+
+\begin{theorem}\label{thm}
+There exist absolute $c,C>0$ such that for every sufficiently large even $n$ and every $1\le A\le c n^{1/7}$,
+\begin{equation}\label{main}
+ \err_n(A)\ge n^{-1}\exp(-C A^2).
+\end{equation}
+In particular $T_n\ge(c/4)n^{8/7}$. The same lower bound on the deadline holds for error at most $n^{-1}\exp(-C' n^{2/7})$ with $C'>Cc^2$.
+\end{theorem}
+
+The proof uses the two tests introduced in \cite{Time}, with three changes. First, the two parities of the central spectrum are interpolated separately into a complex disk. A Gaussian average in the imaginary direction then inserts a growing weight directly into a Bessel integral. Second, we distinguish the parities of the displacements from the antipode. A slight imbalance provides a positive term at a moving front where stationary phase would otherwise give a difference of nearly equal terms. Third, the angular weight changes on scale $A^{-3}$ and has maximum exponential in $A^2$. We estimate the local errors relative to the weight at the relevant stationary points. At curvature of order $A^{-1}$, the stationary width can be of order $\sqrt{A/n}$. Requiring this to be small compared to $A^{-3}$ explains the exponent seven in the proof. We make no optimality claim for that exponent.
+
+\section{Two exact transforms}\label{transforms}
+Suppose \eqref{main} fails. By taking $c\downarrow0$ and $C\to\infty$ we get a sequence of even $n=2m\to\infty$ with laws of errors $\epsilon$ such that
+\begin{equation}\label{seq}
+ A\to\infty,\qquad A^7/n\to0,\qquad
+ n\epsilon\,\exp(KA^2)\to0 \quad\text{for every fixed } K>0 .
+\end{equation}
+Here we can increase $A$ to tend to infinity sufficiently slowly if it stays bounded on a subsequence. For example, take the maximum with the smaller of $n^{1/14}$ and $(-\log(n\epsilon))^{1/4}$, interpreting the second quantity as infinite at zero error. Bounds on the support are preserved. All limits below are on this sequence. Constants with subscript $D$ may depend on a fixed number $D\ge1$. We take $n\to\infty$ before choosing $D$ arbitrarily large. We write $P(s)$ for a quantity bounded by an absolute constant times a fixed power of $1+s$, which may change between occurrences.
+
+Put $a=4t/n\in[0,A]$. For $r\in\Z$ let $s_r=\sin(\pi r/n)$ and
+\begin{align}
+ S_r(a)&=\sum_j p_j(t)\exp(-2\pi\ii jr/n)
+  =\frac1n\sum_{j=0}^{n-1}
+  \cos\big(n a s_r\sin(\pi(2j+r)/n)\big),\label{S}\\
+ G_l(z)&=\tmu\frac1n\sum_{j=0}^{n-1}
+  \cos\big(n a z\sin(\pi(2j+l)/n)\big),\qquad l=0,1 .
+\end{align}
+The first identity follows by expanding the squared amplitude in the Fourier basis. The exponent differences of the eigenvalues $2\cos(2\pi j/n)$ pair to give the displayed cosines. The error assumption implies
+\begin{equation}\label{small}
+ |G_{r\bmod 2}(s_r)|\le 2\epsilon\quad(n\nmid r),
+ \qquad |\bar p_j-1/n|\le\epsilon .
+\end{equation}
+For the second transform write $\odds=\{q\in\N:q\ \text{odd},\,1\le q\le2A+2\}$ and $\omega_q=(-1)^{(q-1)m/2}$. With $J_j$ the Bessel function of the first kind, for $|k|\le n/4$,
+\begin{align}
+ p_{m+k}(t)
+ &=\left(\sum_{q\in\odds}\omega_q
+    \{J_{qm+k}(ma)+(-1)^k J_{qm-k}(ma)\}\right)^2+O(\exp(-c_1 n)).\label{pair}
+\end{align}
+Indeed the amplitude is $\sum_{j\equiv m+k\bmod n}\ii^jJ_j(ma)$ by the generating function \cite{DLMF}. Pair $qm+k$ with $-qm+k$, using $J_{-j}=(-1)^jJ_j$. The common phase is $\ii^{m+k}$. In
+\begin{equation}\label{bessel}
+ J_j(x)=\frac1{2\pi}\int_{-\pi}^{\pi}\exp(\ii(ju-x\sin u))\dd u
+\end{equation}
+a fixed small positive vertical shift bounds the discarded positive orders by a summable exponential tail. Here and below positive constants in exponential tails can be decreased.
+
+\subsection{Some probability must cross the first front}
+For $q\in\odds$ define
+\begin{equation}\label{data}
+ b_q=\sqrt{(a^2-q^2)_+},\quad
+ \theta_q=\begin{cases}\arccos(q/a)&a>q,\\0&a\le q,\end{cases}\qquad
+ \Phi_q=m(b_q-q\theta_q)-\pi/4 .
+\end{equation}
+For fixed $D\ge1$ set
+\[
+ W_q=b_q^{3/2}\exp(D b_q^2),\qquad W=\tmu W_1.
+\]
+We claim that for absolute $c_2,c_3>0$,
+\begin{equation}\label{Wlower}
+ W\ge c_2\exp(c_3 D)
+\end{equation}
+eventually. At $k=1$ the bracket in \eqref{pair} is $-2J'_{qm}(ma)$. For $a\ge1/2$, $\sqrt n|J'_{qm}(ma)|\le C/\sqrt a$. To see this, differentiate \eqref{bessel} and split by dyadic distance $s$ to $0,\pm\pi$. The phase $qu-a\sin u$ has second derivative of magnitude at least $c a s$, while the amplitude $\sin u$ has supremum plus variation $O(s)$. The second derivative test \cite[Chapter VIII]{Stein} bounds the scaled integral on each piece by $C\sqrt{s/a}$, a summable bound. Orders with $q>2a+1$ have exponentially small sum by contour shift, as do all orders for $a<1/2$. Thus $n p_{m+1}\le C(1+a)$.
+
+For $a\le1+\delta$, $q=1$ is the only possible leading order if $\delta$ is small. Restrict first to $|u|\le\delta^{1/3}$, with scaled contribution $O(\delta^{1/6})$ for $a\ge1/2$. Outside, $1-a\cos u$ is bounded away from zero for this fixed small $\delta$. Integration by parts gives $o(1)$ after scaling. Fix $\delta>0$ so small that $n p_{m+1}\le1/4$ there for large $n$. Since $n\bar p_{m+1}\to1$, we have $\tmu[(1+a)\ind_{a\ge1+\delta}]\ge c>0$. On this last half-line $W_1/(1+a)\ge c_2'\exp(c_3D)$, proving \eqref{Wlower}.
+
+
+\section{Interpolation at the middle of the spectrum}\label{middle}
+Our first test is
+\begin{equation}\label{phase}
+ \sum_{q\in\odds}\tmu\big[W_q\cos(2\Phi_q+\pi/4)\big]=o_D(1+W).
+\end{equation}
+We first derive an exact integral with a small expectation. Its asymptotic evaluation will use estimates common to the two tests.
+
+\begin{lemma}\label{analytic}
+With $g(x)=x^2\exp(Dx^2)$,
+\begin{equation}\label{moment}
+ \tmu\sum_{q\in\odds}\frac{\sqrt n}{2\pi}\int_{-\pi}^{\pi}
+ \exp\big(\ii n(qu-a\sin u)\big)\,g(a\sin u)\dd u=o_D(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $X$ be a centered real Gaussian of variance $2D$. For real $y$,
+\[
+ \E_X\frac{X^2-2D}{4D^2}\exp(Xy)=g(y).
+\]
+We show that the Gaussian integral of either $G_l(1+\ii X/n)$ with this weight is $o_D(n^{-1/2})$. Since $|G_l(1+\ii x/n)|\le\exp(A|x|)$ on the real $x$ axis, we may discard $|x|>B=L_D\sqrt{A^2+\log n}$ at cost $O_D(n^{-2})$, taking $L_D$ sufficiently large by the Gaussian tail bound.
+
+Write $F_l(w)=G_l(1-Bw/n)$. For a small absolute $\alpha>0$ and a sufficiently large fixed $K_D$, set $M=\lceil K_D A^2+\alpha\log n\rceil$. We interpolate $F_l$ at $M$ nodes
+\[
+ w_j=\frac{n}{B}(1-\cos(\pi d_j/n))\in[1,2],\qquad
+ m+d_j\equiv l\pmod2 .
+\]
+They can be chosen in increasing order with separation at least $1/(2M)$. Indeed $d_j$ is of order $\sqrt{nB}$, and consecutive admissible integers give steps $O(1/\sqrt{nB})$ in this range. Since $M/\sqrt{nB}\to0$, approximate the midpoints of $M$ equal subintervals. These are nonzero modes modulo $n$. By \eqref{small} each value has modulus at most $2\epsilon$. On $|w|\le1$ the interpolating polynomial has modulus bounded by $2\epsilon C_0^M$ with $C_0$ absolute. The sum of the absolute values of the Lagrange factors is bounded by
+\[
+ (6M)^{M-1}\sum_{j=1}^M\frac1{(j-1)!(M-j)!}\le C_0^M .
+\]
+By the contour formula for the interpolation remainder on $|w|=R>4$, the remaining error on the unit disk is bounded by
+\[
+ 2\exp(RAB)\left(\frac{3}{R-2}\right)^M .
+\]
+This follows by integrating $F_l(\zeta)/(\zeta-w)$ times the product of $(w-w_j)/(\zeta-w_j)$, using $|F_l(\zeta)|\le\exp(RAB)$. Choose $\alpha$ with $\alpha\log C_0<1/4$, then $R$ with $\alpha\log((R-2)/3)>4$. Since $RAB\le C_{D,R}A^2+\log n$, we can choose $K_D$ so the remainder is $O(n^{-2})$. The polynomial is $o_D(n^{-1/2})$ by \eqref{seq}. Substitution of $w=-\ii X/B$ proves the required integral bound.
+
+Average $\exp(-\ii n a\sin u)g(a\sin u)$ on the two angular grids in \eqref{S}. The imaginary parts cancel by symmetry. By the preceding calculation the expected difference of these two grid averages is $o_D(n^{-1/2})$. Fourier expansion selects the odd multiples of $n$ with coefficient two. The two signs of each multiple give the same integral, by $u\mapsto\pi-u$ and evenness of $n$. Thus the difference divided by four gives exactly the sum in \eqref{moment} before multiplication by $\sqrt n$ and truncation in $q$. The omitted orders have a summable exponentially small tail by shifting $u$ by a small fixed positive imaginary part. The new factor has modulus at most $P(A)\exp(C_D A^2)$ there. This also justifies the use of the Fourier series.
+\end{proof}
+
+\section{A test on both parities of the displacement}\label{weight}
+Fix $L=1+1/100$. For real $z\in[0,1]$ define
+\begin{equation}\label{h}
+ R_z=\frac1{z+A^{-6}},\qquad
+ h(z)=\frac{R_z^{5/4}\exp(D(R_z-1))}{1+\exp(2D(R_z-2A^2))},
+ \qquad P_0(x)=h(\sin^2(x/2)).
+\end{equation}
+The angular weight is real, even and $2\pi$-periodic,
+\begin{equation}\label{H}
+ H(x)=P_0(x)+L P_0(\pi+x)=\sum_{k\in\Z} c_k\exp(\ii kx).
+\end{equation}
+In particular $H(0)=L+o_D(1)$ and $H(\pi)=1+o_D(1)$. The regularization at zero makes the weight analytic. The denominator suppresses the artificial peak at the very smallest angles.
+
+\begin{lemma}\label{strip}
+There is a fixed $\kappa_D>0$ such that for $s=\kappa_D A^{-3}$ the function $P_0$ extends analytically to $|\im x|\le4s$, with supremum at most $\exp(C_D A^2)$. For real $x$ and $|y|\le 4s$,
+\begin{equation}\label{localh}
+ |P_0(x+\ii y)|+A^{-3}|P_0'(x+\ii y)|\le C_D\big(P_0(x)+A^{-12}\big).
+\end{equation}
+For a real angular displacement $v$,
+\begin{equation}\label{transport}
+ P_0(x+v)+A^{-12}\le (P_0(x)+A^{-12})\exp(C_D A^3 |v|).
+\end{equation}
+Where $\sin^2(x/2)$ is bounded away from zero, the first two derivatives are bounded uniformly in $A$ on this strip, with constants depending on $D$ and the distance bound. The same derivative bounds hold when $|x|\le1/(3A)$ modulo $2\pi$.
+\end{lemma}
+\begin{proof}
+Write $z=\sin^2(x/2)$ for real $x$ and $R=R_z$. A vertical displacement of size $|y|\le4s$ changes $z$ by at most $C(|y|\sqrt z+y^2)$. Hence the relative change of $R$ is at most $C\kappa_D$, and the absolute change at most $C |y| R^{3/2}$. In particular the branch of $R^{5/4}$ positive on the real axis is well-defined there. If $R\le8A^2$, take $\kappa_D$ so small that the change in $D R$ has modulus at most $1/10$. The denominator in \eqref{h} then has modulus comparable with its real-axis value. Differentiation uses $|R'|\le C R^{3/2}$ with the prime here denoting angular differentiation. This proves \eqref{localh} in this region.
+If $R>8A^2$, the real part of the perturbed reciprocal is at least $3R/4$. Dividing numerator and denominator by the exponential in the denominator shows that the function and its first two derivatives are at most $P(A) C_D\exp(-2D A^2)$ in modulus. This also handles $|x|\le1/(3A)$ for large $A$. The other derivative assertion follows directly on compact angular sets away from zero. The global bound follows from the same estimates, and integration of the logarithmic derivative of $P_0+A^{-12}$ on the real axis gives \eqref{transport}.
+\end{proof}
+
+In particular $|c_k|\le \exp(C_D A^2-2s|k|)$ by a contour shift. Thus
+\begin{equation}\label{angleleft}
+ n\sum_{k\in\Z}c_k\bar p_{m+k}=H(0)+o_D(1)=L+o_D(1)
+\end{equation}
+by \eqref{small} and \eqref{seq}, using positions modulo $n$.
+
+For a function $f$ of a real angle set
+\[
+ \osc_{q,N}^{\pm}(f)=\frac{\sqrt N}{2\pi}\int_{-\pi}^{\pi}
+   \exp(\pm\ii N F_q(u))f(u)\dd u,\qquad
+ F_q(u)=q u-a\sin u,\qquad N=m\ \text{or}\ n .
+\]
+We use the tensor product notation for independent integrations in $u,v$. Define
+\begin{equation}\label{Bp}
+ \cB_{pq}=2(\osc_{p,m}^+\otimes\osc_{q,m}^-)(\mathcal K),\qquad
+ \mathcal K(u,v)=2\big[H(u-v)+H(\pi+u+v)\big].
+\end{equation}
+The factor two outside accounts for $n=2m$. Direct expansion of \eqref{pair} gives
+\begin{equation}\label{angletotal}
+ L+o_D(1)=\tmu\sum_{p,q\in\odds}\omega_p\omega_q\cB_{pq}.
+\end{equation}
+Indeed multiply the two factors of each real Bessel pair using conjugate integral signs. The factors in $k$ are $(\exp(\ii ku)+(-1)^k\exp(-\ii ku))$ and its conjugate at $v$. Their weighted sum is $\mathcal K$. We may first truncate at $|k|\le n/4$ and then extend the integrals back to all $k$ by the Fourier tail estimate and $|J_j(ma)|\le1$. The exponential error in \eqref{pair} remains negligible. In particular the diagonal terms in \eqref{angletotal} have no winding signs.
+
+
+\section{Uniform estimates for the integrals}\label{contours}
+We give the necessary contour estimates. Uniformity in the unknown time $a$ is important since the laws may depend on $n$ without any regularity. The weight can be exponentially larger away from the stationary points than at them.
+
+Fix $\lambda=1/100$. Call $q$ regular if $a>q$ and $\theta_q\ge\lambda/A$. Call it inactive if $a\le q(1-\lambda^2/A^2)$. Call the remaining indices transitional. There is at most one transitional index since then $|a-q|\le 2q\lambda^2/A^2$. For an inactive index, shift $u$ by $\pm\ii s$ in $\osc_{q,N}^{\pm}$. On this contour the exponential factor has modulus at most $\exp(-c_D n q/A^5)$, since
+\[
+ q s-a\cos u\,\sinh s\ge c q s/A^2\qquad (u\ \text{real}).
+\]
+The resulting terms in both tests have sum $O_D(n^{-10})$. Indeed $n/A^5$ dominates both $A^2$ and $\log n$, so polynomial factors and the global bounds for $g$ and $H$ are harmless.
+
+\subsection{Regular stationary points}
+For regular $q$, abbreviate $\theta=\theta_q$, $b=b_q=a\sin\theta$. We have $b\ge c a/A$. On $0\le t\le\pi$ deform the path of $\osc_{q,N}^+$ to
+\begin{equation}\label{bend}
+ u=t+\ii\,\operatorname{sgn}(t-\theta)\min(|t-\theta|,s).
+\end{equation}
+On the negative semicircle use the reflection $u\mapsto-\bar u$. For $\osc^-$ use conjugate contours. The pieces join at zero and match by periodicity at $\pm\pi$. With $d$ the real distance to the stationary point of the semicircle, the exponential factor is bounded by
+\begin{equation}\label{dec}
+ \exp\{-c n b d\min(d,s)\}.
+\end{equation}
+Indeed $|q-a\cos t|\ge c b|t-\theta|$ on the positive semicircle, by the product formula for the cosine difference. For $y=\im u$, the difference of $\im F_q(t+\ii y)$ from $y F_q'(t)$ is $O(a|y|^3)$. This is absorbed since $as/b=O_D(A^{-2})$.
+
+Here are three consequences, including the precision needed when $b$ is small.
+\begin{enumerate}
+\item For $j=0,1$ the integral of the absolute bound \eqref{dec} times $\sqrt N\,d^j\exp(C_D A^3d)$ on a semicircle is
+\begin{equation}\label{mom}
+ O_D\!\left(b^{-1/2}(nb)^{-j/2}\right).
+\end{equation}
+For $d\le s$ use Gaussian integration, since $A^3/\sqrt{nb}\to0$ uniformly. For $d>s$ the linear decay rate $c n b s$ dominates $C_D A^3$ and $s\sqrt{nb}\to\infty$. These assertions use precisely $A^7/n\to0$. For $j=0$ without the growing exponential the implied constant is absolute for all sufficiently large $n$ at fixed $D$.
+
+\item The contribution of the positive semicircle on \eqref{bend} with amplitude one, including the normalization of $\osc_{q,N}^+$, is
+\begin{equation}\label{saddle}
+ \frac{\exp(-\ii\Phi_{q,N})}{\sqrt{2\pi b}}+
+ O\left(\frac{a}{\sqrt n b^2}\right),\qquad
+ \Phi_{q,N}=N(b-q\theta)-\pi/4 .
+\end{equation}
+On the negative semicircle take the conjugate. To see the error uniformly, compare the bent integral with the real semicircle. The two end connectors cost $O(1/(\sqrt n (a-q)))=O(a/(\sqrt n b^2))$ using $a-q=b^2/(a+q)$. For amplitude one we may instead bend to height $s'=c_4 b/a$ with $c_4>0$ sufficiently small and absolute. Estimate \eqref{dec} still holds with $s'$, as does the bound on the connectors. On $d\le s'$ replace the phase by $F_q(\theta)+b(u-\theta)^2/2$. The integrated error is at most
+\[
+ C\sqrt n\, n a\int_0^\infty v^3\exp(-c n b v^2)\dd v
+ \le C a/(\sqrt n b^2),
+\]
+where $v$ denotes distance. This follows by integrating the derivative along the segment between the two exponents. Both have the indicated real-part bound. The Gaussian extension and the remaining contour cost at most $C/(\sqrt n b s')$ by \eqref{dec}. The Gaussian integral along the line of slope one gives \eqref{saddle}. In particular
+\begin{equation}\label{Z}
+ Z_q:=\sqrt n J_{qm}(ma)=\frac{2\cos\Phi_q}{\sqrt{\pi b_q}}+
+ O(a/(\sqrt n b_q^2)).
+\end{equation}
+
+\item For two regular indices $p,q$, the leading expression for $\cB_{pq}$ is obtained by putting $u=\pm\theta_p,\ v=\pm\theta_q$ in $\mathcal K$ and using the two leading factors \eqref{saddle} with their respective signs. For each individual occurrence of $P_0$ at an angle $x$ in this expression the error is bounded by
+\begin{equation}\label{rel}
+ \frac{o_D(1)}{\sqrt{b_p b_q}}(P_0(x)+A^{-12})
+\end{equation}
+uniformly in the two indices and $a$. Indeed subtract the constant $P_0(x)$ before integration. By \eqref{localh} and \eqref{transport} the change in that factor is at most
+\[
+ C_D(P_0(x)+A^{-12}) A^3(d_1+d_2)
+       \exp(C_D A^3(d_1+d_2)),
+\]
+where $d_i$ are the two real distances. Use \eqref{mom} in each variable. For the constant term, the relative size of the additive error in \eqref{saddle} is $O(a/(\sqrt n b^{3/2}))=o(1)$. This proves \eqref{rel} as an absolute bound scaled by the local weight, independently of the sign of the sum.
+
+For a diagonal term $p=q$, if $\sin^2(x/2)\ge1/2$, a stronger error estimate is
+\begin{equation}\label{smooth}
+ C_D a/(\sqrt n b_q^2)+O_D(n^{-10}).
+\end{equation}
+For $d_1+d_2\le1/10$ the angular factor has bounded first derivative. Apply \eqref{mom} with this Lipschitz bound and use $b_q\le a$. Outside use \eqref{dec} and the global weight bound, since $n b_q s\ge c_D n/A^4$. The constant term is treated by \eqref{saddle}. At each $a$ the sum of \eqref{smooth} over all regular indices tends uniformly to zero, since there are at most $a$ indices and $b_q\ge c a/A$.
+\end{enumerate}
+
+\subsection{Integrals near a front}\label{moving}
+Two short real intervals will be useful. For a transitional $q$ let $r=1/(10A)$. For $q\ge3$ with $|a-q|\le10^{-4}$ we will also use $r=1/(10\sqrt a)$, even if $q$ is regular. In both cases we retain $[-r,r]$ on the real axis and shift the rest of the circle by $\pm\ii s$, joining by vertical segments at the two ends of the interval. The shifted part is negligible even with the global exponential bound on the weights. In fact $F_q'(u)\ge c q/A^2$ for real $|u|\ge r$ up to $\pi$ in the first case and $F_q'(u)\ge c$ in the second, by $1-\cos r\ge r^2/3$. The same bounds, up to a factor, hold for the real part of the derivative along the vertical segments.
+
+For either choice of $r$, let $I$ denote $\osc_{q,N}^{\pm}$ restricted to the real interval and its two vertical connectors, with the orientations of the deformed contour. For a function $f$ analytic on a neighborhood of these pieces, we have
+\begin{equation}\label{cluster}
+ \left| I(f)-\sqrt N J_{qN}(Na)f(0)\right|
+ \le C\left(\sqrt{r/a}+\frac{A^2 r}{\sqrt n}\right)
+ \sup |f'| + O_D(n^{-10}) |f(0)|.
+\end{equation}
+The supremum is on these pieces. For the constant part restore the negligible shifted contour. For the remaining part use $f(u)-f(0)$ on dyadic subintervals of the real interval, as in Section~\ref{transforms}. At distance $d$ to zero the amplitude and its variation are bounded by $C d\sup|f'|$, and $|F_q''|\ge c a d$. Summing gives $C\sqrt{r/a}\sup|f'|$. On the connectors the bound follows by integrating the exponential decay with vertical distance. Their length is less than $r$ for large $n$. All these estimates hold for either integral sign.
+
+
+\section{Consequences for the phases and the diagonal}\label{diagonal}
+\subsection{Completion of the first test}
+For a regular index apply \eqref{mom} and \eqref{saddle} to the term of \eqref{moment} with $N=n$. At either stationary point the amplitude is $b_q^2\exp(D b_q^2)$. Throughout the deformed contour its angular derivative is bounded by $C_D a^2(1+a^2)\exp(D a^2)$, since $a^2s^2=o(1)$. Subtracting the stationary value gives the uniform formula
+\begin{align}
+ &\osc_{q,n}^+\big(g(a\sin(\cdot))\big)
+ =\sqrt{2/\pi}\,W_q\cos(2\Phi_q+\pi/4) \nonumber\\
+ &\hspace{36mm}+
+ O_D\!\left(\frac{\exp(D a^2)}{\sqrt n}
+   \left(a+\frac{a^2(1+a^2)}{b_q}\right)\right).
+ \label{gasy}
+\end{align}
+Here $\Phi_{q,n}=2\Phi_q+\pi/4$. The error summed over the regular indices is $o_D(1+W_1)$. In detail,
+\[
+ \sum_{\text{regular }q}\frac1{b_q}\le C(1+A/a).
+\]
+The nearest index below $a$ costs at most $C A/a$. For the rest use $b_q\ge\sqrt{a(a-q)}$ and sum the inverse square roots. For $a\ge2$, dividing the resulting error by $1+W_1$ costs at most $C_D A^{5/2}/\sqrt n$ in total. For $1\le a<2$ the bound is $O_D(A/\sqrt n)$.
+
+For a transitional index use \eqref{cluster} with $r=1/(10A)$ and $g(0)=0$. The angular derivative on the short pieces is at most $C_D a^2/A$. Thus this contribution and the corresponding $W_q$ are $O_D((a/A)^{3/2})$, which is $o_D(1+W_1)$ uniformly. Inactive indices have $W_q=0$. Taking expectations in \eqref{gasy} and invoking Lemma~\ref{analytic} proves \eqref{phase}.
+
+Now $W_q\le\exp(-D(q^2-1))W_1$ for all $q\in\odds$. The elementary inequalities
+\[
+ \cos(2x+\pi/4)\le-1/\sqrt2+2|\cos x|
+ \le-1/\sqrt2+1/4+4\cos^2x
+\]
+follow by expanding the cosine and completing a square. Thus, by \eqref{phase} and \eqref{Wlower}, for every sufficiently large fixed $D$,
+\begin{equation}\label{cos}
+ \tmu[W_1\cos^2\Phi_1]\ge W/12
+\end{equation}
+eventually. In particular, the first winding cannot concentrate near the zeros of the oscillatory factor that occurs in its position probabilities.
+
+\subsection{Regular diagonal terms}
+For the rest of the proof all estimates before averaging hold pointwise in $a$. For a regular $q$ put
+\[
+ R_q^*=h(q^2/a^2),\qquad S_q^*=h(1-q^2/a^2),\qquad \eta=L-1=1/100 .
+\]
+These values concern two complementary angles. We retain the star to distinguish them from the reciprocal in \eqref{h} and the response in \eqref{S}. Applying the four stationary evaluations of \eqref{Bp}, the leading term of $\cB_{qq}$ is
+\begin{align}
+ &\frac4{\pi b_q}
+  \big\{H(0)+R_q^*+L S_q^*+
+           \big(H(\pi)+S_q^*+L R_q^*\big)\cos(2\Phi_q)\big\}\nonumber\\
+ &=\frac4{\pi b_q}
+ \big\{2(H(\pi)+S_q^*+L R_q^*)\cos^2\Phi_q
+      +\eta(h(1)-h(0)+S_q^*-R_q^*)\big\}.
+ \label{diag}
+\end{align}
+Indeed stationarity with the same signs of $u,v$ gives $2[H(0)+H(\pi+2\theta_q)]$ in $\mathcal K$, whereas opposite signs give $2[H(2\theta_q)+H(\pi)]$. This accounts for the different roles of $R_q^*$ and $S_q^*$.
+
+We record the resulting lower bound. Write $\sum_{\rm reg}$ for a sum over regular indices. Then for each fixed $D\ge1$,
+\begin{equation}\label{positive}
+ \sum_{\rm reg}\cB_{qq}
+ \ge\frac4\pi\left\{
+  (2L-o_D(1))W_1\cos^2\Phi_1
+  -\left(\frac1{20}+o_D(1)\right)W_1
+  +\sum_{\rm reg}\frac{\cos^2\Phi_q}{b_q}\right\}-o_D(1).
+\end{equation}
+Here and below the errors denoted by $o_D(1)$ can be bounded by scalars tending to zero uniformly in $a$.
+
+To prove this, first note that
+\begin{equation}\label{hR}
+ R_q^*=(1+o_D(1))(a/q)^{5/2}\exp(D b_q^2/q^2).
+\end{equation}
+Indeed $q^2/a^2\ge A^{-2}$, so adding $A^{-6}$ changes its reciprocal by at most $A^{-2}$, and the exponential in the denominator of \eqref{h} is at most $\exp(-2D A^2)$. Thus for regular $q=1$ we have $R_1^*/b_1\ge(1-o_D(1))W_1$. If $1$ is not regular, $W_1=o_D(1)$. The term $2H(\pi)$ in \eqref{diag} is greater than one for large $n$, so we may retain the last sum in \eqref{positive}.
+
+For the error terms use \eqref{smooth} whenever the argument of $h$ is at least $1/2$. These errors are $o_D(1)$ in sum. The contributions of $A^{-12}$ in \eqref{rel} are also $o_D(1)$ in sum. The remaining errors for each index, allowing both $R_q^*$ and $S_q^*$ at equality, are bounded by
+\[
+ \frac{o_D(1)}{b_q}
+ \left(S_q^*\ind_{b_q\le q}+R_q^*\ind_{b_q\ge q}\right).
+\]
+For $b_q\le q$, $R_q^*\le C_D$. If $1-q^2/a^2\ge A^{-2}$, then $S_q^*\ge R_q^*$ since $h$ decreases on $[A^{-2},1]$ for large $A$ by \eqref{h}. Hence $h(1)-h(0)+S_q^*-R_q^*\ge c_D S_q^*$ for a fixed $c_D>0$. For example, use $h(1)-h(0)\ge1/2$ and split at $S_q^*=2 C_D$. If $1-q^2/a^2<A^{-2}$, then $R_q^*-h(1)\le C_D b_q^2/q^2$, by bounded derivatives of $h$ on $[1/2,1]$. In this case $b_q\le2q/A$ and $h(0)$ is exponentially small in $A^2$. Thus $\eta S_q^*$ absorbs the corresponding error, with total possible loss $O_D((1+\log A)/A)$ after division by $b_q$. This is the use of $\eta>0$.
+
+For $b_q\ge q$ we can drop $S_q^*$ in the second term of \eqref{diag} and use
+\[
+ \frac{R_q^*}{b_q}\le (1+o_D(1))\,2^{5/4} q^{-5/2} W_q .
+\]
+Since $\sum_{q\in\odds}\exp(-D(q^2-1))\le 2$ and $2\eta\,2^{5/4}<1/20$, the negative term and the remaining errors have the allowance in \eqref{positive}. This proves the bound.
+
+\subsection{Transitional diagonal term}
+If $q$ is transitional, deform both contours as in \eqref{cluster} with $r=1/(10A)$. On the retained pieces the kernel in \eqref{Bp} and its first and mixed derivatives are bounded by $C_D$ by Lemma~\ref{strip}. Indeed the arguments are within real distance $1/(5A)$ of zero or $\pi$, with imaginary parts at most $2s$. Applying \eqref{cluster} twice gives
+\begin{equation}\label{transition}
+ \cB_{qq}=4(H(0)+H(\pi)) Z_q^2+o_D(1)(1+|Z_q|)\ge Z_q^2-o_D(1).
+\end{equation}
+For detail, each restricted functional differs from $Z_q/\sqrt2$ times evaluation at zero by an operator of norm $O_D(A^{-1/2})$ on functions bounded with one derivative. Apply the error in both variables using the mixed derivative bound. Parts with one shifted outer contour are negligible by the global estimates. The last inequality follows by completing the square. This treatment includes $a=q$ and does not divide by a vanishing curvature.
+
+
+\section{Cross terms and completion of the proof}\label{cross}
+We show that after spending part of the last positive terms in \eqref{positive} and \eqref{transition}, all possibly adverse cross terms have total size at most
+\begin{equation}\label{smallcross}
+ \eta_D W_1+o_D(1),\qquad \eta_D\to0\quad(D\to\infty).
+\end{equation}
+We include both orders of each pair, and may ignore inactive indices. Let $p<q$ be two of the remaining positive odd indices, so $q\ge3$.
+
+\subsection{Above the higher front}
+First let $a\ge q+10^{-4}$. Both indices are regular. For $\alpha=\arcsin(q/a)$, $\beta=\arcsin(p/a)$ the smallest distance from any of the stationary angular differences or sums to $\pi\Z$ is at least $\theta_p-\theta_q=\alpha-\beta$. Consequently at every stationary evaluation the reciprocals of the nonzero arguments of $h$ are at most
+\begin{equation}\label{gap}
+ \frac1{\sin^2((\alpha-\beta)/2)}
+ =\frac{4a^2\cos^2((\alpha+\beta)/2)}{(q-p)^2}
+ \le a^2-\frac{(p+q)^2}{4}.
+\end{equation}
+Use $q-p\ge2$ and $2\sin((\alpha+\beta)/2)\ge(p+q)/a$. Also $b_p^{-1/2}\le C p^{1/4}a^{-1/2}$ and similarly for $q$, since $1-q^2/a^2\ge c/q$. By \eqref{rel}, \eqref{h} and \eqref{gap}, for large $n$,
+\[
+ |\cB_{pq}|\le C (pq)^{1/4}\exp(-D(p+q)^2/4) W_1
+       +\frac{o_D(1) A^{-12}}{\sqrt{b_p b_q}} .
+\]
+The absolute constant is independent of $D$ since for each fixed $D$ the relative error tends to zero. We used $a^{3/2}\le C b_1^{3/2}$ in this range. The first coefficients sum to a quantity tending to zero with $D$, and the second terms are $o_D(1)$ in sum. This proves the required part of \eqref{smallcross}.
+
+\subsection{Near the higher front}
+We still need the case $|a-q|\le10^{-4}$, which can occur for at most one $q$ at any given $a$. Estimating separate stationary values for this index would in general lose a factor $b_q^{-1/2}$. We instead keep the actual centered Bessel value $Z_q$. We prove
+\begin{equation}\label{pairbound}
+ |\cB_{pq}|\le C (1+D) P(a)\exp\big(D(5a/4-1)\big)(1+|Z_q|)+O_D(n^{-8}).
+\end{equation}
+Here the polynomial and $C$ are independent of $D$. Use the short interval of radius $r=1/(10\sqrt a)$ for $q$ in \eqref{cluster}, and the regular contour for $p$. We have $a-p\ge 2-10^{-4}$ and $b_p\ge c\sqrt a$. On the $p$ contour discard the part at real distance greater than $1/(20\sqrt a)$ from the two stationary points. By \eqref{dec} its loss in the exponent is at least $c_D n/A^3$, which covers the global bound even on the other contour.
+
+On the remaining part of the $p$ contour and the short pieces for $q$, the real arguments in $\mathcal K$ differ from $\pm\theta_p$ or $\pi\pm\theta_p$ by at most $3/(20\sqrt a)$. At $\theta_p$ we have
+\[
+ \sin(\theta_p/2)=\sqrt{(a-p)/(2a)},\qquad
+ \cos(\theta_p/2)\ge1/\sqrt2 .
+\]
+Since $a\ge 2.9999$, the sine and cosine of the half angles in absolute value thus have squares greater than $0.84/a$. Indeed their changes are at most $3/(40\sqrt a)$. The imaginary displacements of size $2s$ change the squared values by $O_D(A^{-3})$. Therefore the reciprocal in \eqref{h} has modulus at most $5a/4$ for large $n$. Its angular derivative has modulus bounded by $P(a)$, and the denominator in \eqref{h} has modulus at least $1/2$. Both $\mathcal K$ and its first derivative in the short variable are bounded by $C(1+D)P(a)\exp(D(5a/4-1))$. Apply \eqref{cluster} in that variable and the absolute integral bound \eqref{mom} with $j=0$ in the other. This proves \eqref{pairbound}.
+
+Summing over the smaller indices and both orders, then using $B(1+|Z_q|)\le Z_q^2/4+B+B^2$ for $B\ge0$, gives a total bound
+\[
+ \frac14 Z_q^2 + C(1+D)^2 P(a)\exp(2D(5a/4-1))+o_D(1).
+\]
+If $q$ is transitional, use \eqref{transition} to pay the first term. Otherwise, by \eqref{Z} and $a/(\sqrt n b_q^2)\le C A^2/\sqrt n=o(1)$,
+\[
+ \frac14 Z_q^2\le\frac2{\pi b_q}\cos^2\Phi_q+o(1),
+\]
+covered by the last sum in \eqref{positive}. The exponential remainder divided by $W_1$ tends to zero uniformly as $D\to\infty$, since $a^2-5a/2+1$ is positive and increasing for $a\ge2.9999$ and grows quadratically. This finishes \eqref{smallcross}.
+
+\subsection{Contradiction}
+Taking expectations in \eqref{angletotal} and using \eqref{positive}, \eqref{transition}, \eqref{smallcross} and \eqref{cos} yields
+\[
+ L+o_D(1)\ge
+ \left[\frac4\pi\left(\frac{2L}{12}-\frac1{20}\right)
+       -\eta_D-o_D(1)\right]W-o_D(1).
+\]
+The limiting coefficient in brackets is positive. First fix $D$ so large that this contradicts \eqref{Wlower} for all sufficiently large $n$, then take such $n$. This contradiction proves Theorem~\ref{thm}.
+
+\section{Checks and limitations}\label{audit}
+The need to control the phases can be checked without any numerical quadrature. Take $D=1$ and choose $a_n\to2$ with $\cos\Phi_1=0$. This is possible within $O(1/n)$ of two since $\partial_a\Phi_1=m b_1/a$ there. For any sequence $A\to\infty$ with $A^7/n\to0$, the limit of $\cB_{11}$ at these radii is, by \eqref{diag},
+\[
+ \frac{4\eta}{\pi\sqrt3}
+ \left(1+(4/3)^{5/4}\exp(1/3)-4^{5/4}\exp(3)\right)<0 .
+\]
+All other orders are inactive. Hence one cannot simply assert pointwise positivity of the diagonal, even for a single active winding.
+
+The proof is analytic. It allows arbitrarily small atoms, concentration near the moving fronts and asymmetric choices of observation law in time. No regularity or distributional assumption is made on the phases. It uses the two alternating angular grids of an even cycle. On odd cycles the first surviving winding in the corresponding Fourier response is different, and the deadline result of \cite{Limit} precludes such a bound.
+
+In the problem directory of \archive, the command \texttt{python3 verify.py even} runs seven floating-point diagnostics. They compare explicit matrix exponentials with the signed Bessel pairs, check both angular grids, integrate the Gaussian test independently, compare the kernel in \eqref{Bp} against its series, and test the angular separation, weights, leading term and sign. For $n=65{,}536$, $A=2.1$ and $a\approx2.00005219$, the numerical value of $\cB_{11}$ was about $-0.639$. In the eight leading-term comparisons at $n=16{,}384$ and $65{,}538$, the maximum absolute discrepancy divided by the prefactor $4/(\pi b_1)$ times the sum of the two nonnegative coefficients in braces in the first line of \eqref{diag} was below $0.012$. These examples do not bound any asymptotic remainder. Lean 4 verifies the two real angular grids from the matrix definition, the inequalities \eqref{small}, the individual Fourier factors for the kernel, the cosine inequality used in \eqref{cos} and the algebra in \eqref{diag}. The integral estimates and the asymptotic conclusion have not been formally verified.
+
+The constants in \eqref{main} are not optimized. In particular there is no claim about the first $n$ for which the resulting bound improves a given finite calculation. We do not know whether the exponent $8/7$ is sharp. An upper bound of the same order would require a construction of exact observation laws, whereas the argument here only obstructs them. In physical units the lower bound on the required time is a constant times $\hbar n^{8/7}/|J|$.
+
+\clearpage
+\input{references-even}
+\end{document}
