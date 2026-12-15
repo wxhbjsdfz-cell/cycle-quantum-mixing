@@ -1,0 +1,22 @@
+# Build products and local environments
+.DS_Store
+__pycache__/
+.venv/
+*.py[cod]
+*.so
+*.dylib
+*.o
+*.exe
+.lake/
+*.olean
+*.ilean
+*.log
+*.aux
+*.xdv
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.ruff_cache/
+.pytest_cache/
+**/output/
