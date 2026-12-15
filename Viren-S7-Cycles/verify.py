@@ -20,7 +20,7 @@ def main():
     parser.add_argument(
         "mode",
         nargs="?",
-        choices=["quick", "existence", "horizons", "extra", "full"],
+        choices=["quick", "existence", "horizons", "extra", "limit", "full"],
         default="quick",
         help="quick is a smoke test. Full includes --extra.",
     )
@@ -47,6 +47,10 @@ def main():
         run("tests/checks", "-v")
     if args.mode in {"extra", "full"}:
         run("code/grid_check", "--extra")
+    if args.mode in {"limit", "full"}:
+        run("code/curved")
+        run("code/periodic")
+        run("tests/limit_checks", "-v")
     print("\nCompleted", args.mode, "mode. Lean is a separate replay.", flush=True)
 
 

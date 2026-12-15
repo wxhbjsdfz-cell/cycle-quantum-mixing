@@ -1,4 +1,4 @@
-import CycleMixing.Evolution
+import CycleMixing.Odd
 
 /-! The root imports all proofs. These declarations expose their final scope. -/
 #print axioms CycleMixing.matrix_test
@@ -9,3 +9,5 @@ import CycleMixing.Evolution
 #print axioms CycleMixing.Hexagon.two_is_later
 #print axioms CycleMixing.no_separator
 #print axioms CycleMixing.orbit_certificate
+#print axioms CycleMixing.odd_readout
+#print axioms CycleMixing.positive_combination

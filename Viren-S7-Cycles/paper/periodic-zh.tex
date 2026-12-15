@@ -1,0 +1,162 @@
+\section{一个可容许的周期势}\label{upper}
+下述构造给出式 \eqref{result} 中的上端点。周期性只用于这一实例，变分问题没有周期性要求。为区分增长界和周期，固定
+\[
+ d=3,\quad A=1.249799,\quad R=dA,\quad B=1.1465,\quad
+ K=\sin(B/d),\quad D=\cos(B/d).
+\]
+证书中的有限小数均视为有理数。区间 $[-1,1]$ 上有指定测度。在以零为中心的一个周期中，附加测度位于 $B\le |x|\le d\pi/2$。预留的空隙允许新增密度保持为正，同时让势在实轴上的值保持较小。
+
+令 $s=\sin u$，其中 $u$ 在 $[0,\pi/2]$ 上均匀分布。用 $\langle\cdot\rangle$ 表示对 $u$ 取平均，设
+\[
+ c_s=\cos(s/d),\quad b_s=\sqrt{c_s^2-D^2},\quad
+ \alpha_s=\acosh(c_s/D),\quad t_s=\tanh\alpha_s=b_s/c_s.
+\]
+取 $Q(w)=\sum_{j=1}^{40}q_j w^j$，其中 $10^{12}q_j$ 见表 \ref{polytable}。搜索时在试探点上对不等式进行线性优化，再在局部极小值附近加入新的点。下列取整后的系数是搜索提供的全部输入。证明只依赖连续区域上的核验。
+
+\begin{table}[ht]
+\centering\small
+\caption{整数系数，每列自上而下依次列出十项。}\label{polytable}
+\begin{tabular}{rrrrr}
+\toprule
+$j$ & $10^{12}q_j$ & $10^{12}q_{j+10}$ & $10^{12}q_{j+20}$ & $10^{12}q_{j+30}$\\
+\midrule
+1&38096780406&43290731867&-10977724195&927450362\\
+2&32979774037&-53324283541&-4459962370&-694071263\\
+3&20173689912&5869817723&8380363378&0\\
+4&-15274462904&9648475577&0&61749285\\
+5&-63988159845&16177510638&0&0\\
+6&71707723917&-3855437283&-1577345072&-46066806\\
+7&-14582797093&-30707327196&0&0\\
+8&-7457671338&15908568578&-44117278&0\\
+9&-15932084401&11479709545&0&93038052\\
+10&8492421260&1121135509&0&-59877185\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+在上半平面取 $v=\acosh(\cos(z/d)/D)$，要求 $\Re v>0$ 且 $v$ 在正虚轴上为实数。由于 $\cos(z/d)/D$ 避开 $[-1,1]$ 且上半平面单连通，这样的分支存在。令
+\begin{equation}\label{witness}
+ V(z)=R\Re v-\frac12\left\langle
+  \log\left|\frac{\sinh(v+\alpha_s)}{\sinh(v-\alpha_s)}\right|
+ \right\rangle+\Re Q(\exp(-2v)).
+\end{equation}
+此函数在开上半平面内调和，对 $x$ 为偶函数。平移 $d\pi$ 时 $v$ 改变 $-\ii\pi$，因此周期为 $d\pi$。将函数连续延拓到实轴，再反射到下半平面。
+
+\subsection{实轴上的测度}
+在 $|x|<B$ 内，对数项唯一的边界奇点位于 $x=\pm s$。事实上，在 $[-1,1]$ 附近，
+\[
+ \sinh(v+\alpha_s)\sinh(v-\alpha_s)
+   =(\cos^2(z/d)-c_s^2)/D^2.
+\]
+右侧除以 $z^2-s^2$ 后，在此处可局部解析延拓且不为零，两个零点在原点合并时也如此。其余局部项均为解析函数的实部，取实部前在边界上为实值。因此奇异项恰为 $\frac12\langle\log|z^2-s^2|\rangle=P(z)-\log2$，从而得到连续性和所需的反正弦质量。
+
+对 $B<x<d\pi/2$，取 $\cos(x/d)=D\cos(\theta/2)$、$0<\theta<\pi$。从上方趋于边界时，$v=-\ii\theta/2$ 且 $\partial_y v=\sin(x/d)/(dD\sin(\theta/2))>0$。此时 $V$ 的竖直导数为这一正因子乘以
+\begin{equation}\label{density}
+ D_0(\theta)=R-\left\langle\frac{t_s}{\sin^2(\theta/2)+t_s^2\cos^2(\theta/2)}\right\rangle
+       -2\sum_{j=1}^{40}j q_j\cos(j\theta).
+\end{equation}
+下面的第一份证书证明 $D_0>0$。反射后，附加弧上的 Riesz 测度非负。在 $B$ 处导数增长至多为距离的负二分之一次幂，而且 $V$ 连续。半圆缩小时通过它的通量趋于零，故端点没有原子。反射得到的其余端点也一样。由此证明 $V-P$ 在整个平面上次调和。
+
+将得到的实轴上周期测度记为 $\sigma=\Delta V/(2\pi)$。由式 \eqref{witness}，当 $|y|\to\infty$ 时，一致地有 $V(x+\ii y)=A|y|+O(1)$，在上半平面竖直导数也趋于 $A$。在一个周期上积分可知，$\sigma$ 每周期质量为 $R$。特别地，
+\begin{equation}\label{perlog}
+ V(z)=\text{常数}+
+ \int_{-d\pi/2}^{d\pi/2}\log|2\sin((z-t)/d)|\dd\sigma(t).
+\end{equation}
+这是由于两边的差在全平面调和，又因周期性和无穷远处斜率相等而有界，故为常数。我们需要此表示的两个推论。
+
+首先，在整条实轴上令 $\sigma_e=\sigma-\Delta P/(2\pi)$，对称配对给出
+\begin{equation}\label{excess}
+ V(z)-V(0)=P(z)+\int_{t>0}\log|1-z^2/t^2|\dd\sigma_e(t).
+\end{equation}
+它可由正弦乘积公式对正负零点的平移作配对得到。另一种做法是在实轴外求两次导数，使用 $\csc^2$ 的绝对收敛部分分式，再由对称性消去仿射项。此积分中的测度从 $B$ 开始才有支撑。其次，令 $q=\exp(-2y/d)$、$\xi=2x/d$，则对 $y>0$ 有
+\begin{equation}\label{cosrep}
+ V(x+\ii y)=Ay+C+\sum_{m\ge1}a_m q^m\cos(m\xi),\qquad |a_m|\le R/m ,
+\end{equation}
+这来自 $\log(1-w)$ 的幂级数及每周期的总质量。
+
+\subsection{从边界估计推广到每条水平线}
+设 $H_V(y)=V(\ii y)$、$x_0=d\pi/16$、$b=1/125$。除 $D_0>0$ 外，证书还给出
+\begin{align}
+ &\tfrac12<2\int_{t>0}t^{-2}\dd\sigma_e(t)<0.7,\label{curv}\\
+ &H_V(0)-V(x)>6\cdot10^{-6} \quad(x_0\le x\le d\pi/2),\label{realtest}\\
+ &F(q,\xi)=\sum_{m\ge1}a_m q^{m-1}(1-\cos(m\xi))>0,\label{Ftest}\\
+ &J(q)=\sum_{m\ge1}m a_m q^{m-1}\sin(m\pi/8)>0.\label{Jtest}
+\end{align}
+最后两项的范围是 $0\le q\le q_0=\exp(-2b/d)$、$\pi/8\le\xi\le\pi$，并有 $F(q_0,\xi)>6\cdot10^{-6}$。
+
+以下说明这些检验为何足够。对 $0\le x\le x_0$、$0\le y\le b$，式 \eqref{excess} 中积分的水平二阶导数至多为 \eqref{curv} 中带系数二的积分乘以 $-0.99$。事实上 $y/(t-x)<0.015$，每项 $\Re(t\pm z)^{-2}$ 至少为 $0.99/(t\pm x)^2$，而配对后的实分母倒数平方和至少为 $2/t^2$。此处 $P$ 的水平二阶导数绝对值至多为 $0.06$。利用 $|z|<0.6$，从实轴出发沿竖直方向积分 $z/(1-z^2)^{3/2}$ 的导数 $(1+2z^2)/(1-z^2)^{5/2}$ 即可。因此在此矩形上 $V_{xx}<-0.4$，在实轴处取从上方的极限。
+
+对 $y\ge b$，由 \eqref{Jtest} 得 $V_x(x_0+\ii y)<0$。在 $0<x<x_0$、$y>b$ 中调和的 $V_x$ 在 $x=0$ 处为零，且在无穷远处一致趋于零。底边取值因曲率估计而非正。最大值原理给出整个中央条带上 $V(x+\ii y)\le H_V(y)$。在 $x_0\le x\le d\pi/2$、$y\ge b$ 上，式 \eqref{Ftest} 已给出同一结论，差值为 $qF$。
+
+只需填补两侧 $x_0$ 与 $d\pi-x_0$ 之间的 $0\le y\le b$ 部分。由 \eqref{realtest}、\eqref{Ftest} 和对称性，两条水平边上的差值均大于 $5.9\cdot10^{-6}$。竖直边上的差值至少为 $0.2x_0^2$。将 $H_V$ 关于 $y$ 的弦线下移 $5.9\cdot10^{-6}$，用最大值原理与 $V$ 比较。由 \eqref{excess} 和 \eqref{curv}，此区间内 $H_V''(y)\le0.7$，在零处取右导数。弦线至多高出 $H_V$ 达 $0.7b^2/8=5.6\cdot10^{-6}$。这就证明了处处成立的水平最大值性质。
+
+最后，由周期性可在圆柱上对任意两条水平线之间的区域应用次调和最大值原理，从而得到 $H_V$ 的凸性。再由无穷远处的增长率知 $H_V(y)-H_V(0)\le A|y|$。因此 $U=V-V(0)$ 在 $1.249799$ 下可容许。
+
+\section{周期势的核验}\label{boundary}
+文件 \texttt{code/periodic.py} 使用 208 位工作精度的 Arb 球算术 \cite{Arb} 计算下列不等式。输入全部采用上述精确有理数。正性的判定包含网格间的估计，独立于绘图与浮点最优解。
+
+\subsection{一维积分与实轴}
+对关于 $u$ 具有周期 $\pi$ 且关于 $[0,\pi/2]$ 两端分别为偶的解析函数，在 $u_j=(2j+1)\pi/(4N)$、$0\le j<N$ 处取平均。若 $|\Im u|\le a$ 上模长不超过 $L$，则误差至多为 $2L/(\exp(4Na)-1)$。事实上，这些点是每个周期 $2N$ 个中点折叠后的结果。平移 Fourier 系数积分路径给出衰减因子 $\exp(-2a|k|)$，误差仅来自 $2N$ 的非零倍数。
+
+在第一组计算中取 $N=1280$、$a=1/64$、$L=10^5$。记
+\[
+ v_y=\acosh(\cosh(y/d)/D),\quad
+ M_1=\langle1/t_s\rangle,\qquad M_3=\langle(t_s^{-2}-1)/t_s\rangle .
+\]
+对 $y=1/5$，用 $H_V(y)=R v_y+Q(\exp(-2v_y))-\langle\atanh(t_s/\tanh v_y)\rangle$ 计算。在零点处将平均项替换为
+\[
+ \left\langle\log\frac{2d(K+t_s)c_s}{D\sinc(s/d)}\right\rangle .
+\]
+这里用了 $K^2-t_s^2=D^2\tan^2(s/d)$ 和 $\log\sin u$ 的积分。取 $y=1/5$，由式 \eqref{excess} 和对 $x\ge0$ 有效的 $x/(1+x)\le\log(1+x)\le x$，可把 \eqref{curv} 中的量夹在 $Z$ 和 $(1+y^2/B^2)Z$ 之间，其中 $Z=2(H_V(y)-H_V(0)-\asinh y)/y^2$。两个界都在 $(0.6316,0.6510)$ 中。
+
+具体地，在此条带上有 $|\Re s|\le1.001$、$|\Im s|<0.016$，并且 $w=\tan(s/3)$ 满足 $|\Re w|<0.348$、$|\Im w|<0.006$。所以 $\Re t_s^2=\Re(K^2-D^2w^2)>0.03$。分别平方 $K^2-D^2w^2$ 的实部和虚部得 $|t_s|^2<K^2+0.001$，而 $\tanh^2 v_{1/5}>K^2+0.003$。选取实部为正的平方根。这些估计在被积函数层面控制 $M_1,M_3$，并给出 $|t_s/\tanh v_{1/5}|<0.995$。在零点的对数可对各因子分别取，因为 $\Re c_s$ 与 $\Re\sinc(s/d)$ 均超过 $0.9$。由此得到所述上界 $L$。在 \eqref{density} 中对分式使用 Poisson 级数
+\[
+ 1+2\sum_{j\ge1}r_s^j\cos(j\theta),\qquad r_s=(1-t_s)/(1+t_s).
+\]
+各幂在条带中的模长至多为一，在实积分区间中 $0\le r_s<0.7$。截断至 $112$ 次，尾项至多为 $2(0.7)^{113}/0.3$。
+
+对步长为 $l$ 的网格，线性插值误差至多为 $l^2\sup|f''|/8$。对三角和，用各系数绝对值乘相应下标平方的总和作导数界。在圆周上取 $65{,}536$ 个点，计入所有误差后得到 $D_0>0.000074$。$B\le x\le d\pi/2$ 上的边界值为 $\sum_j q_j\cos(j\theta)$。取 $32{,}768$ 个点证明 \eqref{realtest} 在此成立，余量大于 $7.6\cdot10^{-6}$。
+
+对 $1<x<B$，用 $0<v<\alpha_1<1/5$。在 \eqref{witness} 中被减去的对数项连同系数 $1/2$ 对 $v$ 的导数为
+\[
+ \frac{1/t_s}{1-(t_s^{-2}-1)\sinh^2 v}\ge
+ (1+(t_s^{-2}-1)v^2)/t_s .
+\]
+积分得到 $V$ 的上界 $(R-M_1)v-M_3 v^3/3+Q(\exp(-2v))$。用 $8{,}192$ 个等长子区间和二阶导数界 $2 M_3/5+4\sum j^2|q_j|$，在 $[0,1/5]$ 上得到此上界与 $H_V(0)$ 的差距超过 $1.7\cdot10^{-5}$。在 $x_0\le x\le1$ 上，由 \eqref{excess} 及 $\log(1-x^2/t^2)\le-x^2/t^2$，差距至少为 $x_0^2/4$。这就完成了 \eqref{realtest}。
+
+
+\subsection{覆盖整个半平面的证书}
+令 $w=\exp(2\ii z/d)$，
+\[
+ W=\sqrt{1-2\cos(2B/d)w+w^2},\qquad
+ \zeta=\frac{1+w-W}{1+w+W}.
+\]
+此平方根在零点取一。我们有 $\zeta=\exp(-2v)$ 及 $\ii d v'=(1-w)/W$。对实部是式 \eqref{witness} 的解析表达式求导，得
+\begin{equation}\label{gen}
+ R-2\sum_{m\ge1}m a_m w^m =
+ \frac{1-w}{W}\left[
+ R+\left\langle\frac{4w c_s b_s}{1-2w\cos(2s/d)+w^2}\right\rangle
+ -2\zeta Q'(\zeta)\right].
+\end{equation}
+带系数 $1/2$ 的负对数项对 $v$ 的导数为 $t_s(1-\tanh^2 v)/(\tanh^2 v-t_s^2)$，并有 $\tanh v=W/(1+w)$。左侧使用了式 \eqref{cosrep}。
+
+用幂级数运算计算至 $M=5400$ 次。对 $m\ge1$，平均号内的系数为
+\[
+ 4c_s b_s\frac{\sin(2ms/d)}{\sin(2s/d)} .
+\]
+取 $N=1664$ 个中点和半宽 $1/16$ 的条带。每一系数的解析界为 $4M\exp((2M/d)\sinh(1/16))$。事实上，由 $|\Re s|<1.002$ 和 $|\Im s|<0.063$，该条带上 $\Re(c_s^2-D^2)>0.02$ 且 $|c_s b_s|<1$。将正弦商展开为 $m$ 个指数之和。该界包含 $s=0$ 处的可去奇点。计算所得所有系数的区间半径均小于 $10^{-18}$。
+
+还需在连续区域内证明 \eqref{Ftest}--\eqref{Jtest}。取 $[l,u]\subset[0,q_0]$ 使 $\eta'=(u-l)/(1-l)\le1/5$。从 $u=q_0$ 开始，令 $l=\max(0,1-5(1-u)/4)$，逐段向左。若符号无法判定则二分该区间。令 $t=(q-l)/(u-l)$。保留前 $m_0\le M$ 个角度项，按 $t$ 展开 $q^{m-1}$ 至 $k=18$ 次。取第一个使 $u^{m_0}\le10^{-12}$ 的 $m_0$，如有需要则用 $M$。两种和的绝对误差均至多为
+\[
+ \frac{2R}{1-u}\left(u^{m_0}+(\eta')^{k+1}\right).
+\]
+角度尾项由 $|m a_m|\le R$ 得到。对另一尾项，用几何级数对所有 $m\ge1$ 的 $(l+(u-l)t)^{m-1}$ 中丢弃的非负系数求和。
+
+以 Bernstein 基 $\binom{k}{i}t^i(1-t)^{k-i}$ 表示保留的多项式。各基函数非负且总和为一。求第 $i$ 个系数时，若 $j\le i$ 则把 $t^j$ 换为 $\binom{i}{j}/\binom{k}{j}$，否则换为零。这是阶乘矩的二项式恒等式。$q^{m-1}$ 的逼近多项式的系数非负且至多为 $u^{m-1}$。因此只需在减去误差后检查全部 $k+1$ 个符号。在 $q=q_0$ 处只对最右区间的最后一个系数施加更强的不等式。
+
+对 \eqref{Ftest}，每个所得系数都有形式 $p(0)-p(\xi)$，其中 $p(\xi)=\sum_{m\le m_0}c_m\cos(m\xi)$，$|c_m|\le|a_m|u^{m-1}$。用区间离散 Fourier 变换在均匀圆周网格上计算 $p,p''$，网格大小为二的幂，至少为 64 且大于 $m_0$。端点 $\pi/8,\pi$ 均为网格点。在每个长度 $h'$ 的分段上，$p$ 的上界为
+\[
+ \max_{\rm ends} p+\frac{(h')^2}8\max_{\rm ends}|p''|
+   +\frac{(h')^4}{64}\sum_{m\le m_0}m^4 |a_m|u^{m-1}.
+\]
+对 $p''$ 再对 $p$ 先后应用线性插值界即可。实现时先要求四阶项小于 $4\cdot10^{-8}$，再按需要将步长减半至多三次。末项仍可保留原来的较大上界。对 \eqref{Jtest} 只需计算角度 $\pi/8$。全部不等式在所得的 33 个区间上通过，$F(q_0,\xi)$ 的最终下界超过 $9.6\cdot10^{-6}$。复现记录中列出了网格大小与区间符号。因此核验也覆盖了 $y\to\infty$、未缩放的差趋于零的极限。

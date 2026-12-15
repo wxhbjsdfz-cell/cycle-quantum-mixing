@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export SOURCE_DATE_EPOCH=1797321600
-for name in paper paper-zh time time-zh; do
+for name in paper paper-zh time time-zh limit limit-zh; do
     tectonic -Z deterministic-mode --keep-logs "$name.tex"
     if grep -E 'Overfull \\[hv]box|Missing character|undefined references|undefined citations|multiply defined|undefined on input' "$name.log"; then
         printf 'Check %s.log\n' "$name" >&2

@@ -1,0 +1,85 @@
+\section{A lower bound by averaged inequalities on a disk}\label{lower}
+We prove Lemma~\ref{secant}. The calculation is independent of the periodic ansatz. We vary the shape of the disk map of \cite[Section 6]{Time} and combine submean inequalities at different imaginary heights. The deformation is useful because a horizontal line need only have a maximum at the axis. It need not be periodic.
+
+\subsection{The map and the two integrals}
+In this section use the new constants and functions
+\begin{align}
+ K&=0.9292,\quad
+ (a_1,a_3,a_5,a_7,a_9,a_{11})
+ =-10^{-4}(277,716,194,223,19,76),\nonumber\\
+ \tau(z)&=z+\sum_j a_j\tan^j(z/2),\qquad
+ \psi(w)=\tau\!\left(\arcsin\frac{2Kw}{1+w^2}\right).\label{map}
+\end{align}
+Here $j$ ranges over the six displayed odd indices. The inner rational map takes the open disk to the plane slit on the real rays from $\pm K$ outwards. The inverse sine there has real part of modulus less than $\pi/2$, so the tangent in \eqref{map} is analytic and has modulus less than one. Define
+\[
+ r(x)=\tau(x),\qquad v(t)=\tau(\ii t)/\ii,\qquad
+ b(t)=\Im\tau(\pi/2+\ii t)
+     =t+\sum_j a_j\sin(j\arcsin(\tanh t)).
+\]
+On $[0,\pi/2]$ for $r$ and on $[0,\infty)$ for $v,b$ their derivatives are at least $1-\sum_j j|a_j|=0.4037$. Use $|\tan(x/2)|\le1$, the formula for $\tanh(t/2)$ and $(\arcsin(\tanh t))'=\sech t$. Also $r(\arcsin K)>1$.
+
+For $h\ge0$ let $t_h=v^{-1}(h)$, $C_h=\sqrt{K^2+\sinh^2 t_h}$ and
+\[
+ w_h=\frac{\ii\sinh t_h}{K+C_h}.
+\]
+Then $\psi(w_h)=\ii h$. With $s=\sin u$ and $x=r^{-1}(s)$, $0\le u\le\pi/2$, the two real points $\pm s$ have preimages $\pm\sin x/(K+\sqrt{K^2-\sin^2 x})$. It suffices to use these preimages. We need no global injectivity of $\tau$.
+
+For harmonic measure at $w_h$ on the circle let $Y=|\Im\psi|$ there. Wherever $U(\ii h)=H(h)$, the submean inequality with the prescribed Riesz measure gives
+\begin{align}
+ \E_h H(Y)-H(h)&\ge L(h),\label{mean}\\
+ L(h)&=\frac2\pi\int_0^{\pi/2}
+ \log\frac{C_h+\sqrt{K^2-\sin^2 x}}{\sqrt{\sinh^2 t_h+\sin^2 x}}\dd u .\label{lowerL}
+\end{align}
+Indeed apply the submean inequality to $(U-P)\circ\psi$. For the logarithmic terms of $P$ use the Poisson--Jensen formula on disks of radius tending to one. Each chosen preimage $\xi$ contributes the disk Green function $\log|(1-\bar\xi w_h)/(w_h-\xi)|$. Taking moduli and integrating the two signs gives \eqref{lowerL}. Other preimages have nonnegative contributions. Equivalently use disks of radius less than one throughout, with the corresponding Green functions increasing to these values. On such disks the logarithmic integrals may be averaged by local integrability, or by truncating from below before passing to the integrated identity. For the majorant, $|\Im\psi|$ is bounded near the boundary by a constant plus integrable logarithms of the inverse angular distances from $\pm\ii$, since $|\Im\arcsin z|\le\asinh |z|$. This justifies passage to the limit for the upper bounds. The logarithmic singularity at $h=u=0$ is integrable.
+
+The survival function of $Y$ is
+\begin{equation}\label{survival}
+ \Pr_h(Y>b(t))=S_h(t)=\frac2\pi\arctan\frac{C_h}{\sqrt{\cosh^2t-K^2}}\qquad(t\ge0).
+\end{equation}
+To see this, at $w=\exp(\ii\theta)$ the inner rational function is $K/\cos\theta$. The absolute imaginary part of its inverse sine is zero for $|\cos\theta|\ge K$, and $\acosh(K/|\cos\theta|)$ otherwise. The odd real map $\tau$ then gives the absolute height $b$ of this number. Folding the Poisson kernel at $w_h$ by angular distance $u$ from the imaginary axis gives density
+\[
+ \frac2\pi\,\frac{C_h/K}{1+(\sinh t_h/K)^2\sin^2 u},\qquad 0<u<\pi/2 .
+\]
+Integrate to $\arcsin(K/\cosh t)$ and simplify to get \eqref{survival}.
+
+\subsection{Secant and positive combination}
+For the first assertion use just $h=0$, where contact is assumed. Put $y_0=5/4$. The function $m(y)=y_0 y-H(y)$ on $[0,\infty)$ is concave, nonnegative, nondecreasing and vanishes at zero. In particular $m(Y)\ge m(y_0)\min(Y,y_0)/y_0$. Thus
+\begin{equation}\label{secantbound}
+ H(y_0)\ge y_0\left(y_0-
+ \frac{y_0\E_0 Y-L(0)}{\E_0\min(Y,y_0)}\right)>1.46 .
+\end{equation}
+
+For the second assertion use $m(y)=Ay-H(y)$ instead, with the same properties. Set $N=360$, $\Delta=1/120$, $h_i=i\Delta$ for $0\le i\le N$, $p_i=b^{-1}(h_i)$. On every interval interpolate $m$ linearly and beyond $h_N$ extend it by the constant $m(h_N)$. Integrating the slope of this minorant against the survival function gives
+\[
+ \E_{h_i}m(Y)\ge\sum_{j=1}^N(u_{ij}-u_{i,j+1})m(h_j),\qquad
+ u_{ij}=\Delta^{-1}\int_{p_{j-1}}^{p_j}S_{h_i}(t)b'(t)\dd t,\quad u_{i,N+1}=0.
+\]
+Put $M_{i0}=\E_{h_i}Y-h_i$ and $M_{ij}=\ind_{i=j}-u_{ij}+u_{i,j+1}$ for $j\ge1$. Substitution in \eqref{mean} gives a componentwise inequality
+\[
+ M(A,m(h_1),\ldots,m(h_N))^{\mathsf T}\ge (L(h_i))_{i=0}^{N}.
+\]
+Here the exclusion of a constraint at infinity is intentional. The constant extension only weakens a necessary condition. The computation below checks
+\begin{equation}\label{combined}
+ M^{\mathsf T}\lambda=e_0,\qquad \min_i\lambda_i>0.0005,\qquad
+ \sum_i\lambda_i L(h_i)>1.249792 .
+\end{equation}
+This proves the second bound by taking the indicated positive combination.
+
+\subsection{Reproducible enclosures}
+The file \texttt{code/curved.py} uses 144-bit Arb arithmetic. Each real inverse is enclosed using a residual below $10^{-30}$ and a radius three times the absolute residual, justified by the derivative lower bounds. The real arguments for $r^{-1}$ are in $[0,1]$ and the computed approximations in $[0,1.1]$. The zero inverse is set to zero exactly.
+
+For \eqref{lowerL} use the folded midpoint estimate of Section~\ref{boundary} with $2048$ points, strip half-width $1/200$, bound $40$. At $h=0$ replace $-\log\sin x$ by $\log(s/\sin x)$ and add the mean $\log2$ of $-\log\sin u$. We give analytic bounds for this quadrature. In the strip $|\Re s|<1.001$, $|\Im s|<0.0051$. The equation
+\[
+ x=s-\sum a_j\tan^j(x/2)
+\]
+is a contraction on $|\Re x|\le1.1$, $|\Im x|\le0.006$. Indeed $|\tan(x/2)|<0.62$ there, the sum of absolute term bounds is below $0.037$, and its derivative has modulus below $0.094$. The imaginary displacement is at most $0.094|\Im x|$ by reality on the real line. These bounds prove invariance and give an analytic fixed point. Consequently $|\Re\sin x|<0.892$, $|\Im\sin x|<0.0061$, and $\Re(K^2-\sin^2 x)>0.06$. For $i>0$ use $t_{h_i}\ge\Delta/1.5963$ together with the stronger $v'\le1+\sum_j j|a_j|/2<1.3$. Then
+\[
+ \Re(\sinh^2 t_{h_i}+\sin^2 x)>(\Delta/1.3)^2-0.0061^2>3\cdot10^{-6}.
+\]
+For $i=0$ use $(s/x)/\sinc x$, whose first factor differs from one by less than $0.094$ and whose denominator has real part at least $\cos(1.1)$. With $C_h<13$ on the grid these estimates bound the separate logarithms in the analytic integrands by the stated combined bound.
+
+For the survival integrals use the eight-point Gauss--Legendre rule on three equal panels per interval $[p_{j-1},p_j]$ and on 960 equal panels from $p_N$ to $42$. If a panel of half-width $l$ has an analytic integrand of modulus at most $B_1$ on the concentric disk of radius $r_1>l$, the error per unit length is at most $2 B_1(l/r_1)^{16}/(1-l/r_1)$. This follows by Taylor truncation through degree 15, exactness and positive weights. We use $(r_1,B_1)=(1/16,10)$ on the first part and $(1/4,20)$ on the tail panels.
+
+Here are checks for these constants. In the first strip $\Re(\cosh^2 t-K^2)>0.12\cosh^2(\Re t)$ and $|\Im(\cosh^2 t)|\le0.125\cosh^2(\Re t)$. Its argument is strictly between $-\pi/2$ and $\pi/2$, as it is also in the wider strip for $\Re t\ge p_N-1/4>2.55$. In the latter region use $\cos(1/2)\cosh^2(\Re t)-K^2>0$ as a lower bound on the real part. The argument $z$ of the arctangent has $|\arg z|<\pi/4$. Hence $|\arctan z|\le\pi$ by integrating $z/(1+u^2z^2)$ for $0\le u\le1$, using $|1+u^2z^2|\ge\max(1,u^2|z|^2)$. The derivative of $\arcsin(\tanh t)$ is $\sech t$. In the narrow strip this bounds the imaginary part of the angle by $0.063$ and $|\sech t|<1.003$. In the tail region the respective bounds are $0.05$ and $0.2$. Substitution in $b'$ gives the stated integrand bounds. The remaining real tail is at most $80\exp(-42)$ using \eqref{survival}, $C_h<13$ and $b'<1.6$.
+
+The lower endpoint from \eqref{secantbound} exceeds $1.46255$. With all quadrature errors included in the matrix and right side before the enclosure solve, the smallest multiplier exceeds $0.00096$ and the scalar in \eqref{combined} lies in $(1.24979232,1.24979234)$. These conclusions concern the continuous limiting inequalities. No sufficiently large finite value of $n$ is inferred from a decimal bound alone.

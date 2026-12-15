@@ -1,6 +1,6 @@
 # Source and priority record
 
-Cycle Mixing Project · Searches conducted 15 December 2026 · [English overview](README.md) · [中文说明](README.zh-CN.md)
+Cycle Mixing Project · Searches conducted 15–16 December 2026 · [English overview](README.md) · [中文说明](README.zh-CN.md)
 
 ## The question actually taken up
 
@@ -8,7 +8,7 @@ Shourya Viren asks **“which other graph families admit UAM?”** in §7, p. 12
 
 The earlier [Coutinho–Guo survey, Open Problem 4.6](https://www.degruyterbrill.com/document/doi/10.1515/spma-2024-0025/html) asks for spectral graph theory of mixing matrices averaged against arbitrary random variables. [Baptista, Coutinho and Marques](https://doi.org/10.1007/s11128-024-04480-0), first posted as [arXiv 2308.16378](https://arxiv.org/abs/2308.16378) on 31 August 2023 and published in 2024, study such discrete and continuous laws. We adopt their probability-level model and use the evenness of the probabilities to restrict to nonnegative time.
 
-The project is one problem folder with two complementary studies. The first establishes the family result and clock restrictions. The second optimizes the observation horizon and total variation and includes an exactly solved finite example. It is not a solution to the classification of all graphs or the parity conjecture for paths.
+The project is one problem folder with three complementary studies. The first establishes the family result and clock restrictions. The second optimizes the observation horizon and total variation and includes an exactly solved finite example. The third characterizes the asymptotic exact deadline for odd cycles. The general graph classification and the separate parity conjecture for paths are outside the project.
 
 ## First pass, before the cycle proof
 
@@ -44,6 +44,14 @@ The [file identifiers](references/README.md) record the GitHub content examined,
 - The [NIST Airy](https://dlmf.nist.gov/9.7) and [Bessel](https://dlmf.nist.gov/10.20) formulas, the [oscillatory integral estimates of Stein](https://press.princeton.edu/books/hardcover/9780691032160/harmonic-analysis) and standard cyclotomic and transcendence results are background tools. The papers give their specific uses and cite the relevant sections.
 - We found no matching public proof of the entire cycle theorem, the exact hexagon horizon, the time-error estimates or the stated finite optimal grid tables in the checked material. This is a search finding, not a guarantee of priority.
 
+### Follow-up on the odd-cycle limit, 16 December 2026
+
+The [first release of this project](https://github.com/wxhbjsdfz-cell/cycle-quantum-mixing/commit/e24bab2697a2d476d41c1e87b87dc1cf9813f4f7) already contains a pair of asymptotic bounds for odd cycles. Paper III reuses the finite angular formulation, the idea of radial interpolation, and the disk inequality of Paper II. The new assertions are convergence, its variational characterization and attainment, stability to the specified exponentially small errors, and bounds excluding 5/4 in continuous time. The numerical half-step pattern was observed in Paper I. Its persistence is not an assumption.
+
+[Bergweiler and Eremenko, 2015](https://www.acadsci.fi/mathematica/Vol40/vol40pp375-383.pdf) characterize limits of zero distributions of polynomials with positive coefficients. Their proof includes sweeping a sector and approximating a measure by atoms. Paper III cites this precedent. The present construction must preserve a prescribed part of the Riesz measure and produce exact zeros for the finite angular readout. We use harmonic replacement on the excess measure, a two-dimensional inverse transform and an exact correction. [Khabibullin, 2025](https://doi.org/10.4213/sm10151e) treats entire functions, zero distributions and subharmonic majorants. The general potential-theoretic background is [Ransford, 1995](https://doi.org/10.1017/CBO9780511623776). The Bessel estimates use [DLMF §§10.6](https://dlmf.nist.gov/10.6), [10.9](https://dlmf.nist.gov/10.9), [10.12](https://dlmf.nist.gov/10.12) and [10.19](https://dlmf.nist.gov/10.19).
+
+After the new estimates, a further search combined `"uniform average mixing" "odd cycles"`, `"2612.12347" "cycles"`, `"quantum walks" "observation horizon"`, `"uniform average mixing" "random" "Bessel"`, the new decimal endpoints and the terms `characteristic functions`, `prescribed zeros`, `positive coefficients` and `subharmonic`. Sources included GitHub file search, web-indexed arXiv records, Gists, Zenodo, individual academic pages, forums and the underlying papers. Hits included older results on infinite averages, article feeds and the eight-site path work above. None of the checked sources supplied an equivalent theorem on the unrestricted odd-cycle limit. A dedicated literature search endpoint returned an access error. We used ordinary indexed searches and direct paper links. Metadata for the potential theory and interval references were also checked with Crossref.
+
 ## Search trail and limitations
 
 The search covered arXiv abstracts and papers, publisher pages and DOI metadata, indexed personal and academic sites, GitHub code, repositories and commits, GitHub Gists, indexed Zenodo records, and mathematics and quantum-computing forums. GitHub file searches included the phrases `"uniform average mixing" "cycles"`, `"uniform average mixing" "cycle" "Viren"`, `"uniform average mixing" "integer times"`, `"2612.12347" "cycle"`, `"uniform average mixing" "hexagon"` and `"quantum walks on cycles" "random time"`. Other searches combined the following terms in several ways.
@@ -54,4 +62,4 @@ The search covered arXiv abstracts and papers, publisher pages and DOI metadata,
 
 For example the [Quantum Computing Stack Exchange discussion](https://quantumcomputing.stackexchange.com/questions/28201/continuous-time-quantum-walk-on-a-cycle-transition-matrix) concerns the propagator, which is an input here. General problem-list searches did not supply the specific cycle assertion. The authority for the family question is the paper itself. Some search endpoints, including an arXiv full-text search interface and a problem-list domain, restricted automated access. Direct arXiv records, papers and ordinary indexed searches were used where available. New, private, poorly indexed, non-English or differently phrased material can be missed. No claim of exhaustive absence or independent peer review follows from this record.
 
-**中文要点**　原文第 7 节问及可实现均匀平均混合的其他图族，本项目选取全部环图。路径图的分类、离散时钟及八点路径图的最优截止时间均有前序工作。第一篇第 8 节的复变量多项式已见于 Quantum4242 的路径图文稿，明确列为已有方法。环图上的短关系估计、全长度存在性、代数时刻的最少点数及观测时间误差分析是本项目提交审阅的贡献。已检索材料中未见同一范围的证明，不能据此认定绝对首创。
+**中文要点**　原文第 7 节问及可实现均匀平均混合的其他图族，本项目选取全部环图。路径图的分类、离散时钟及八点路径图的最优截止时间均有前序工作。第一篇第 8 节的复变量多项式已见于 Quantum4242 的路径图文稿，明确列为已有方法。环图上的短关系估计、全长度存在性、代数时刻的最少点数及观测时间误差分析是本项目提交审阅的贡献。第三篇引用了 Bergweiler 和 Eremenko 的正系数多项式零点分布工作。它从前两篇的估计出发，把奇环的精确时间极限化为势论极值问题并给出区间证书。已检索材料中未见同一范围的证明，不能据此认定绝对首创。

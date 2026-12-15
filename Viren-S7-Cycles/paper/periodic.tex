@@ -1,0 +1,158 @@
+\section{An admissible periodic potential}\label{upper}
+The following construction gives the upper endpoint in \eqref{result}. Only this witness is periodic. Periodicity is not imposed in the variational problem. To avoid confusing the growth bound with a period, fix
+\[
+ d=3,\quad A=1.249799,\quad R=dA,\quad B=1.1465,\quad
+ K=\sin(B/d),\quad D=\cos(B/d).
+\]
+All terminating decimals in the certificates are rational numbers. The interval $[-1,1]$ carries the required measure. An extra part of the measure will lie in $B\le |x|\le d\pi/2$ in a period centered at zero. We allow a gap so that the new density can stay positive while the potential remains small on the real axis.
+
+Let $s=\sin u$, with $u$ uniform on $[0,\pi/2]$. Use $\langle\cdot\rangle$ for expectation in $u$, and set
+\[
+ c_s=\cos(s/d),\quad b_s=\sqrt{c_s^2-D^2},\quad
+ \alpha_s=\acosh(c_s/D),\quad t_s=\tanh\alpha_s=b_s/c_s.
+\]
+Take $Q(w)=\sum_{j=1}^{40}q_j w^j$ with $10^{12}q_j$ as in Table~\ref{polytable}. A linear search used inequalities sampled at trial points, adding points near local minima. The rounded coefficients below are the entire input from that search. Only the verification on continuous sets is used in the proof.
+
+\begin{table}[ht]
+\centering\small
+\caption{Integer coefficients in blocks of ten. Each column runs from top to bottom.}\label{polytable}
+\begin{tabular}{rrrrr}
+\toprule
+$j$ & $10^{12}q_j$ & $10^{12}q_{j+10}$ & $10^{12}q_{j+20}$ & $10^{12}q_{j+30}$\\
+\midrule
+1&38096780406&43290731867&-10977724195&927450362\\
+2&32979774037&-53324283541&-4459962370&-694071263\\
+3&20173689912&5869817723&8380363378&0\\
+4&-15274462904&9648475577&0&61749285\\
+5&-63988159845&16177510638&0&0\\
+6&71707723917&-3855437283&-1577345072&-46066806\\
+7&-14582797093&-30707327196&0&0\\
+8&-7457671338&15908568578&-44117278&0\\
+9&-15932084401&11479709545&0&93038052\\
+10&8492421260&1121135509&0&-59877185\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the upper half-plane take $v=\acosh(\cos(z/d)/D)$, with $\Re v>0$ and $v$ real on the positive imaginary axis. This branch exists since $\cos(z/d)/D$ avoids $[-1,1]$ and the half-plane is simply connected. Set
+\begin{equation}\label{witness}
+ V(z)=R\Re v-\frac12\left\langle
+  \log\left|\frac{\sinh(v+\alpha_s)}{\sinh(v-\alpha_s)}\right|
+ \right\rangle+\Re Q(\exp(-2v)).
+\end{equation}
+This is harmonic in the open half-plane. It is even in $x$ and periodic of period $d\pi$ there, since translation by $d\pi$ changes $v$ by $-\ii\pi$. Continue to the real axis by continuity and reflect to the lower half-plane.
+
+\subsection{The real measure}
+In $|x|<B$ the only boundary singularities of the logarithms are at $x=\pm s$. Indeed, near $[-1,1]$,
+\[
+ \sinh(v+\alpha_s)\sinh(v-\alpha_s)
+   =(\cos^2(z/d)-c_s^2)/D^2.
+\]
+The right side divided by $z^2-s^2$ has a nonvanishing analytic continuation locally there, also when the two zeros meet at zero. All the other local terms are real parts of analytic functions with real boundary values before taking real parts. Hence the singular term is precisely $\frac12\langle\log|z^2-s^2|\rangle=P(z)-\log2$. This proves continuity and the asserted arcsine mass there.
+
+For $B<x<d\pi/2$ put $\cos(x/d)=D\cos(\theta/2)$, $0<\theta<\pi$. Then $v=-\ii\theta/2$ and $\partial_y v=\sin(x/d)/(dD\sin(\theta/2))>0$ on approach from above. The vertical derivative of $V$ is this positive factor times
+\begin{equation}\label{density}
+ D_0(\theta)=R-\left\langle\frac{t_s}{\sin^2(\theta/2)+t_s^2\cos^2(\theta/2)}\right\rangle
+       -2\sum_{j=1}^{40}j q_j\cos(j\theta).
+\end{equation}
+The first certificate below shows $D_0>0$. Reflection thus gives nonnegative Riesz measure on the extra arcs. At $B$ the derivative grows at most as the inverse square root of the distance and $V$ is continuous. The flux through a shrinking semicircle tends to zero, so there is no endpoint atom. The same applies to all reflected endpoints. We have proved that $V-P$ is subharmonic on the plane.
+
+Write $\sigma=\Delta V/(2\pi)$ for the resulting periodic measure on the real line. From \eqref{witness} we have $V(x+\ii y)=A|y|+O(1)$ as $|y|\to\infty$, uniformly in $x$, with the corresponding derivative limit $A$ above the real axis. Integration over a period shows that $\sigma$ has mass $R$ per period. In particular
+\begin{equation}\label{perlog}
+ V(z)=\text{constant}+
+ \int_{-d\pi/2}^{d\pi/2}\log|2\sin((z-t)/d)|\dd\sigma(t).
+\end{equation}
+The difference is entire harmonic, bounded by periodicity and the equal slopes at infinity, hence constant. Two consequences of this representation will be used.
+
+First, with $\sigma_e=\sigma-\Delta P/(2\pi)$ on the full line, symmetric pairing gives
+\begin{equation}\label{excess}
+ V(z)-V(0)=P(z)+\int_{t>0}\log|1-z^2/t^2|\dd\sigma_e(t).
+\end{equation}
+This follows from the sine product, pairing the translates of opposite zeros. Alternatively differentiate twice off the real axis using the absolutely convergent partial fractions of $\csc^2$ and use symmetry to remove the affine ambiguity. The support in this integral starts at $B$. Second, putting $q=\exp(-2y/d)$, $\xi=2x/d$, we have for $y>0$
+\begin{equation}\label{cosrep}
+ V(x+\ii y)=Ay+C+\sum_{m\ge1}a_m q^m\cos(m\xi),\qquad |a_m|\le R/m ,
+\end{equation}
+by the power series for $\log(1-w)$ and the mass in one period.
+
+\subsection{From boundary estimates to all horizontal lines}
+Put $H_V(y)=V(\ii y)$, $x_0=d\pi/16$, $b=1/125$. In addition to $D_0>0$, the certificates give
+\begin{align}
+ &\tfrac12<2\int_{t>0}t^{-2}\dd\sigma_e(t)<0.7,\label{curv}\\
+ &H_V(0)-V(x)>6\cdot10^{-6} \quad(x_0\le x\le d\pi/2),\label{realtest}\\
+ &F(q,\xi)=\sum_{m\ge1}a_m q^{m-1}(1-\cos(m\xi))>0,\label{Ftest}\\
+ &J(q)=\sum_{m\ge1}m a_m q^{m-1}\sin(m\pi/8)>0.\label{Jtest}
+\end{align}
+In the last two tests $0\le q\le q_0=\exp(-2b/d)$, $\pi/8\le\xi\le\pi$, and $F(q_0,\xi)>6\cdot10^{-6}$.
+
+Here is why these tests suffice. For $0\le x\le x_0$, $0\le y\le b$, the horizontal second derivative of the integral in \eqref{excess} is at most $-0.99$ times the integral with factor two in \eqref{curv}. In fact each real part $\Re(t\pm z)^{-2}$ is at least $0.99/(t\pm x)^2$, since $y/(t-x)<0.015$, and the paired real denominators give at least $2/t^2$. The horizontal second derivative of $P$ has absolute value at most $0.06$ there. Use $|z|<0.6$ and integrate the derivative $(1+2z^2)/(1-z^2)^{5/2}$ of $z/(1-z^2)^{3/2}$ vertically from the real line. Hence $V_{xx}<-0.4$ on this rectangle, taking upper limits on the real axis.
+
+For $y\ge b$ the sign of $V_x(x_0+\ii y)$ is negative by \eqref{Jtest}. The harmonic function $V_x$ on $0<x<x_0$, $y>b$ vanishes at $x=0$ and tends uniformly to zero at infinity. Its bottom values are nonpositive by the curvature estimate. The maximum principle gives $V(x+\ii y)\le H_V(y)$ on the entire central strip. For $x_0\le x\le d\pi/2$ and $y\ge b$, \eqref{Ftest} already gives this, with difference $qF$.
+
+It remains to fill $0\le y\le b$ between $x_0$ and $d\pi-x_0$. On both horizontal edges the difference is greater than $5.9\cdot10^{-6}$ by \eqref{realtest}, \eqref{Ftest} and symmetry. On the vertical edges it is at least $0.2x_0^2$. Compare $V$ by the maximum principle with the straight chord of $H_V$ in $y$ lowered by $5.9\cdot10^{-6}$. From \eqref{excess} and \eqref{curv}, $H_V''(y)\le0.7$ on this interval with right derivatives at zero. The chord lies at most $0.7b^2/8=5.6\cdot10^{-6}$ above $H_V$. This proves the horizontal maximum everywhere.
+
+Finally $H_V$ is convex by the subharmonic maximum principle between any two horizontal lines, using periodicity to work on a cylinder. It follows from the growth at infinity that $H_V(y)-H_V(0)\le A|y|$. Thus $U=V-V(0)$ is admissible at $1.249799$.
+
+\section{Verification of the periodic potential}\label{boundary}
+The file \texttt{code/periodic.py} evaluates the following inequalities in Arb balls \cite{Arb}, with 208-bit working precision. The verification uses the exact rational inputs above. It does not use positivity inferred from a plot or a floating-point optimum.
+
+\subsection{One-dimensional integrations and the real line}
+For a $\pi$-periodic analytic function of $u$, even about both endpoints of $[0,\pi/2]$, use the mean over $u_j=(2j+1)\pi/(4N)$, $0\le j<N$. If the modulus on $|\Im u|\le a$ is bounded by $L$, the error is at most $2L/(\exp(4Na)-1)$. Indeed these are the folded $2N$ midpoint samples over a period. Moving the Fourier coefficient contour gives decay $\exp(-2a|k|)$, and only nonzero multiples of $2N$ contribute to the error.
+
+For the initial calculations use $N=1280$, $a=1/64$, $L=10^5$. Set
+\[
+ v_y=\acosh(\cosh(y/d)/D),\quad
+ M_1=\langle1/t_s\rangle,\qquad M_3=\langle(t_s^{-2}-1)/t_s\rangle .
+\]
+For $y=1/5$ compute $H_V(y)=R v_y+Q(\exp(-2v_y))-\langle\atanh(t_s/\tanh v_y)\rangle$. At zero replace the average by
+\[
+ \left\langle\log\frac{2d(K+t_s)c_s}{D\sinc(s/d)}\right\rangle .
+\]
+This uses $K^2-t_s^2=D^2\tan^2(s/d)$ and the integral of $\log\sin u$. With $y=1/5$, \eqref{excess} and $x/(1+x)\le\log(1+x)\le x$ for $x\ge0$ put the quantity in \eqref{curv} between $Z$ and $(1+y^2/B^2)Z$, where $Z=2(H_V(y)-H_V(0)-\asinh y)/y^2$. The two bounds lie in $(0.6316,0.6510)$.
+
+For clarity, on this strip $|\Re s|\le1.001$, $|\Im s|<0.016$ and $w=\tan(s/3)$ has $|\Re w|<0.348$, $|\Im w|<0.006$. Thus $\Re t_s^2=\Re(K^2-D^2w^2)>0.03$. Also $|t_s|^2<K^2+0.001$ by squaring the real and imaginary parts of $K^2-D^2w^2$, while $\tanh^2 v_{1/5}>K^2+0.003$. Use the square root of positive real part. These estimates bound $M_1,M_3$ at the integrand level and give $|t_s/\tanh v_{1/5}|<0.995$. The logs at zero can be taken separately for the factors since $\Re c_s$ and $\Re\sinc(s/d)$ exceed $0.9$. All the claimed bounds by $L$ follow. For \eqref{density} use the Poisson series of the fraction,
+\[
+ 1+2\sum_{j\ge1}r_s^j\cos(j\theta),\qquad r_s=(1-t_s)/(1+t_s).
+\]
+The powers have modulus at most one in the strip and $0\le r_s<0.7$ on the real integration interval. Truncate at $112$ with tail at most $2(0.7)^{113}/0.3$.
+
+For a function on a mesh of width $l$ the linear interpolation error is at most $l^2\sup|f''|/8$. For trigonometric sums use the sum of the absolute coefficients times the squared indices for this derivative bound. At $65{,}536$ points on the circle the check proves $D_0>0.000074$ including all errors. The boundary value on $B\le x\le d\pi/2$ is $\sum_j q_j\cos(j\theta)$. Using $32{,}768$ points proves \eqref{realtest} there with margin greater than $7.6\cdot10^{-6}$.
+
+For $1<x<B$ use $0<v<\alpha_1<1/5$. The derivative of the logarithmic term being subtracted in \eqref{witness}, including its factor $1/2$, is
+\[
+ \frac{1/t_s}{1-(t_s^{-2}-1)\sinh^2 v}\ge
+ (1+(t_s^{-2}-1)v^2)/t_s .
+\]
+Integration bounds $V$ above by $(R-M_1)v-M_3 v^3/3+Q(\exp(-2v))$. The gap to $H_V(0)$ exceeds $1.7\cdot10^{-5}$ on $[0,1/5]$ by $8{,}192$ equal subintervals with derivative bound $2 M_3/5+4\sum j^2|q_j|$ for the second derivative. On $x_0\le x\le1$, \eqref{excess} gives a gap of at least $x_0^2/4$ by $\log(1-x^2/t^2)\le-x^2/t^2$. This finishes \eqref{realtest}.
+
+
+\subsection{A certificate throughout the half-plane}
+Use $w=\exp(2\ii z/d)$,
+\[
+ W=\sqrt{1-2\cos(2B/d)w+w^2},\qquad
+ \zeta=\frac{1+w-W}{1+w+W}.
+\]
+The square root equals one at zero. We have $\zeta=\exp(-2v)$ and $\ii d v'=(1-w)/W$. Differentiating the analytic expression with real part \eqref{witness} gives
+\begin{equation}\label{gen}
+ R-2\sum_{m\ge1}m a_m w^m =
+ \frac{1-w}{W}\left[
+ R+\left\langle\frac{4w c_s b_s}{1-2w\cos(2s/d)+w^2}\right\rangle
+ -2\zeta Q'(\zeta)\right].
+\end{equation}
+The negative logarithm with its factor $1/2$ has derivative $t_s(1-\tanh^2 v)/(\tanh^2 v-t_s^2)$, and $\tanh v=W/(1+w)$. The left side uses \eqref{cosrep}.
+
+Compute through degree $M=5400$ by power series arithmetic. Inside the average the coefficient at $m\ge1$ is $4c_s b_s\sin(2ms/d)/\sin(2s/d)$. Use $N=1664$ midpoint samples and strip half-width $1/16$. The analytic bound for any of these coefficients is $4M\exp((2M/d)\sinh(1/16))$. Indeed $\Re(c_s^2-D^2)>0.02$ and $|c_s b_s|<1$ there, from $|\Re s|<1.002$ and $|\Im s|<0.063$. Expand the sine quotient as a sum of $m$ exponentials. This bound includes the removable singularity at $s=0$. All computed coefficient radii are below $10^{-18}$.
+
+It remains to prove \eqref{Ftest}--\eqref{Jtest} on a continuum. Work on intervals $[l,u]\subset[0,q_0]$ with $\eta'=(u-l)/(1-l)\le1/5$. Starting at $u=q_0$, take $l=\max(0,1-5(1-u)/4)$ and continue to the left. Bisect an interval if a sign is inconclusive. Set $t=(q-l)/(u-l)$. Keep the first $m_0\le M$ angular terms and expand $q^{m-1}$ in $t$ through degree $k=18$. Use the first $m_0$ with $u^{m_0}\le10^{-12}$, or $M$ if needed. An absolute error bound for either sum is
+\[
+ \frac{2R}{1-u}\left(u^{m_0}+(\eta')^{k+1}\right).
+\]
+The angular tail follows from $|m a_m|\le R$. For the other tail sum the discarded nonnegative coefficients of $(l+(u-l)t)^{m-1}$ over all $m\ge1$ using the geometric series.
+
+Write the retained polynomials in the Bernstein basis $\binom{k}{i}t^i(1-t)^{k-i}$. The basis functions are nonnegative and sum to one. Replace $t^j$ in coefficient $i$ by $\binom{i}{j}/\binom{k}{j}$ for $j\le i$ and by zero otherwise. This is the binomial identity for factorial moments. The coefficients of the approximants to $q^{m-1}$ are nonnegative and bounded by $u^{m-1}$. Thus it suffices to check all $k+1$ signs after subtracting the error. At $q=q_0$ use the stronger inequality only on the terminal coefficient of the rightmost interval.
+
+For \eqref{Ftest}, each resulting coefficient has the form $p(0)-p(\xi)$ with $p(\xi)=\sum_{m\le m_0}c_m\cos(m\xi)$, $|c_m|\le|a_m|u^{m-1}$. The enclosed discrete Fourier transform evaluates $p,p''$ on a uniform circle mesh of size a power of two, at least 64 and larger than $m_0$. The endpoints $\pi/8,\pi$ are grid points. On each segment of length $h'$ the upper bound on $p$ is
+\[
+ \max_{\rm ends} p+\frac{(h')^2}8\max_{\rm ends}|p''|
+   +\frac{(h')^4}{64}\sum_{m\le m_0}m^4 |a_m|u^{m-1}.
+\]
+Apply the linear interpolation bound twice, first to $p''$ and then to $p$. The implementation first requires the fourth-order term to be below $4\cdot10^{-8}$ and may halve the spacing up to three more times. The last term may be retained at the original larger bound. For \eqref{Jtest} only the angle $\pi/8$ is needed. All inequalities pass on the resulting 33 intervals. The terminal lower bound for $F(q_0,\xi)$ exceeds $9.6\cdot10^{-6}$. Grid sizes and interval signs are included in the replay. In particular the calculation controls the limit $y\to\infty$, where the unscaled differences tend to zero.

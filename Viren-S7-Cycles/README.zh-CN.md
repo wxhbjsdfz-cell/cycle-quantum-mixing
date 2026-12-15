@@ -2,7 +2,7 @@
 
 [English](README.md) · [来源与查重](SOURCES.md) · [核验记录](VERIFICATION.md) · [Lean](formal/README.md) · [引用信息](CITATION.cff)
 
-**Cycle Mixing Project** · 由 OpenAI Codex 生成 · 2026 年 12 月 15 日 · **未经同行评审**
+**Cycle Mixing Project** · 由 OpenAI Codex 生成 · 2026 年 12 月 16 日 · **未经同行评审**
 
 ## 问题与结论
 
@@ -17,12 +17,13 @@ $$
 
 我们给出计算机辅助证明，**每个 $C_n$ 都存在这样的分布**，且所有起点共用同一分布。等式描述多次独立制备、每次只读出一次所得到的概率。各个抽中时刻本身可以不均匀。无限时间平均、单个确定时刻和自由选择观测时间分布是三个不同的问题。
 
-## 两篇配套预印本
+## 三篇配套预印本
 
 内容 | English | 中文
 ---|---|---
 环图的精确均匀平均混合 | [PDF](paper/paper.pdf) · [TeX](paper/paper.tex) | [PDF](paper/paper-zh.pdf) · [TeX](paper/paper-zh.tex)
 量子行走的观测时间界 | [PDF](paper/time.pdf) · [TeX](paper/time.tex) | [PDF](paper/time-zh.pdf) · [TeX](paper/time-zh.tex)
+奇环精确混合时间的变分极限 | [PDF](paper/limit.pdf) · [TeX](paper/limit.tex) | [PDF](paper/limit-zh.pdf) · [TeX](paper/limit-zh.tex)
 
 ### 1. 精确混合与时钟
 
@@ -39,7 +40,7 @@ $$
 
 - 固定 $A\ge0$，最优误差趋于 $\max(1-A,0)$。固定 $0<A<1$，相对于 $1-A$ 的首项改善量渐近等于 $A^{1/3}(\log n/n)^{2/3}/2$。
 - 在整个 $|A-1|=O(n^{-2/3})$ 窗口内，最优误差为 $n^{-2/3}$ 阶。在临界尺度上，任何渐近均匀的方案中，$r=4t/n$ 的极限分布都相同，其在 $(0,1)$ 上的密度为 $r/\sqrt{1-r^2}$。
-- 固定 $A>1$，奇环可达指数小的误差。沿奇数环长，精确混合的最早截止时间满足 $1.24965\le\liminf 4T_n/n\le\limsup 4T_n/n\le1.343$。
+- 固定 $A>1$，奇环可达指数小的误差。第二篇沿奇数环长得到的初步界为 $1.24965\le\liminf 4T_n/n\le\limsup 4T_n/n\le1.343$。
 - 沿偶数环长，固定 $A>1$ 时最优误差为 $1/n$ 阶。当 $A=1+\delta$ 且 $0\le\delta\le1/4$ 时，最优误差一致地与 $1/(n\sqrt{\delta+n^{-2/3}})$ 同阶。精确混合需要 $T_n=\Omega(n\sqrt{\log n})$，匹配的上界仍然未知。
 - 对六环，唯一最早方案使用三个时刻，截止于 $2.6957875757\ldots$。存在两时刻方案，但最早截止于稍后的 $2.6973626544\ldots$。代数公式与最优性证明见第二篇第 9 节。
 
@@ -47,22 +48,38 @@ $$
 
 第二张图展示具体方案的实际误差，右图以各方案的理论首项作归一化。这里的浮点计算没有求取最优值。
 
+### 3. 奇环的精确混合时间有极限
+
+把误差允许到 $\epsilon$ 时的最早截止时间记为 $T_n(\epsilon)$，于是 $T_n(0)=T_n$。第三篇证明，对任意 $0\le\epsilon_n\le\exp(-5n/8)$ 都有
+
+$$
+1.249792 < \gamma
+= \lim_{\substack{n\to\infty\\ n\ \mathrm{odd}}}\frac{4T_n(\epsilon_n)}{n}
+= \lim_{\substack{n\to\infty\\ n\ \mathrm{odd}}}\frac{4T_n}{n}
+\le 1.249799 < \frac54.
+$$
+
+这个极限等于一个平面势论问题中可以取到的最小值。环图 Fourier 响应的指定零点在极限中给出反正弦分布，时间分布的非负性使每条水平线上的最大值都能在虚轴取得。反向构造先得到非负径向密度，再校正有限角度带来的误差。圆盘平均不等式和显式周期势分别给出下界与上界。它们改进了第二篇中的奇环估计。[原版本中的两篇论文](https://github.com/wxhbjsdfz-cell/cycle-quantum-mixing/tree/e24bab2697a2d476d41c1e87b87dc1cf9813f4f7/Viren-S7-Cycles/paper)保持原样。
+
+因此半步样例所提示的 $5/4$ 可从连续时间极限中排除。半步网格自身的极限仍然未知。现有证明也没有给出收敛开始显现的具体环长、$\gamma$ 的闭式或偶环的匹配上界。
+
 ## 证据与原创性
 
 证明把环图的 Fourier 响应、有限范围的整数证书和其余范围的一致矩不等式结合起来。第一篇第 8 节使用的复变量多项式在 [Quantum4242 的路径图文稿](https://github.com/Quantum4242/path-uniform-mixing-classification/blob/main/paper/detailed-proof.md) 中已有，正文明确致谢。针对环图的部分包括实变量奇偶分解、折叠后短关系的计数，以及对所有长度排除分离泛函的论证。观测时间界属于另一项优化。[查重记录](SOURCES.md)所列范围内尚未找到同等结论的在先公开证明，优先权仍有不确定性。
 
-Lean 形式化验证了从矩阵指数到 Fourier 判据的推导、守恒、四环和六环结果以及若干推理环节。全体环图主定理和渐近分析尚未全部形式化。数值示例独立于证明。
+Lean 形式化验证了从矩阵指数到 Fourier 判据的推导、守恒、四环和六环结果、奇环的正弦零点判据以及若干推理环节。全体环图主定理和渐近分析尚未全部形式化。数值示例独立于证明。
 
 ## 复现
 
-在本目录使用 Python 3.13、C++17 编译器和独立环境。安装依赖后，第一条核验命令是快速测试，第二条包含两套完整的轨道核验及所有网格证明。
+在本目录使用 Python 3.13、C++17 编译器和独立环境。安装依赖后，可用 `quick` 抽查前两篇，用 `limit` 核验第三篇。`full` 包含三篇的核验、两套完整的轨道重算及所有网格证明。
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
 python3 verify.py quick
+python3 verify.py limit
 python3 verify.py full
 ```
 
-最大网格实例需数 GB 内存。仅核验存在性证明时，`python3 verify.py existence` 不需要第三方 Python 库。两篇论文共四份 PDF 均可用 Tectonic 0.17.0 和随附图片执行 `bash paper/build.sh` 重编译。核验范围与输出详见[核验记录](VERIFICATION.md)和 [Lean 复现说明](formal/README.md)。
+最大网格实例需数 GB 内存。仅核验存在性证明时，`python3 verify.py existence` 不需要第三方 Python 库。三篇论文共六份 PDF 均可用 Tectonic 0.17.0 和随附图片执行 `bash paper/build.sh` 重编译。核验范围与输出详见[核验记录](VERIFICATION.md)和 [Lean 复现说明](formal/README.md)。

@@ -1,0 +1,361 @@
+\documentclass[11pt]{article}
+\newif\ifcn\cntrue
+\input{layout}
+\renewcommand{\preprintdate}{\both{16 December 2026}{2026 年 12 月 16 日}}
+\newcommand{\shorttitle}{奇环精确混合时间的变分极限}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\err}{\mathcal E}
+\newcommand{\rad}{\mathcal J}
+\begin{document}
+\front{奇环量子行走精确混合时间的变分极限}{奇环量子行走精确混合时间的变分极限}
+\summary{%
+在奇数阶环图上进行连续时间量子行走，允许按预先选定的分布随机抽取时间并测量一次。记能使所有顶点起点的平均位置概率均匀的最早截止时间为 $T_n$。本文证明 $4T_n/n$ 收敛。极限等于一类次调和函数的最小竖直增长界。这些函数的 Riesz 测度包含给定分量，且每条水平线上的最大值都在虚轴上取得。两份独立的区间证书把极限夹在 $1.249792$ 与 $1.249799$ 之间。即使容许至多 $\exp(-5n/8)$ 的总变差误差，极限也相同。构造中先把平面上的势函数转化为正的径向密度，再校正环图上离散角度的平均值。所得极限严格小于有限半步时钟数据所提示的候选常数 $5/4$。}
+{量子行走，随机观测，整函数，次调和函数，正测度，区间算术}
+
+\section{问题与结论}
+令 $B_n$ 表示 $\Z/n\Z$ 上简单环图的邻接矩阵。从顶点 $j$ 出发，按 $\exp(\ii t B_n)$ 演化，随后仅测量一次位置。观测时间按与输入无关的概率分布从 $[0,T]$ 中抽取。在 $j+k$ 观测到粒子的平均概率为
+\[
+ p_k=\E\left|(\exp(\ii t B_n))_{j+k,j}\right|^2 .
+\]
+平移不变性消去了 $j$。在所有允许的分布中最小化 $\tfrac12\sum_k|p_k-1/n|$，把最小值记为 $\err_n(4T/n)$。令 $T_n(\epsilon)$ 表示误差至多为 $\epsilon$ 时的最早截止时间，简记 $T_n=T_n(0)$。有界闭区间上概率测度的紧性保证有限最小值可达。也可等价地使用有限凸组合。跃迁能量为 $J\ne0$ 时，本文的无量纲时间为 $t=|J|t_{\rm lab}/\hbar$。由于 $B_n$ 为实矩阵，取模平方后整体符号不影响结果。演化是幺正的，平均概率之和为一，读出前没有其他测量。
+
+文献 \cite{BCM} 研究了一般随机观测时刻的模型。Viren 在 \cite[第 7 节]{V} 询问还有哪些图族可以实现均匀平均混合，这促成了 \cite{Main} 中的全体环图定理。最小化硬性截止时间是我们进一步提出的问题。前文 \cite{Time} 已分别给出了沿奇环的下极限界 $1.24965$ 与上极限界 $1.343$，并利用奇数次绕行的干涉证明了偶环精确混合时间的超线性下界。本文所有关于 $n$ 的极限均沿奇数 $n\ge3$ 取。
+
+定义
+\begin{equation}\label{defP}
+ P(z)=|\Im\arcsin z|
+ =\frac1\pi\int_{-1}^1\frac{\log(2|z-s|)}{\sqrt{1-s^2}}\dd s .
+\end{equation}
+令 $s=\cos u$，用方程 $\zeta+\zeta^{-1}=2z$ 中满足 $|\zeta|\ge1$ 的根分解 $z-\cos u$，在圆周上分别平均两个对数即可得到等式。区间上的取值由连续性给出。因此 $P$ 是次调和函数，$P(\ii y)=\asinh|y|$，其 Riesz 测度 $\Delta P/(2\pi)$ 为 $[-1,1]$ 上的反正弦概率测度。
+
+若 $U$ 对两个实坐标分别为偶函数，$U-P$ 在 $\C$ 上次调和，且 $H(y)=U(\ii y)$ 满足下列条件，就称 $U$ 在 $A$ 下可容许。
+\begin{equation}\label{class}
+ H(0)=0,\quad H\text{ 有限且凸},\qquad
+ U(x+\ii y)\le H(y)\le A|y|\qquad (x,y\in\R).
+\end{equation}
+特别地，$H$ 具有 Lipschitz 常数 $A$。定义 $\gamma$ 为存在可容许函数的所有 $A$ 的下确界。
+\begin{theorem}\label{limit}
+此下确界可以达到。对任意容差序列 $0\le\epsilon_n\le\exp(-5n/8)$，有
+\begin{equation}\label{result}
+  1.249792 < \gamma =
+  \lim_{n\to\infty}\frac{4T_n(\epsilon_n)}n
+  =\lim_{n\to\infty}\frac{4T_n}n
+  \le 1.249799 < \frac54 .
+\end{equation}
+对任意 $A>\gamma$，当奇数 $n$ 充分大时，存在精确混合方案，其观测时间分布具有支撑在 $(0,An/4)$ 内的光滑密度。
+\end{theorem}
+
+\cite{Main} 给出的半步时钟结果具有有限规模的证书。即使网格 $t=j/2$ 上的最早末下标 $\lfloor(5n+4)/8\rfloor$ 一直成立，由此得到的归一化极限 $5/4$ 也仅针对该网格。式 \eqref{result} 排除了连续时间下的这一候选值。我们不假设取整规律成立。本证明没有给出收敛速度，也没有给出能区分这两个常数的有效规模。
+
+\paragraph{相关方法}
+Bergweiler 和 Eremenko \cite{BE} 利用每个圆周在正实轴上取得最大值的条件，刻画了正系数多项式零点测度的极限。他们把一扇形中的质量扫出，再用原子测度逼近。若取对数坐标，该条件与本文的水平线条件相关。这里还要求极限测度保留指定的反正弦分量，原始节点处精确为零，而且逆变换能够处理有限个角度。本文只对扣除 $P$ 后的部分作调和替换，再由二维 Fourier 反演证明正性。关于给定零点和增长限制的整函数理论可参见 \cite{Kh}。本文使用基础势论 \cite{Ran}，并针对式 \eqref{class} 中的限制证明所需的逼近结论。
+
+\section{响应与小的带符号校正}\label{transform}
+记 $a=4t/n$、$s_j=\sin(\pi j/n)$、$h=(n-1)/2$。固定时间为 $na/4$ 时，记位置概率的第 $j$ 个 Fourier 系数为 $S_j(a)$，系数定义中不附加归一化因子。对角化 $B_n$ 后，它是特征值 $2\cos(2\pi k/n)$ 之差对应的复指数的平均。由于 $2$ 在模 $n$ 下可逆，角度 $\pi(2k+j)/n$ 的正弦多重集与角度 $2\pi k/n$ 的正弦多重集至多相差整体符号。因此
+\begin{equation}\label{lawG}
+ S_j(a)=\frac1n\sum_{k=0}^{n-1}\cos\big(n a s_j\sin(2\pi k/n)\big),\qquad
+ G(z)=\E\frac1n\sum_{k=0}^{n-1}\cos\big(n a z\sin(2\pi k/n)\big).
+\end{equation}
+精确混合等价于 $G(s_j)=0$ 对所有 $1\le j\le h$ 成立。总变差至多为 $\epsilon$ 蕴含 $|G(s_j)|\le2\epsilon$。当 $0\le a\le A$ 时，$G$ 是一个支撑在频率区间 $[-nA,nA]$ 上的概率分布的特征函数，且
+\begin{equation}\label{Gn}
+ |G(x+\ii y)|\le G(\ii y)=\exp(nH_n(y)),\qquad
+ H_n(0)=0,\quad 0\le H_n(y)\le A|y|.
+\end{equation}
+矩母函数的对数凸性给出 $H_n$ 的凸性。
+
+对 $\R^2$ 上实值径向可积函数 $f$，约定 $\widehat f(\xi)=\int f(b)\exp(\ii b\cdot\xi)\dd b$。定义
+\[
+ (\rad f)_j=\widehat f(ns_j,0),\qquad
+ (\mathcal D f)_j=\int_{\R^2} S_j(|b|)f(b)\dd b,\qquad 1\le j\le h .
+\]
+第一个算子使用连续角平均 $J_0(ns_j|b|)$。在 \eqref{lawG} 中应用 Jacobi--Anger 展开 \cite{DLMF}，只留下既能被 $n$ 整除又为偶数的阶。因此对 $v>0$、$r\ge0$，有
+\begin{equation}\label{wind}
+ |S_j(r)-J_0(ns_j r)|\le
+ \frac{2\exp(nr\sinh v-2nv)}{1-\exp(-2nv)} .
+\end{equation}
+这里对非负阶 $k$ 使用了将 $J_k$ 的积分路径平移 $\ii v$ 所得到的系数界。
+
+\begin{lemma}\label{inverse}
+令 $r_0=1.16$。对充分大的 $n$，存在线性算子 $\cR$，将 $\R^h$ 映到积分为零、支撑在 $|b|\le r_0$ 内的实值连续径向函数空间，且
+\[
+ \rad\cR=I,\qquad
+ \|\cR\|_{\infty\to\infty}\le\exp(0.514n),\qquad
+ \|(\mathcal D\cR)^{-1}\|_{\infty\to\infty}\le2 .
+\]
+\end{lemma}
+\begin{proof}
+采用 \cite[第 7 节]{Time} 的方法，但修改支撑半径。设
+\[
+ P_n(z)=\frac{\sin(n\arcsin z)}{nz},\qquad
+ L_j(z)=\frac{2z^2P_n(z)}{s_jP_n'(s_j)(z^2-s_j^2)}.
+\]
+前者为次数 $n-1$、零点为 $\pm s_j$ 且 $P_n(0)=1$ 的偶多项式。后者在原点取零，在正节点上给出第 $j$ 坐标的插值基。令 $\lambda=\lfloor r_0 n\rfloor$、$b_0=\lambda/n$，取
+\begin{align*}
+ B_\lambda(w)&=\lambda!(2/(\lambda w))^\lambda J_\lambda(\lambda w),\\
+ \widehat{\cR u}(\xi)&=B_\lambda(|\xi|/n)
+    \sum_{j=1}^h u_j L_j(|\xi|/n)/B_\lambda(s_j).
+\end{align*}
+把 Bessel 级数逐项积分可知，$B_\lambda(|\xi|/n)$ 是 $\lambda(1-|b|^2/b_0^2)_+^{\lambda-1}/(\pi b_0^2)$ 的变换。多项式相当于施加 $-\Delta/n^2$ 的各次幂。由 $\lambda>n+1$，边界上不会出现分布导数项，由此得到所需支撑与插值性质。
+
+在 $[0,1]$ 上，导数递推式和 $J_{\lambda+1}$ 在阶数以下的正性表明 $B_\lambda$ 单调下降到 $B_\lambda(1)$。若有首个零点，在此前积分 $(xJ_k')'=(k^2/x-x)J_k$ 即得矛盾。由 $J_\lambda(\lambda)\asymp\lambda^{-1/3}$ \cite{DLMF}，分母的倒数至多引入因子 $\exp((b_0(1-\log2)+o(1))n)$。在同一区间 $|P_n|\le1$，再用 $[-1,1]$ 上的多项式导数界、$|s_jP_n'(s_j)|\ge1$ 与 $s_j\ge 2/n$，约去公因子后得到 $L_j$ 的多项式界。当 $w\ge1$ 时，乘积 $B_\lambda L_j$ 至多为多项式因子乘以
+\[
+ \exp\{n[\acosh w+b_0(\log(2/w)-1)]\},
+\]
+其中用到 $|J_\lambda|\le1$、Stirling 公式和 $1-s_j^2\ge1/n^2$。指数在 $w_{b_0}=b_0/\sqrt{b_0^2-1}$ 处最大。因 $b_0-1$ 一致远离零，无穷远处的幂衰减保证径向反演后仍只损失多项式因子。具体地，超过充分大的固定 $W$ 后，用 $\acosh w\le\log(2w)$ 再积分所得幂函数。因此每单位 $n$ 的总指数上界为
+\[
+ \max\{r_0(1-\log 2),\,\acosh w_{r_0}-r_0\log w_{r_0}\}+o(1)<0.514
+\]
+其中严格不等式对充分大的 $n$ 成立。最后，在 \eqref{wind} 中取 $v=\acosh(2/r_0)$，得到支撑圆盘上的衰减指数 $2v-r_0\sinh v>0.64$。故 $\|\mathcal D\cR-I\|=o(1)$，几何级数给出结论。
+\end{proof}
+
+
+\section{必要条件与指数精度的观测方案}
+以下两个关于凸上界的估计在第 \ref{lower} 节证明。第一项不必假定虚轴上处处取等。
+\begin{lemma}\label{secant}
+设 $U-P$ 次调和，$U(0)=0$，并且 $U(x+\ii y)\le H(y)\le(5/4)|y|$，其中 $H$ 偶且凸，$H(0)=0$。则 $H(5/4)>1.46$。若还满足每个 $y$ 都有 $U(\ii y)=H(y)$ 且 $H(y)\le A|y|$，则 $A>1.249792$。
+\end{lemma}
+
+\begin{prop}\label{necessary}
+设沿某个趋于无穷的序列，存在支撑在 $0\le a\le A_n\le 5/4$ 上的分布，其中 $A_n\to A$ 且误差至多为 $\exp(-5n/8)$。则在 $A$ 下存在可容许函数。
+\end{prop}
+\begin{proof}
+由共同的 Lipschitz 界，取子列使 \eqref{Gn} 中的 $H_n$ 局部一致收敛到 $H$。为恢复精确零点，令
+\[
+ u_j=G(s_j),\qquad \widetilde G(z)=G(z)-\widehat{\cR u}(nz,0).
+\]
+这是一个在原点取一、在 $\pm s_j$ 处为零的整函数。由引理 \ref{inverse} 和圆盘面积，当 $n$ 充分大时，被减项的绝对值至多为
+\[
+  2\pi r_0^2\exp\big(n(r_0|y|-0.111)\big)
+  \le \exp\big(n(r_0|y|-0.11)\big),\qquad y=\Im z,
+\]
+设 $H_*(y)=\max(H(y),r_0|y|-0.11)$。则 $U_n=n^{-1}\log|\widetilde G|$ 具有局部一致上界 $H_*(y)+o(1)$。
+
+下面说明紧性。在每个以零为中心的圆盘上，次平均性质保证 $U_n$ 的积分非负。局部上界因而也控制局部 $L^1$ 范数。在逐渐扩大的紧圆盘上使用有界测度的弱紧性，取在分布意义下收敛的子列。极限的分布 Laplace 算子为正，故有次调和代表 $U$。也可以减去局部 Laplace 测度除以 $2\pi$ 后的对数势，此时只剩调和分布。用支撑缩向原点的非负光滑径向核作平均，得到 $U\le H_*$、$U(0)=0$ 及对每个固定 $z$ 的 $\limsup U_n(z)\le U(z)$。最后一项先作次平均估计，再取极限。坐标对称性也传到极限。
+
+另外，$U_n-n^{-1}\log|P_n|$ 可跨过指定节点次调和延拓。其中第二项在分布意义下收敛于 $P$。事实上 $P_n$ 首项系数的绝对值为 $2^{n-1}/n$，归一化根测度由 Riemann 和收敛到反正弦概率。由局部可积性和平移连续性，$\log|z-s|$ 对任意光滑测试函数的积分连续依赖于 $s$。因此 $U-P$ 次调和，$P$ 的连续性确定了逐点代表。
+
+将引理 \ref{secant} 的第一项用于 $H_*$。由于 $r_0(5/4)-0.11<1.46$，必有 $H(5/4)>1.46$。对 $0\le y\le5/4$，Lipschitz 界给出
+\[
+ r_0 y-H(y)\le (r_0-5/4)y+25/16-1.46\le0.1025 .
+\]
+对 $y\ge5/4$，凸性给出 $H(y)/y\ge H(5/4)/(5/4)>r_0$。故 $H_*=H$，校正项相对于每个固定 $y$ 处的 $G(\ii y)$ 都指数小。于是 $U(\ii y)\ge\limsup U_n(\ii y)=H(y)$，得证。
+\end{proof}
+
+\section{处理多出的 Riesz 测度}\label{prepare}
+下面证明逆向结论，对每个充分大的奇数 $n$ 构造精确方案。设 $U$ 在 $A\le5/4$ 下可容许。我们会在任意大但固定的紧集上工作，无须让各个常数对超出 $A$ 的时间余量一致。
+
+\begin{lemma}\label{mult}
+固定 $0<\eta<10^{-4}$，令 $Y=8/\eta$、$y_0=5/4$。存在 $M>2Y+10$ 和具有实系数的偶整函数 $K_n$，满足 $K_n(0)=1$、$K_n(-\ii y)>0$（$0\le y\le Y$）以及下列性质。记
+\[
+ V_n(z)=P(z)+n^{-1}\log|K_n(z)|,\quad
+ g_n(y)=V_n(-\ii y)=\asinh y+n^{-1}\log K_n(-\ii y)\ (0\le y\le Y).
+\]
+\begin{enumerate}
+ \item 从零出发的 $n^{-1}\log K_n$ 的解析分支在 $[-\ii Y,\ii Y]$ 的某个固定复邻域中一致有界。存在 $c>0$，使充分大的 $n$ 满足
+ \begin{align}
+ g_n'(0)&=1,\quad g_n''(y)\ge c,\quad
+ g_n'(y_0)>r_0,\quad g_n'(Y)<A+2\eta,\label{derivs}\\
+ Yg_n'(Y)-g_n(Y)&>1.3 .\label{loss}
+ \end{align}
+ \item 在 $|p|\le4M$、$0\le q\le Y$ 上，
+ \begin{equation}\label{strict}
+ V_n(p-\ii q)\le g_n(q)-c\,p^2,
+ \qquad V_n(p-\ii q)<-10-4Y\quad (|p|\ge M/2).
+ \end{equation}
+\end{enumerate}
+必要时减小 $c$，离开虚轴后的各界对略微扩大的矩形仍成立。
+\end{lemma}
+
+\begin{proof}
+\par\smallskip\noindent\textbf{平滑与严格性。}
+令 $K=U-P$。这是在虚轴上有限的次调和函数。先在势函数层面上加入
+\[
+ b(z)=\log|\sinc(\eta z)|,\qquad b(\ii y)=\log\frac{\sinh(\eta y)}{\eta y}.
+\]
+对数在零点处的可去值为零。它在虚轴上的指数是 $[-\eta,\eta]$ 上均匀分布的矩母函数。离开虚轴时，因相位不可能几乎处处相同，三角不等式严格成立。$b(\ii y)$ 对 $y$ 的二阶导数是指数倾斜分布的方差，严格为正，且在紧区间上有正下界。由虚轴附近的调和性，水平方向的下降量至少为二次量级。在 $|y|\le Y+2$ 上，若 $|x|\ge1$ 则一致地有 $b(x+\ii y)\le C_\eta-\log|x|$。选 $M$ 充分大，使 $|x|\ge M/2$、$|y|\le Y+2$ 时有 $H(y)+b(x+\ii y)<-13-4Y$。
+
+记 $[\,\cdot\,]_\delta$ 为沿虚轴方向与一个偶的非负光滑核作卷积，其积分为一，支撑在 $[-\delta,\delta]$ 上。考虑
+\[
+ V=P+[K]_\delta+b=[H]_\delta+b+(P-[P]_\delta)+[U-H]_\delta
+\]
+其中 $H$ 在每条水平线上取常值。末项非正，在虚轴上为零。当 $\delta\downarrow0$ 时，$P-[P]_\delta$ 在固定矩形上一致趋于零。虚轴附近前两阶水平导数也有此性质。这是因为 $P=|\Im\arcsin z|$ 在上下半平面分别取定符号，且前两阶水平导数能连续跨过原点附近的实区间。由于对 $x$ 为偶函数，该差值相对于 $x=0$ 的变化在轴附近为 $o(1)x^2$。所以在充分小的固定 $\delta$ 下，矩形上水平最大值严格，下降量至少为二次量级，且其中 $|x|\ge M/2$ 时 $V<-12-4Y$。
+
+对 $y\ge0$，轴上的限制为
+\[
+ h_\delta(y)=[H]_\delta(y)+b(\ii y)+\asinh y-[\asinh|\cdot|]_\delta(y).
+\]
+它一致收敛于 $H(y)+b(\ii y)$，在零点的右导数为一。我们需要在 $\delta$ 尺度上也成立的曲率下界。先注意
+\begin{equation}\label{curvature}
+ \frac{\dd^2}{\dd y^2}\big(H(y)-\asinh |y|\big)
+ \ \ge\ \frac{|y|}{(1+y^2)^{3/2}}
+ \quad\text{（分布意义）}.
+\end{equation}
+事实上 $H'(0+)\ge1$。在原点对 $K$ 应用圆周次平均不等式，用 $K(x+\ii y)\le H(y)-P(x+\ii y)$ 和原点附近的 $P(z)=|\Im z|+O(|z|^3)$。若斜率小于一，则充分小圆周上的平均为负。因此 $H''$ 在零点的原子质量至少为二。在零点之外，$\asinh|y|$ 的经典二阶导数为 $-|y|/(1+y^2)^{3/2}$。对 \eqref{curvature} 卷积，再用右侧的一致连续性，可知在 $[0,Y]$ 上 $h_\delta''(y)\ge(b(\ii y))''-o(1)$，零点处用右导数。
+
+在 $Y$ 处，$[H]_\delta$ 的斜率至多为 $A$，并且 $Y[H]'_\delta(Y)-[H]_\delta(Y)\ge-[H]_\delta(0)$。$b$ 对后一差值的贡献是
+\[
+ 8\coth 8-1-\log(\sinh(8)/8)>1.7 .
+\]
+两个反双曲正弦项在 $Y$ 处的值与导数分别相消到 $o(1)$。由引理 \ref{secant}，对小 $\delta$ 还有 $h_\delta(y_0)-h_\delta(0)>1.45$。利用凸性可知，减去零点处的值后，轴上的函数以正余量满足 \eqref{derivs}--\eqref{loss} 中的严格不等式。以下固定这样的 $\delta$。
+
+\par\smallskip\noindent\textbf{调和替换。}
+Fourier 反演需要轴附近的解析性。函数 $k=[K]_\delta$ 和它的任意阶竖直导数在紧矩形上连续。为说明这一点，利用调和函数与有限测度对数势的局部分解。将对数核沿竖直方向与光滑函数或它的任一阶导数卷积，得到关于两个坐标都连续的函数，且当极点在紧集内时一致。奇点附近使用 $|\log|t||$ 在 $|t|<s$ 上的积分为 $O(s(1+|\log s|))$（$s\downarrow0$）。这也说明上述卷积可逐点定义。
+
+在 $|x|<w$、$|y|<Y+1$ 内把 $k$ 替换为其边界值的调和延拓 $k_w$。它不小于 $k$，并由粘合引理与外部函数拼成次调和函数。在 $|x|<w$、$|y|\le Y+1/2$ 上，当 $w\downarrow0$ 时一致地有
+\begin{equation}\label{sweep}
+ \partial_y^j k_w(x+\ii y)-\partial_y^j k(\ii y)\longrightarrow0
+ \qquad (j=0,1,2)
+\end{equation}
+为证此式，先在无穷带上求解，侧边界数据乘以在 $|y|\le Y+1$ 上为一、在 $|y|\ge Y+2$ 上为零的光滑截断。由平移可把竖直求导移到边界数据上。条带的两个 Poisson 核为正，总质量为一，且当 $w\to0$ 时一致集中。这可由尺度变换和核在一个带宽之外的指数衰减得到，也可使用到上半平面的映射 $\exp(\pi\ii(z+w)/(2w))$。该解与矩形解之差在两侧为零，两端一致有界。其绝对值至多为一个常数乘以
+\[
+ \cos(\pi x/(4w))\,\cosh(\pi y/(4w))/\cosh(\pi(Y+1)/(4w)).
+\]
+对直边作奇反射，再用调和函数的内部导数估计，即得 \eqref{sweep} 中的指数小量，至多多出因子 $O(w^{-j})$。
+
+在窄带内，由 \eqref{sweep} 和轴上的估计，上下半平面中 $P+k_w+b$ 的竖直二阶导数均有正下界。调和性给出负的水平二阶导数，水平方向的不等式由连续性延伸至 $y=0$。带外的函数未改变，轴上的值只可能增大。当 $w\downarrow0$ 时，减去零点值作归一化使所有值仅改变 $o(1)$。固定充分小的 $w$，就得到了势 $P+L$，其中 $L$ 次调和，在所需虚轴线段的邻域中调和，$L(0)=0$，并具有目标严格估计。
+
+\par\smallskip\noindent\textbf{整数重数的逼近。}
+在内部含有整个矩形的圆盘上写成
+\[
+ L(z)=\Re f(z)+\int\log|1-z/\zeta|\dd\sigma(\zeta)
+\]
+这里使用略大圆盘上的 Riesz 测度。该有限测度具有远离虚轴线段的紧支撑。由对称性可让 $f$ 为偶函数，在实轴上取实值，且在零点取零。对每个充分大的 $n$，用支撑在同一集合上的对称原子测度作弱逼近，原子质量取在 $\frac1n\Z_{\ge0}$ 中。例如，对一个象限逐步细分，由两次反射复制，对坐标轴上的质量单独处理。让单元数增加得足够慢，使取整引起的总质量误差为 $o(1)$。把乘以 $n$ 后的整数重数记为 $m_\zeta$，取
+\[
+ K_n(z)=\exp(n f_n(z))\prod_\zeta(1-z/\zeta)^{m_\zeta},
+\]
+其中 $f_n$ 是 $f$ 的实系数偶 Taylor 多项式，在紧集及其邻域上收敛。乘积在虚轴线段上因对称性、无零点和归一化而为正。在邻域中，从零出发的 $\log(1-z/\zeta)$ 的分支与弱收敛给出归一化对数的解析收敛。在足够窄的凸邻域内，沿直线积分导数即可看出这些分支连续依赖 $\zeta$。
+
+对矩形内的 $z_n\to z$，先从下方截断对数核，再解除截断，得到
+$\limsup n^{-1}\log|K_n(z_n)|\le L(z)$。该上估计和紧性保证离轴的严格界得以保留。在轴附近，解析收敛保留曲率与二次界。由于竖直方向留有余量，可以在略大的矩形上进行全部论证。引理得证。
+\end{proof}
+
+
+\section{用非负时间分布实现}\label{realize}
+设 $U$ 在 $A\le5/4$ 下可容许，使用引理 \ref{mult}。取值于 $[0,1]$ 的光滑径向截断函数 $\chi$，在 $|u|\le2M$ 时为一，在 $|u|\ge3M$ 时为零。定义实值径向 Schwartz 函数 $\rho_n$，使
+\begin{equation}\label{transformrho}
+ \widehat\rho_n(nu)=\chi(u) P_n(|u|)K_n(|u|).
+\end{equation}
+因此 $\int\rho_n=1$ 且 $\rad\rho_n=0$。只需保证逆变换在有界区域内非负。写 $r=|b|$，用 $\rho_n(r)$ 表示径向值。
+
+\subsection{带截断的积分路径估计}
+对 $0\le\beta\le Y$，我们断言以下估计对 $\beta,r$ 一致成立。
+\begin{equation}\label{radial}
+ |\rho_n(r)|\le\frac{\exp(o(n))}{1+r^4}
+ \left(\exp(n(g_n(\beta)-r\beta))+\exp(-4n)\right).
+\end{equation}
+在 $b=(r,0)$ 处，逆变换等于 $n^2/(2\pi)^2$ 乘以式 \eqref{transformrho} 与 $\exp(-\ii n r u_1)$ 乘积的积分。在正方形 $[-M,M]^2$ 上，$P_n(w)K_n(w)$ 是 $w^2=z_1^2+u_2^2$ 的整函数。将 $z_1=u_1$ 平移到 $z_1=u_1-\ii\beta$。取 $w=p-\ii q$，使 $q\ge0$。于是
+\begin{equation}\label{square}
+ 0\le q\le\beta,\qquad |u|^2=p^2+\beta^2-q^2,\qquad
+ pq=\beta u_1,\qquad
+ (\beta^2-q^2)(\beta^2+p^2)=\beta^2u_2^2.
+\end{equation}
+这些式子由平方并比较实虚部得到。在竖直侧面由 $M>2Y$ 可知 $|p|\ge M/2$，在实积分域的正方形外也有同一大 $|p|$ 下界。
+
+由正弦公式及原点附近对余弦的积分，在紧集上有 $|P_n(w)|\le C\exp(nP(w))$。在平移后的正方形上，式 \eqref{strict} 给出的乘积上界为
+\begin{equation}\label{def}
+ C\exp(n g_n(\beta))\exp\big(-c' n(p^2+\beta-q)\big)
+\end{equation}
+其中用了 $g_n'\ge1$。在计入多项式因子前，竖直侧面与正方形外的项为 $O(\exp(-5n))$。这给出不带幂衰减的 \eqref{radial}。对 $r\ge1$，在完整的实积分域先对 $u_1$ 分部积分四次，再分区域和平移。截断函数的导数只支撑在外部区域。微分后的解析乘积在平移面和侧面仍满足原来的 $C\exp(ng_n(\beta))$ 与 $C\exp(-5n)$ 上界，至多多出 $\exp(o(n))$ 因子。事实上，在半径 $1/n$ 的圆上使用 Cauchy 估计，对改变后的第一坐标应用 \eqref{square}，所得 $|q|$ 最多超过 $\beta$ 达 $1/n$，且 $g_n'$ 在邻域内一致有界。侧面估计在该邻域内仍成立。由此得到 $r^{-4}$ 因子并证明 \eqref{radial}。
+
+\subsection{包括移动波前的正性}
+令 $A_n^*=g_n'(Y)$，并记
+\[
+ I_n=\max_{0\le\beta\le y_0}(r_0\beta-g_n(\beta)).
+\]
+我们将证明
+\begin{equation}\label{floor}
+ \rho_n(r)>0\quad(0\le r\le A_n^*),\qquad
+ \inf_{r\le r_0}\rho_n(r)\ge\exp(-n I_n-o(n)).
+\end{equation}
+这里 $I_n\ge0$。由 \eqref{derivs}，$1<r\le r_0$ 时的鞍点参数小于 $y_0$。
+
+\paragraph{在一附近 $O(n^{-1/2})$ 内及更小的半径}
+令 $\kappa_n=g_n''(0)/2$。它一致有界且远离零。原点附近一致地有 $n^{-1}\log K_n(w)=-\kappa_n w^2+O(w^4)$，余项求导后为 $O(|w|^3)$。在上确界范数下，将 $\rho_n$ 与下式的逆变换比较。
+\[
+ \sinc(|\xi|)\exp(-\kappa_n|\xi|^2/n).
+\]
+由于需要在 $r=0$ 处也有一致控制，我们给出细节。当 $s=|\xi|\le e n$ 且固定的 $e>0$ 足够小时，角积分为 $J_0(rs)$，径向反演中的 $s$ 抵消正弦的分母。将 $K_n(s/n)$ 替换为 高斯因子的误差至多是常数乘以 $\int_0^\infty(s^4/n^3)\exp(-c s^2/n)\dd s=O(n^{-1/2})$。在 $s\le e n$ 范围外，由 \eqref{strict} 和截断，两种反演的尾项均指数小。只需估计
+\[
+ \int_0^{en}J_0(rs)\left[\sin(s+\Delta(s))-\sin s\right]
+                   \exp(-\kappa_ns^2/n)\dd s,\quad
+ \Delta(s)=n\arcsin(s/n)-s .
+\]
+这里 $|\Delta|\le C s^3/n^2$、$|\Delta'|\le C s^2/n^2$。对 $r\ge1/2$，由 $|J_0(rs)|\le C(1+s)^{-1/2}$ 得 $O(n^{-1/4})$。对 $r<1/2$，代入角积分。线性频率的绝对值至少为 $1/2$，由上式可知 $(\exp(\pm\ii\Delta)-1)\exp(-\kappa_n s^2/n)$ 的总变差为 $O(n^{-1/2})$。分部积分即得比较结论。
+
+比较密度为空间尺度 $n^{-1/2}$ 的高斯核与 $\R^3$ 中单位球面均匀概率的平面投影的卷积，该投影的密度为 $\ind_{r<1}/(2\pi\sqrt{1-r^2})$。积分球面上的一个坐标即可求得其变换。对任意固定 $L>0$，在 $r\le1+L/\sqrt n$ 上比较密度具有正下界。确实，在单位圆盘内可找到半径 $1/\sqrt n$ 的小圆盘，距给定点不超过 $(L+4)/\sqrt n$，此时高斯核至少为 $c_L n$。于是 \eqref{floor} 在该范围内成立。
+
+\paragraph{远离波前的鞍点}
+考察任意满足 $1<r\le A_n^*$、$\sqrt n(r-1)\to\infty$ 的序列。由导数界，存在唯一 $\beta\in(0,Y]$ 满足 $r=g_n'(\beta)$ 且 $\sqrt n\,\beta\to\infty$。在平移后的面上，连同振荡指数一起将被积函数除以 $\exp(n(g_n(\beta)-r\beta))$。由 \eqref{strict} 中更强的外部上界 $-10-4Y$，由于 $r<2$ 且 $g_n\ge0$，侧面和正方形外部的贡献在除法后仍指数小。
+
+由 \eqref{def} 和 \eqref{square}，只需考虑 $u=0$ 的小固定邻域。在 $q<\beta/2$ 处指数损失至少为 $c'n\beta/2$，足以吸收多项式因子。在其余部分，把除法后的被积函数乘以 $2n\beta$，令
+\[
+ X=\sqrt n\,u_1,\qquad Z=\sqrt{n/\beta}\,u_2.
+\]
+于是 $|w|\ge\beta/2$、$|u_1|\le |p|\le2|u_1|$，并且
+\[
+ n(\beta-q)\ge Z^2/(2(1+4X^2/(n\beta^2))).
+\]
+结合正弦分母和 \eqref{def} 可知，当 $n$ 足够大时有可积控制函数
+$C\exp(-c''(X^2+Z^2/(1+4X^2)))$。
+
+固定 $X,Z$ 时，$w/(-\ii\beta)\to1$，且 $n|\Im\arcsin w|\to\infty$，所以正弦中只有 $\exp(\ii n\arcsin w)/(2\ii n w)$ 对首项有贡献。使用
+\[
+ w=z_1+\frac{u_2^2}{2z_1}+O(u_2^4/\beta^3),\qquad
+ \Phi_n(w)=\ii\arcsin w+n^{-1}\log K_n(w).
+\]
+解析函数 $\Phi_n$ 在该线段附近的导数一致有界，并且 $\Phi_n(-\ii\beta)=g_n(\beta)$、$\Phi_n'(-\ii\beta)=\ii r$、$\Phi_n''(-\ii\beta)=-g_n''(\beta)$。关于 $u_1$ 的线性项抵消振荡。先对 $u_2^2$ 再对 $u_1$ 展开，固定 $X,Z$ 时指数中的误差为 $O(1/(n\beta)+1/(\sqrt n\beta)+1/\sqrt n)$。换元后的被积函数等于
+\[
+ \exp\!\left(-g_n''(\beta) X^2/2-r Z^2/2\right)+o(1).
+\]
+对它与此高斯函数之差应用控制收敛，恢复各个系数后得到
+\begin{equation}\label{saddle}
+ \rho_n(r)=\frac{1+o(1)}{4\pi\sqrt{\beta r g_n''(\beta)}}\,
+              \exp(n(g_n(\beta)-r\beta)).
+\end{equation}
+正的前置因子具有正下界。当 $r\le r_0$ 时，损失至多为 $I_n$。任何违反 \eqref{floor} 的序列都会有一个子列落入上面两种情形之一，故 \eqref{floor} 得证。
+
+\subsection{校正精确的离散角度和}
+取 $f_*=\rho_n\ind_{r\le A_n^*}$。在 \eqref{radial} 中取 $\beta=Y$，由 \eqref{loss} 知丢弃部分的 $L^1$ 质量至多为 $\exp(-1.3n+o(n))$。因此 $\int f_*=1+o(1)$，$\|\rad f_*\|_\infty$ 也有同样的指数上界。在保留的圆盘上，对 \eqref{wind} 取 $v=\asinh y_0$，同时对 \eqref{radial} 取 $\beta=y_0$。关于 $r$ 的项正好相消，且 $r<2$ 保证外部误差 $\exp(-4n)$ 无碍。于是
+\[
+ \|\mathcal D f_*\|_\infty\le
+ \exp(-1.3n+o(n))+\exp(n(g_n(y_0)-2\asinh y_0)+o(n)).
+\]
+两个估计在同一高度使用，给出所需余量。由 \eqref{derivs}，对 $0\le\beta\le y_0$，
+\[
+ g_n(y_0)-g_n(\beta)+r_0\beta\le 1.251y_0,
+ \qquad I_n\le(r_0-1)y_0=0.2 .
+\]
+因为 $2\asinh(5/4)-1.251(5/4)>0.53$，精确校正
+\[
+ f=f_*-\cR(\mathcal D\cR)^{-1}\mathcal D f_*
+\]
+在 $n$ 充分大时对密度的改动至多为 $\exp(-n(I_n+0.015))$，其中常数来自引理 \ref{inverse}。由 \eqref{floor}，小圆盘内仍严格为正，保留圆盘的其余部分没有变化。积分保持不变，且 $\mathcal D f=0$。作归一化，将半径当作 $a$ 并取 $t=na/4$，即在 $4t/n<A+2\eta$ 内得到精确混合。
+
+对 $0<a<A+2\eta$，原点是响应向量凸包的内点。否则会有非零的支撑泛函始终保持同号，由于在一段区间内密度为正而积分为零，该泛函作用于响应后必在区间内恒为零，解析性再给出全域恒为零。但 $S_j$ 的最大频率为 $n s_j\max_k|\sin(2\pi k/n)|$，在 $1\le j\le h$ 内严格递增，系数为正，所以函数线性无关。通过表示一个小正交多胞体的各顶点，可选出有限个内部时刻，使其凸包已含有以原点为心的球。将这些点质量替换成支撑充分小的光滑凸起函数，由支撑函数的连续性，原点仍在平均响应的凸包内。这就给出所述光滑分布。
+
+\paragraph{变分论证的结论}
+第 \ref{upper}--\ref{boundary} 节在 $1.249799$ 下给出了可容许函数。上述构造对任意小的 $\eta$ 都成立，因此 $\limsup 4T_n/n\le\gamma$。对定理 \ref{limit} 中的任意容差序列，归一化截止时间最终都低于 $5/4$。对达到下极限的子列应用命题 \ref{necessary}，便在该极限下得到一个可容许函数。由 $T_n(\epsilon_n)\le T_n$，两个极限都等于 $\gamma$，且下确界可达。现在引理 \ref{secant} 给出严格下界。余下只需证明下面两组定量势函数估计。
+
+\input{periodic-zh}
+\input{lower-zh}
+
+
+\section{复现和适用范围}
+证明包含两项有限的区间计算。复现时进入 \archive 中对应的问题目录，安装文档所列版本的依赖。运行以下命令即可调用两份证书的核验程序。
+\begin{center}
+ \texttt{python3 verify.py limit}
+\end{center}
+上界见 \texttt{code/periodic.py}，下界见 \texttt{code/curved.py}。若所得区间无法确定符号，该次计算就不提供结论。输入系数和常数均已列出，复现者无须重新搜索。
+
+对 $m$ 个角度系数及 $N$ 个求积点，直接计算各矩需要 $O(mN)$ 次算术运算。对每个尝试或通过的径向区间，基变换需要 $O(mk^2)$ 次运算，其中 $k=18$，随后的变换在网格长度为 $n_j$ 时共需 $O(\sum_j n_j\log n_j)$ 次运算。对下界证书，若使用 $N$ 个高度区间和每个 Green 积分 $M$ 个求积点，每个短区间的求积点数固定，则构造矩阵需要 $O(NM+N^2)$ 次运算，稠密经典求解需要 $O(N^3)$ 次。这些计数略去位复杂度及尾积分的常数。
+
+\texttt{tests/limit\_checks.py} 中另有四项诊断。它们核对两种语言中的整数表与程序，将复势的直接计算与其 Fourier 表示比较，并测试把 $A$ 降到 $1.249789$ 而不重新优化时原系数失效。独立地按边界角度积分并求解原始线性方程组，把角度对数变量下的尾积分分成 44 段及 88 段，所得下界证书值均为 $1.249792325638516$。这一浮点计算不参与区间符号判定。双侧结论还依赖前述解析证明。Lean 4 对一般 Borel 概率分布验证了矩阵条件与式 \eqref{lawG} 所给零点条件的等价性，还在明确假设下验证了正线性组合及两处标量推理。分析证明与区间计算尚未形式化。
+
+变分问题分离出了渐近指定零点的作用。仍待研究的有 $\gamma$ 的闭式、极值函数的唯一性或正则性，以及有限截止时间的定量收敛速度。允许指数为 $5/8$ 的指数小总变差不改变极限，但我们尚未优化这个指数。固定容差下的极限轮廓属于 \cite{Time} 中的另一种情形。式 \eqref{wind} 本质上依赖奇数性，本文论证不能给出偶环的相应线性上界。
+
+\input{references-limit}
+\end{document}

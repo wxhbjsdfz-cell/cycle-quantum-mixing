@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\newif\ifcn\cnfalse
+\input{layout}
+\renewcommand{\preprintdate}{\both{16 December 2026}{2026 年 12 月 16 日}}
+\newcommand{\shorttitle}{The exact mixing horizon on odd cycles}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\err}{\mathcal E}
+\newcommand{\rad}{\mathcal J}
+\begin{document}
+\front{A variational limit for the exact quantum mixing horizon on odd cycles}{A variational limit for the exact quantum\\[3pt]mixing horizon on odd cycles}
+\summary{%
+For a continuous-time quantum walk on an odd cycle, let $T_n$ be the earliest deadline allowing a single random readout with uniform mean position probabilities from every initial vertex. We prove that $4T_n/n$ converges. The limit is the least vertical growth bound for a subharmonic function with a prescribed part of its Riesz measure and a maximum on the imaginary axis on every horizontal line. We locate it between $1.249792$ and $1.249799$ by two independent interval certificates. The limit is unchanged if total variation up to $\exp(-5n/8)$ is allowed. For the upper bound, we turn a planar potential into a positive radial density, then correct the discrete angular averages on the cycle. This yields, in particular, a strict separation from the candidate constant $5/4$ suggested by finite half-step clocks.}
+{quantum walks, random observation, entire functions, subharmonic functions, positive measures, interval arithmetic}
+
+\section{Question and result}
+Let $B_n$ denote the adjacency matrix of the simple cycle on $\Z/n\Z$. Starting at a vertex $j$, evolve by $\exp(\ii t B_n)$ and measure position once. The time is chosen independently of the input according to a probability law on $[0,T]$. The averaged probability of observing $j+k$ is
+\[
+ p_k=\E\left|(\exp(\ii t B_n))_{j+k,j}\right|^2 .
+\]
+Translation invariance removes $j$. We minimize $\tfrac12\sum_k|p_k-1/n|$ over these laws. Denote the minimum by $\err_n(4T/n)$, and the least deadline giving error at most $\epsilon$ by $T_n(\epsilon)$. Write $T_n=T_n(0)$. Compactness of probability laws on a bounded interval gives attainment whenever the deadline is finite. Equivalently one may use finite convex combinations. For hopping energy $J\ne0$, the dimensionless time here is $t=|J|t_{\rm lab}/\hbar$. The sign drops out on taking squared moduli because $B_n$ is real. The evolution is unitary and the averaged probabilities sum to one. No measurement is made before the readout.
+
+The random-time model was studied in \cite{BCM}. The question of further graph families in \cite[Section 7]{V} motivated the cycle theorem of \cite{Main}. Minimizing a hard deadline is our refinement. In \cite{Time} we obtained the bounds $1.24965$ and $1.343$ on the lower and upper limits along odd cycles, together with a superlinear lower bound on the exact deadline along even cycles. The latter obstruction uses interference between odd windings. In this paper all limits in $n$ are along odd integers, $n\ge3$.
+
+Set
+\begin{equation}\label{defP}
+ P(z)=|\Im\arcsin z|
+ =\frac1\pi\int_{-1}^1\frac{\log(2|z-s|)}{\sqrt{1-s^2}}\dd s .
+\end{equation}
+The equality follows by putting $s=\cos u$ and factoring $z-\cos u$ using the root of $\zeta+\zeta^{-1}=2z$ with $|\zeta|\ge1$, then averaging the two logarithms on the circle. Continuity gives the values on the interval. Thus $P$ is subharmonic, $P(\ii y)=\asinh|y|$, and its Riesz measure $\Delta P/(2\pi)$ is the arcsine probability on $[-1,1]$.
+
+Call $U$ admissible at $A$ if it is even in each Cartesian coordinate, $U-P$ is subharmonic on $\C$, and, writing $H(y)=U(\ii y)$,
+\begin{equation}\label{class}
+ H(0)=0,\quad H\text{ is finite and convex},\qquad
+ U(x+\ii y)\le H(y)\le A|y|\qquad (x,y\in\R).
+\end{equation}
+In particular $H$ is $A$-Lipschitz. Define $\gamma$ as the infimum of $A$ admitting such a $U$.
+\begin{theorem}\label{limit}
+The infimum is attained. For any tolerances $0\le\epsilon_n\le\exp(-5n/8)$,
+\begin{equation}\label{result}
+  1.249792 < \gamma =
+  \lim_{n\to\infty}\frac{4T_n(\epsilon_n)}n
+  =\lim_{n\to\infty}\frac{4T_n}n
+  \le 1.249799 < \frac54 .
+\end{equation}
+For every $A>\gamma$, all sufficiently large odd cycles admit an exact law with a smooth density supported in $(0,An/4)$.
+\end{theorem}
+
+The half-step results in \cite{Main} are finite certificates. Even if the terminal index $\lfloor(5n+4)/8\rfloor$ on $t=j/2$ persists, it would imply a scaled limit of $5/4$ on that grid. Equation \eqref{result} rules this value out for unrestricted time. We do not assume the rounding pattern. Neither a rate of convergence nor an effective size at which one can distinguish the two constants follows from our argument.
+
+\paragraph{Related methods.}
+Bergweiler and Eremenko \cite{BE} characterize limits of root measures of positive-coefficient polynomials using a maximum on the positive ray on each circle. They sweep mass out of a sector and approximate the remaining measure by atoms. Our horizontal condition is related in logarithmic coordinates. Here a fixed arcsine component must remain in the limiting measure, the prescribed nodes must be hit exactly, and the inverse transform must work for a finite set of angles. We use a harmonic replacement only on the excess over $P$. We then prove positivity by two-dimensional Fourier inversion. General results on entire functions with prescribed zeros and growth constraints, including \cite{Kh}, concern a related majorization problem. We use elementary potential theory \cite{Ran} and give the approximation argument for the particular constraints in \eqref{class}.
+
+\section{The response and a small signed correction}\label{transform}
+Write $a=4t/n$, $s_j=\sin(\pi j/n)$ and $h=(n-1)/2$. Let $S_j(a)$ denote the $j$th Fourier coefficient of the position probabilities at the fixed time $na/4$, with no normalizing factor. Diagonalization of $B_n$ gives a mean of exponentials of differences of the eigenvalues $2\cos(2\pi k/n)$. Because $2$ is invertible modulo $n$, the multisets of sines at angles $\pi(2k+j)/n$ agree up to sign with those at $2\pi k/n$. Hence
+\begin{equation}\label{lawG}
+ S_j(a)=\frac1n\sum_{k=0}^{n-1}\cos\big(n a s_j\sin(2\pi k/n)\big),\qquad
+ G(z)=\E\frac1n\sum_{k=0}^{n-1}\cos\big(n a z\sin(2\pi k/n)\big).
+\end{equation}
+Exact mixing is equivalent to $G(s_j)=0$ for $1\le j\le h$. Total variation at most $\epsilon$ implies $|G(s_j)|\le2\epsilon$. For $0\le a\le A$, $G$ is a characteristic function supported in the frequency interval $[-nA,nA]$ and
+\begin{equation}\label{Gn}
+ |G(x+\ii y)|\le G(\ii y)=\exp(nH_n(y)),\qquad
+ H_n(0)=0,\quad 0\le H_n(y)\le A|y|.
+\end{equation}
+Log convexity gives convexity of $H_n$.
+
+For a real radial integrable function $f$ on $\R^2$, use $\widehat f(\xi)=\int f(b)\exp(\ii b\cdot\xi)\dd b$, and put
+\[
+ (\rad f)_j=\widehat f(ns_j,0),\qquad
+ (\mathcal D f)_j=\int_{\R^2} S_j(|b|)f(b)\dd b,\qquad 1\le j\le h .
+\]
+The first operator uses a continuous angular average $J_0(ns_j|b|)$. The Jacobi--Anger series \cite{DLMF} for \eqref{lawG} retains only orders divisible by $n$ and even. Thus, for $v>0$ and $r\ge0$,
+\begin{equation}\label{wind}
+ |S_j(r)-J_0(ns_j r)|\le
+ \frac{2\exp(nr\sinh v-2nv)}{1-\exp(-2nv)} .
+\end{equation}
+Indeed the coefficient bound for order $k\ge0$ follows by shifting the integral for $J_k$ by $\ii v$.
+
+\begin{lemma}\label{inverse}
+Put $r_0=1.16$. For all sufficiently large $n$ there exists a linear map $\cR$ from $\R^h$ to real continuous radial functions of integral zero supported on $|b|\le r_0$, with
+\[
+ \rad\cR=I,\qquad
+ \|\cR\|_{\infty\to\infty}\le\exp(0.514n),\qquad
+ \|(\mathcal D\cR)^{-1}\|_{\infty\to\infty}\le2 .
+\]
+\end{lemma}
+\begin{proof}
+We give the argument of \cite[Section 7]{Time} with a different radius. Use
+\[
+ P_n(z)=\frac{\sin(n\arcsin z)}{nz},\qquad
+ L_j(z)=\frac{2z^2P_n(z)}{s_jP_n'(s_j)(z^2-s_j^2)}.
+\]
+The first is the even polynomial of degree $n-1$ with roots $\pm s_j$ and $P_n(0)=1$. The second vanishes at zero and interpolates the $j$th coordinate at the positive nodes. For $\lambda=\lfloor r_0 n\rfloor$, $b_0=\lambda/n$, put
+\begin{align*}
+ B_\lambda(w)&=\lambda!(2/(\lambda w))^\lambda J_\lambda(\lambda w),\\
+ \widehat{\cR u}(\xi)&=B_\lambda(|\xi|/n)
+    \sum_{j=1}^h u_j L_j(|\xi|/n)/B_\lambda(s_j).
+\end{align*}
+The factor $B_\lambda(|\xi|/n)$ is the transform of $\lambda(1-|b|^2/b_0^2)_+^{\lambda-1}/(\pi b_0^2)$, by termwise integration of the Bessel series. The polynomial acts by powers of $-\Delta/n^2$. Since $\lambda>n+1$, there are no boundary distributions and the support and interpolation claims follow.
+
+On $[0,1]$, $B_\lambda$ decreases to $B_\lambda(1)$ by the derivative recurrence and positivity of $J_{\lambda+1}$ below its order. The latter follows by integrating $(xJ_k')'=(k^2/x-x)J_k$ up to a purported first zero. As $J_\lambda(\lambda)\asymp\lambda^{-1/3}$ \cite{DLMF}, the inverse denominators cost $\exp((b_0(1-\log2)+o(1))n)$. On this interval $|P_n|\le1$, and the derivative bound for polynomials on $[-1,1]$ gives a polynomial bound on $L_j$ after cancellation, since $|s_jP_n'(s_j)|\ge1$ and $s_j\ge 2/n$. For $w\ge1$ the product $B_\lambda L_j$ costs at most a polynomial factor times
+\[
+ \exp\{n[\acosh w+b_0(\log(2/w)-1)]\},
+\]
+by $|J_\lambda|\le1$, Stirling's formula and $1-s_j^2\ge1/n^2$. The exponent has its maximum at $w_{b_0}=b_0/\sqrt{b_0^2-1}$. The power decay at infinity, with $b_0-1$ bounded away from zero, allows the same bound up to polynomial factors after radial inversion. More explicitly, beyond a large fixed $W$ use $\acosh w\le\log(2w)$ and integrate the resulting power. The total exponent per $n$ is at most
+\[
+ \max\{r_0(1-\log 2),\,\acosh w_{r_0}-r_0\log w_{r_0}\}+o(1)<0.514
+\]
+eventually. Finally \eqref{wind} with $v=\acosh(2/r_0)$ gives a decay exponent $2v-r_0\sinh v>0.64$ on the supporting disk. Thus $\|\mathcal D\cR-I\|=o(1)$ and the geometric series gives the assertion.
+\end{proof}
+
+
+\section{Necessary conditions and exponentially accurate laws}
+The following two estimates on a convex majorant are proved in Section~\ref{lower}. It is useful that equality on the imaginary axis is unnecessary for them.
+\begin{lemma}\label{secant}
+Suppose $U-P$ is subharmonic, $U(0)=0$, and $U(x+\ii y)\le H(y)\le(5/4)|y|$ with $H$ even and convex and $H(0)=0$. Then $H(5/4)>1.46$. If also $U(\ii y)=H(y)$ for every $y$ and $H(y)\le A|y|$, then $A>1.249792$.
+\end{lemma}
+
+\begin{prop}\label{necessary}
+Suppose along a sequence tending to infinity there are laws supported on $0\le a\le A_n\le 5/4$, with $A_n\to A$ and error at most $\exp(-5n/8)$. Then there is a function admissible at $A$.
+\end{prop}
+\begin{proof}
+Pass to a subsequence on which $H_n$ in \eqref{Gn} converges locally uniformly to $H$, using the common Lipschitz bound. To restore exact zeros set
+\[
+ u_j=G(s_j),\qquad \widetilde G(z)=G(z)-\widehat{\cR u}(nz,0).
+\]
+This entire function equals one at zero and vanishes at $\pm s_j$. By Lemma~\ref{inverse} and the area of the disk the subtracted term is bounded by
+\[
+  2\pi r_0^2\exp\big(n(r_0|y|-0.111)\big)
+  \le \exp\big(n(r_0|y|-0.11)\big),\qquad y=\Im z,
+\]
+for large $n$. Define $H_*(y)=\max(H(y),r_0|y|-0.11)$. Then $U_n=n^{-1}\log|\widetilde G|$ has the locally uniform upper bound $H_*(y)+o(1)$.
+
+Here are details of compactness. On any disk centered at zero, the integral of $U_n$ is nonnegative by the submean property. The local upper bound thus bounds the local $L^1$ norms. Take a distributionally convergent subsequence by weak compactness of bounded measures on successive compact disks. The limit has a subharmonic representative $U$ since its distributional Laplacian is positive. This follows also by subtracting the logarithmic potential of the local Laplacian divided by $2\pi$, leaving a harmonic distribution. Averaging against nonnegative radial smooth kernels of shrinking support gives $U\le H_*$, $U(0)=0$ and $\limsup U_n(z)\le U(z)$ for each fixed $z$. For the last assertion apply the submean bound before passing to the limit. Coordinate symmetries pass to the limit.
+
+Moreover $U_n-n^{-1}\log|P_n|$ has a subharmonic extension across the prescribed nodes. The second term converges in distributions to $P$. Indeed the leading coefficient of $P_n$ has modulus $2^{n-1}/n$ and the normalized root measures converge to the arcsine probability by Riemann sums. Integrals of $\log|z-s|$ against a smooth test function are continuous in $s$ by local integrability and translation. Thus $U-P$ is subharmonic, with the pointwise representative fixed by continuity of $P$.
+
+Apply the first part of Lemma~\ref{secant} to $H_*$. Since $r_0(5/4)-0.11<1.46$, necessarily $H(5/4)>1.46$. For $0\le y\le 5/4$, the Lipschitz bound gives
+\[
+ r_0 y-H(y)\le (r_0-5/4)y+25/16-1.46\le0.1025 .
+\]
+For $y\ge5/4$, convexity gives $H(y)/y\ge H(5/4)/(5/4)>r_0$. Consequently $H_*=H$ and the correction is exponentially small relative to $G(\ii y)$ at every fixed $y$. We get $U(\ii y)\ge\limsup U_n(\ii y)=H(y)$, completing the proof.
+\end{proof}
+
+\section{Preparing the excess Riesz measure}\label{prepare}
+We prove the converse in a form that produces exact laws for every sufficiently large odd $n$. Suppose $U$ is admissible at $A\le5/4$. We will use compact sets of arbitrarily large but fixed size. In particular we need no control of constants uniform in the excess time allowed over $A$.
+
+\begin{lemma}\label{mult}
+Fix $0<\eta<10^{-4}$, let $Y=8/\eta$ and $y_0=5/4$. There exist a number $M>2Y+10$ and real even entire functions $K_n$ with $K_n(0)=1$ and $K_n(-\ii y)>0$ for $0\le y\le Y$, with the following properties. Write
+\[
+ V_n(z)=P(z)+n^{-1}\log|K_n(z)|,\quad
+ g_n(y)=V_n(-\ii y)=\asinh y+n^{-1}\log K_n(-\ii y)\ (0\le y\le Y).
+\]
+\begin{enumerate}
+ \item The analytic branches of $n^{-1}\log K_n$ from zero are uniformly bounded on a fixed complex neighborhood of $[-\ii Y,\ii Y]$. There is $c>0$ such that, for all large $n$,
+ \begin{align}
+ g_n'(0)&=1,\quad g_n''(y)\ge c,\quad
+ g_n'(y_0)>r_0,\quad g_n'(Y)<A+2\eta,\label{derivs}\\
+ Yg_n'(Y)-g_n(Y)&>1.3 .\label{loss}
+ \end{align}
+ \item Throughout $|p|\le4M$, $0\le q\le Y$,
+ \begin{equation}\label{strict}
+ V_n(p-\ii q)\le g_n(q)-c\,p^2,
+ \qquad V_n(p-\ii q)<-10-4Y\quad\text{if } |p|\ge M/2.
+ \end{equation}
+\end{enumerate}
+The bounds away from the axis hold with room to increase the rectangle slightly, decreasing $c$ if necessary.
+\end{lemma}
+
+\begin{proof}
+\par\smallskip\noindent\textbf{Smoothing and strictness.}
+Write $K=U-P$, a subharmonic function finite on the imaginary axis. We first work at the level of potentials. Add the term
+\[
+ b(z)=\log|\sinc(\eta z)|,\qquad b(\ii y)=\log\frac{\sinh(\eta y)}{\eta y}.
+\]
+The removable value at zero is zero for the logarithm. Its exponential on the axis is the moment generating function of the uniform law on $[-\eta,\eta]$. Strict triangle inequality off the axis follows because a nonconstant phase cannot be constant almost everywhere on an interval. The second derivative of $b(\ii y)$ in $y$ is the variance of the exponentially tilted law, strictly positive and bounded below on compact intervals. Harmonicity near the axis gives a quadratic horizontal deficit there. Uniformly for $|y|\le Y+2$, $b(x+\ii y)\le C_\eta-\log|x|$ for $|x|\ge1$. Fix $M$ so large that $H(y)+b(x+\ii y)<-13-4Y$ when $|x|\ge M/2$ and $|y|\le Y+2$.
+
+Let brackets $[\,\cdot\,]_\delta$ mean convolution in the imaginary direction with an even nonnegative smooth mollifier of integral one supported in $[-\delta,\delta]$. Consider
+\[
+ V=P+[K]_\delta+b=[H]_\delta+b+(P-[P]_\delta)+[U-H]_\delta
+\]
+where $H$ denotes the function constant on horizontal lines. The last term is nonpositive and vanishes on the axis. The difference $P-[P]_\delta$ is uniformly small on the fixed rectangle as $\delta\downarrow0$. Near the imaginary axis this holds also for two horizontal derivatives. Indeed $P=|\Im\arcsin z|$ there, with the sign chosen by the half-plane, and the first two horizontal derivatives extend continuously across the real interval around zero. Since the functions are even in $x$, the change of this difference from $x=0$ is $o(1)x^2$ near the axis. Thus for small fixed $\delta$ the horizontal maximum is strict with a quadratic deficit on the rectangle, and $V<-12-4Y$ for $|x|\ge M/2$ there.
+
+The axis trace for $y\ge0$ is
+\[
+ h_\delta(y)=[H]_\delta(y)+b(\ii y)+\asinh y-[\asinh|\cdot|]_\delta(y).
+\]
+It converges uniformly to $H(y)+b(\ii y)$, and its right derivative at zero is one. We need a curvature bound even on the scale $\delta$. To see this, first note that
+\begin{equation}\label{curvature}
+ \frac{\dd^2}{\dd y^2}\big(H(y)-\asinh |y|\big)
+ \ \ge\ \frac{|y|}{(1+y^2)^{3/2}}
+ \quad\text{in distributions}.
+\end{equation}
+Indeed $H'(0+)\ge1$. Apply the circle submean inequality to $K$ at zero, using $K(x+\ii y)\le H(y)-P(x+\ii y)$ and $P(z)=|\Im z|+O(|z|^3)$ there. A slope less than one gives a negative mean on a sufficiently small circle. Now the atom at zero of $H''$ has mass at least two. Away from zero the classical second derivative of $\asinh|y|$ is $-|y|/(1+y^2)^{3/2}$. Convolving \eqref{curvature} and using uniform continuity of its right side shows $h_\delta''(y)\ge (b(\ii y))''-o(1)$ on $[0,Y]$ with right derivatives at zero.
+
+At $Y$ the slope of $[H]_\delta$ is at most $A$, and $Y[H]'_\delta(Y)-[H]_\delta(Y)\ge-[H]_\delta(0)$. The contribution of $b$ to the latter expression is
+\[
+ 8\coth 8-1-\log(\sinh(8)/8)>1.7 .
+\]
+The two inverse hyperbolic sine terms cancel in value and derivative at $Y$ up to $o(1)$. Also $h_\delta(y_0)-h_\delta(0)>1.45$ for small $\delta$ by Lemma~\ref{secant}. Thus, after subtracting its value at zero, the trace has the strict inequalities \eqref{derivs}--\eqref{loss}, with positive margins. We now fix $\delta$.
+
+\par\smallskip\noindent\textbf{Harmonic replacement.}
+We need analyticity near the axis for Fourier inversion. The function $k=[K]_\delta$ and all its vertical derivatives are continuous on compact rectangles. For detail, use the local decomposition into a harmonic function and a logarithmic potential of finite measure. Convolving the logarithmic kernel vertically against a smooth function or any of its derivatives gives a continuous function of both coordinates, uniformly for poles in a compact set. Near the singularity this follows by bounding the integral over $|t|<s$ of $|\log|t||$ by $O(s(1+|\log s|))$ as $s\downarrow0$. This also justifies the convolutions at all points.
+
+In $|x|<w$, $|y|<Y+1$ replace $k$ by its harmonic extension $k_w$ from the boundary. It majorizes $k$ and glues to a subharmonic function outside by the pasting lemma. Uniformly for $|x|<w$, $|y|\le Y+1/2$,
+\begin{equation}\label{sweep}
+ \partial_y^j k_w(x+\ii y)-\partial_y^j k(\ii y)\longrightarrow0
+ \qquad (j=0,1,2)
+\end{equation}
+as $w\downarrow0$. To verify this, first use the infinite strip with side values multiplied by a smooth cutoff equal to one on $|y|\le Y+1$ and vanishing beyond $Y+2$. Vertical derivatives pass to the boundary data by translation. The strip Poisson kernels are positive with combined mass one and concentrate uniformly as $w\to0$. This follows by scaling and exponential decay of the kernels outside one strip width, or from the map $\exp(\pi\ii(z+w)/(2w))$ to the upper half-plane. The difference from the rectangular solution has zero side values and uniformly bounded end values. Its absolute value is bounded by a constant times
+\[
+ \cos(\pi x/(4w))\,\cosh(\pi y/(4w))/\cosh(\pi(Y+1)/(4w)).
+\]
+Odd reflection across the straight sides and the interior derivative bounds for harmonic functions give the same exponential smallness up to factors $O(w^{-j})$ in \eqref{sweep}.
+
+Inside the narrow strip, $P+k_w+b$ now has positive vertical curvature bounded away from zero in the upper and lower half-planes by \eqref{sweep} and the trace estimate. Its horizontal curvature is negative there by harmonicity, and the horizontal inequality extends to $y=0$ by continuity. Outside the strip the function has not changed while its value on the axis has only increased. Normalizing by subtraction of the value at zero changes all values by $o(1)$ as $w\downarrow0$. Choose $w$ small. We have obtained $P+L$ with $L$ subharmonic, harmonic in a neighborhood of the imaginary segment, $L(0)=0$, and the desired strict estimates at the level of potentials.
+
+\par\smallskip\noindent\textbf{Approximation with integer multiplicities.}
+On a disk containing the rectangle in its interior, write
+\[
+ L(z)=\Re f(z)+\int\log|1-z/\zeta|\dd\sigma(\zeta)
+\]
+using the Riesz measure on a slightly larger disk. The finite measure has compact support away from the imaginary segment. By symmetry $f$ can be taken even, real on the real line, and zero at zero. Approximate the measure weakly on its support by symmetric atomic measures with atom masses in $\frac1n\Z_{\ge0}$ for every sufficiently large $n$. For example use successively finer finite partitions of a quadrant, replicating by the two reflections and handling atoms on the axes separately. Increase the number of cells slowly enough that rounding costs $o(1)$ in total mass. If $m_\zeta$ is the integer multiplicity after scaling, take
+\[
+ K_n(z)=\exp(n f_n(z))\prod_\zeta(1-z/\zeta)^{m_\zeta},
+\]
+where $f_n$ are even real Taylor polynomials of $f$ converging on the compact set with a neighborhood. These products are positive on the imaginary segment, by symmetry, nonvanishing and normalization. Near it the normalized logarithms converge analytically, by weak convergence applied to the branches of $\log(1-z/\zeta)$ from zero. Those branches vary continuously with $\zeta$ on a sufficiently thin convex neighborhood, as seen by integrating their derivatives.
+
+For $z_n\to z$ on the rectangle,
+$\limsup n^{-1}\log|K_n(z_n)|\le L(z)$ by truncating the logarithmic kernels from below and then removing the truncation. This upper estimate and compactness preserve the strict bounds away from the axis. Near the axis analytic convergence preserves the curvature and the quadratic bound. All arguments can be made on a slightly larger rectangle, since we have worked with room in the vertical direction. This proves the lemma.
+\end{proof}
+
+
+\section{Realization by a nonnegative time law}\label{realize}
+Assume $U$ is admissible at $A\le5/4$ and use Lemma~\ref{mult}. Let $\chi$ be a smooth radial cutoff, equal to one on $|u|\le 2M$ and zero on $|u|\ge3M$, valued in $[0,1]$. Define the real radial Schwartz function $\rho_n$ by
+\begin{equation}\label{transformrho}
+ \widehat\rho_n(nu)=\chi(u) P_n(|u|)K_n(|u|).
+\end{equation}
+Thus $\int\rho_n=1$ and $\rad\rho_n=0$. Only a bounded part of the inverse transform needs to be nonnegative. Write $r=|b|$, using $\rho_n(r)$ for the radial value.
+
+\subsection{Contour estimates with a cutoff}
+For $0\le\beta\le Y$ we claim, uniformly in $\beta,r$,
+\begin{equation}\label{radial}
+ |\rho_n(r)|\le\frac{\exp(o(n))}{1+r^4}
+ \left(\exp(n(g_n(\beta)-r\beta))+\exp(-4n)\right).
+\end{equation}
+At $b=(r,0)$ the inverse transform is $n^2/(2\pi)^2$ times the integral of \eqref{transformrho} against $\exp(-\ii n r u_1)$. On the square $[-M,M]^2$ use the entire function of $z_1^2+u_2^2$ given by $P_n(w)K_n(w)$, $w^2=z_1^2+u_2^2$. Shift $z_1=u_1$ to $z_1=u_1-\ii\beta$. Choose $w=p-\ii q$ with $q\ge0$. Then
+\begin{equation}\label{square}
+ 0\le q\le\beta,\qquad |u|^2=p^2+\beta^2-q^2,\qquad
+ pq=\beta u_1,\qquad
+ (\beta^2-q^2)(\beta^2+p^2)=\beta^2u_2^2.
+\end{equation}
+These follow by squaring and comparing the two parts. On each vertical side $|p|\ge M/2$ by $M>2Y$. The same large-$|p|$ bound holds outside the square on the real integration domain.
+
+On compact sets $|P_n(w)|\le C\exp(nP(w))$ by the sine formula and, near zero, integration of the cosine. On the shifted square \eqref{strict} bounds the product by
+\begin{equation}\label{def}
+ C\exp(n g_n(\beta))\exp\big(-c' n(p^2+\beta-q)\big)
+\end{equation}
+since $g_n'\ge1$. The vertical sides and the part outside the square cost $O(\exp(-5n))$ before the polynomial prefactors. These estimates give \eqref{radial} without the power decay. For $r\ge1$ integrate by parts four times in $u_1$ on the full real domain \emph{before} splitting and shifting. The cutoff derivatives are supported in the outer region. The differentiated analytic product on the square satisfies the original upper bounds $C\exp(ng_n(\beta))$ and $C\exp(-5n)$ on the shifted face and sides up to $\exp(o(n))$. Indeed Cauchy's estimates on circles of radius $1/n$ use the same rectangle bounds, with $|q|$ increasing by at most $1/n$ by \eqref{square} applied to the changed first coordinate, and uniformly bounded $g_n'$ on a neighborhood. The side bounds persist there. This supplies the factor $r^{-4}$ and proves \eqref{radial}.
+
+\subsection{Positivity, including the moving front}
+Put $A_n^*=g_n'(Y)$, and
+\[
+ I_n=\max_{0\le\beta\le y_0}(r_0\beta-g_n(\beta)).
+\]
+We prove
+\begin{equation}\label{floor}
+ \rho_n(r)>0\quad(0\le r\le A_n^*),\qquad
+ \inf_{r\le r_0}\rho_n(r)\ge\exp(-n I_n-o(n)).
+\end{equation}
+In this argument $I_n\ge0$ and the saddle parameter for $1<r\le r_0$ lies below $y_0$ by \eqref{derivs}.
+
+\paragraph{Radii within $O(n^{-1/2})$ of one or smaller.}
+Let $\kappa_n=g_n''(0)/2$, bounded above and away from zero. Near zero $n^{-1}\log K_n(w)=-\kappa_n w^2+O(w^4)$ uniformly, with the differentiated remainder $O(|w|^3)$. We compare $\rho_n$ in supremum norm with the inverse transform of
+\[
+ \sinc(|\xi|)\exp(-\kappa_n|\xi|^2/n).
+\]
+We give the estimates because uniform control at $r=0$ is important here. At $s=|\xi|\le e n$ with sufficiently small fixed $e>0$, the angular integral is $J_0(rs)$ and the factor $s$ in radial inversion cancels the sine denominator. The error from replacing $K_n(s/n)$ by the Gaussian is bounded by a constant times $\int_0^\infty(s^4/n^3)\exp(-c s^2/n)\dd s=O(n^{-1/2})$. Outside the range $s\le e n$, both transforms have exponentially small inversion tails by \eqref{strict} and the cutoff. It remains to estimate
+\[
+ \int_0^{en}J_0(rs)\left[\sin(s+\Delta(s))-\sin s\right]
+                   \exp(-\kappa_ns^2/n)\dd s,\quad
+ \Delta(s)=n\arcsin(s/n)-s .
+\]
+Here $|\Delta|\le C s^3/n^2$ and $|\Delta'|\le C s^2/n^2$. For $r\ge1/2$ the bound $|J_0(rs)|\le C(1+s)^{-1/2}$ gives $O(n^{-1/4})$. For $r<1/2$ insert the angular integral. The linear frequencies have absolute value at least $1/2$ and $(\exp(\pm\ii\Delta)-1)\exp(-\kappa_n s^2/n)$ has total variation $O(n^{-1/2})$ by the displayed estimates. Integration by parts finishes the comparison.
+
+The comparison density is the convolution of a Gaussian of spatial scale $n^{-1/2}$ with the projection of the uniform probability of the unit sphere in $\R^3$, of density $\ind_{r<1}/(2\pi\sqrt{1-r^2})$. Its transform follows by integrating a coordinate of the uniform sphere. For every fixed $L>0$ it is bounded below by a positive constant on $r\le1+L/\sqrt n$. Indeed a disk of radius $1/\sqrt n$ inside the unit disk can be chosen within distance $(L+4)/\sqrt n$ of the point, where the Gaussian kernel is at least $c_L n$. This proves \eqref{floor} in the stated range.
+
+\paragraph{The saddle away from the front.}
+Consider any sequence $1<r\le A_n^*$ with $\sqrt n(r-1)\to\infty$. There is a unique $\beta\in(0,Y]$ with $r=g_n'(\beta)$ and $\sqrt n\,\beta\to\infty$ by the derivative bounds. On the shifted face include the oscillatory exponential and divide the integrand by $\exp(n(g_n(\beta)-r\beta))$. The stronger outer bound $-10-4Y$ in \eqref{strict} ensures that the contributions from the sides and outside the square remain exponentially small after division, since $r<2$ and $g_n\ge0$.
+
+By \eqref{def} and \eqref{square} only a small fixed neighborhood of $u=0$ is needed. Where $q<\beta/2$ the exponential loss is at least $c'n\beta/2$, sufficient even after polynomial factors. Elsewhere multiply the divided integrand by $2n\beta$ and set
+\[
+ X=\sqrt n\,u_1,\qquad Z=\sqrt{n/\beta}\,u_2.
+\]
+Then $|w|\ge\beta/2$, $|u_1|\le |p|\le2|u_1|$, and
+\[
+ n(\beta-q)\ge Z^2/(2(1+4X^2/(n\beta^2))).
+\]
+Using the sine denominator and \eqref{def} gives the integrable majorant
+$C\exp(-c''(X^2+Z^2/(1+4X^2)))$ for large $n$.
+
+For fixed $X,Z$, $w/(-\ii\beta)\to1$ and only $\exp(\ii n\arcsin w)/(2\ii n w)$ in the sine contributes at leading order, since $n|\Im\arcsin w|\to\infty$. Use
+\[
+ w=z_1+\frac{u_2^2}{2z_1}+O(u_2^4/\beta^3),\qquad
+ \Phi_n(w)=\ii\arcsin w+n^{-1}\log K_n(w).
+\]
+The analytic functions $\Phi_n$ have uniformly bounded derivatives near the segment, with $\Phi_n(-\ii\beta)=g_n(\beta)$, $\Phi_n'(-\ii\beta)=\ii r$ and $\Phi_n''(-\ii\beta)=-g_n''(\beta)$. The linear $u_1$ term cancels the oscillation. The exponent error at fixed $X,Z$ is $O(1/(n\beta)+1/(\sqrt n\beta)+1/\sqrt n)$ by expanding first in $u_2^2$ and then in $u_1$. We obtain the rescaled integrand
+\[
+ \exp\!\left(-g_n''(\beta) X^2/2-r Z^2/2\right)+o(1).
+\]
+Dominated convergence applied to the difference with this Gaussian and restoration of the prefactors give
+\begin{equation}\label{saddle}
+ \rho_n(r)=\frac{1+o(1)}{4\pi\sqrt{\beta r g_n''(\beta)}}\,
+              \exp(n(g_n(\beta)-r\beta)).
+\end{equation}
+The positive coefficient is bounded below. For $r\le r_0$ the loss is at most $I_n$. Any sequence violating \eqref{floor} would have a subsequence covered by one of the two arguments. This proves \eqref{floor}.
+
+\subsection{Correcting the exact finite angular sum}
+Take $f_*=\rho_n\ind_{r\le A_n^*}$. By \eqref{radial} with $\beta=Y$ and \eqref{loss}, the discarded $L^1$ mass is at most $\exp(-1.3n+o(n))$. Thus $\int f_*=1+o(1)$ and $\|\rad f_*\|_\infty$ is at most this same exponential bound. On the retained disk apply \eqref{wind} with $v=\asinh y_0$ and \eqref{radial} with $\beta=y_0$. The terms in $r$ cancel, and the outer error $\exp(-4n)$ is harmless since $r<2$. Therefore
+\[
+ \|\mathcal D f_*\|_\infty\le
+ \exp(-1.3n+o(n))+\exp(n(g_n(y_0)-2\asinh y_0)+o(n)).
+\]
+The needed error margin follows by coupling the two estimates at the same height. From \eqref{derivs}, for $0\le\beta\le y_0$,
+\[
+ g_n(y_0)-g_n(\beta)+r_0\beta\le 1.251y_0,
+ \qquad I_n\le(r_0-1)y_0=0.2 .
+\]
+Since $2\asinh(5/4)-1.251(5/4)>0.53$, the exact correction
+\[
+ f=f_*-\cR(\mathcal D\cR)^{-1}\mathcal D f_*
+\]
+changes the density by at most $\exp(-n(I_n+0.015))$ for large $n$. Here the constant uses Lemma~\ref{inverse}. By \eqref{floor} this leaves strict positivity on the smaller disk. Elsewhere on the retained disk nothing changes. The integral is unchanged and $\mathcal D f=0$. Normalizing, taking the radius as $a$, and then $t=na/4$ gives exact mixing with $4t/n<A+2\eta$.
+
+The origin is interior in the convex hull of the response vectors for $0<a<A+2\eta$. Otherwise a supporting functional of one sign would integrate to zero despite a positive density on an interval. Analyticity would make it identically zero. The functions are linearly independent since the largest frequency of $S_j$ is $n s_j\max_k|\sin(2\pi k/n)|$, strictly increasing for $1\le j\le h$, with positive coefficient. A finite set of interior times already has a hull containing a ball about zero, by representing the vertices of a small cross-polytope. Replace their point masses by smooth bumps of sufficiently small support. The averaged vectors still have zero in their convex hull by continuity of the support functions. This gives the stated smooth laws.
+
+\paragraph{Conclusion of the variational argument.}
+Sections~\ref{upper}--\ref{boundary} exhibit an admissible $U$ at $1.249799$. The construction just proved, with arbitrarily small $\eta$, gives $\limsup 4T_n/n\le\gamma$. For any tolerances in Theorem~\ref{limit} the scaled deadlines are therefore eventually below $5/4$. Proposition~\ref{necessary} on a subsequence attaining the lower limit gives an admissible function at that limit. Since $T_n(\epsilon_n)\le T_n$, both limits equal $\gamma$ and the infimum is attained. Lemma~\ref{secant} now gives the strict lower bound. This leaves the two quantitative potential estimates, proved next.
+
+\input{periodic}
+\input{lower}
+
+
+\section{Reproduction and scope}
+The interval calculations are finite parts of the proof. In \archive, from the problem directory, run \texttt{python3 verify.py limit} with the pinned Python packages. The verifiers are \texttt{code/periodic.py} and \texttt{code/curved.py}. A failed enclosure is an inconclusive calculation. The input coefficients and constants need no search to be repeated. For $m$ angular coefficients and $N$ quadrature points their direct moment calculation takes $O(mN)$ arithmetic operations. On each accepted or attempted radial interval the basis conversion takes $O(mk^2)$ operations, with $k=18$, followed by transforms costing $O(\sum_j n_j\log n_j)$ for the mesh lengths $n_j$ used. For a lower certificate with $N$ height intervals and $M$ points for each Green integral, a fixed number of quadrature points per short interval gives $O(NM+N^2)$ operations for the entries and $O(N^3)$ for a dense classical solve. These counts ignore bit complexity and the constants for tail integration.
+
+Four diagnostic tests in \texttt{tests/limit\_checks.py} supplement the enclosures. They compare the integer tables in both languages with the program, compare the complex potential directly with its Fourier representation, and test the failure of the same coefficients if $A$ is decreased to $1.249789$ without reoptimization. Independent integration in the boundary angle and a primal linear solve give $1.249792325638516$ for the lower certificate with both 44 and 88 panels in the log-angle tail. This floating-point calculation has no role in the interval signs. The two-sided conclusion also requires the analytic parts of the argument. Lean 4 verifies the equivalence between the matrix condition and the zeros in \eqref{lawG} for Borel probability laws. It also checks the positive combination and two scalar implications with explicit hypotheses. The analysis and the enclosures are outside the formal proof.
+
+The variational problem isolates the contribution of the asymptotic prescribed zeros. It leaves open a closed form for $\gamma$, uniqueness or regularity of extremizers, and a quantitative rate of approach of the finite deadlines. Allowing an exponentially small total variation with exponent $5/8$ preserves the limit, but we have not optimized this exponent. At a fixed tolerance the limiting profile of \cite{Time} is a different regime. The estimate \eqref{wind} uses odd parity essentially. In particular the proof gives no corresponding linear upper bound for even cycles.
+
+\input{references-limit}
+\end{document}

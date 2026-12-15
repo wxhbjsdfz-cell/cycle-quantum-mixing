@@ -36,6 +36,11 @@ Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c
 'CycleMixing.matrix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.square_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.hexagon_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.odd_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.odd_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.positive_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.secant_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.correction_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.matrix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.square_law' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -44,4 +49,6 @@ Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c
 'CycleMixing.Hexagon.two_is_later' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.no_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleMixing.orbit_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
-9 files checked, 45 reports, 37 distinct declarations.
+'CycleMixing.odd_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleMixing.positive_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+10 files checked, 52 reports, 42 distinct declarations.

@@ -1,0 +1,85 @@
+\section{利用圆盘上的平均不等式求下界}\label{lower}
+本节证明引理 \ref{secant}。计算独立于周期函数的构造。我们改变 \cite[第 6 节]{Time} 的圆盘映射形状，组合不同虚轴高度处的次平均不等式。作此变形是因为在每条水平线上只要求最大值可在虚轴取得，无须满足周期性。
+
+\subsection{映射与两个积分}
+本节改用以下常数与函数。
+\begin{align}
+ K&=0.9292,\quad
+ (a_1,a_3,a_5,a_7,a_9,a_{11})
+ =-10^{-4}(277,716,194,223,19,76),\nonumber\\
+ \tau(z)&=z+\sum_j a_j\tan^j(z/2),\qquad
+ \psi(w)=\tau\!\left(\arcsin\frac{2Kw}{1+w^2}\right).\label{map}
+\end{align}
+这里 $j$ 取上式六个奇数下标。内部有理映射将开圆盘映到沿实轴从 $\pm K$ 向外割开的平面。在其上反正弦实部的绝对值小于 $\pi/2$，因此式 \eqref{map} 中的正切解析且模长小于一。记
+\[
+ r(x)=\tau(x),\qquad v(t)=\tau(\ii t)/\ii,\qquad
+ b(t)=\Im\tau(\pi/2+\ii t)
+     =t+\sum_j a_j\sin(j\arcsin(\tanh t)).
+\]
+在 $r$ 的区间 $[0,\pi/2]$ 以及 $v,b$ 的区间 $[0,\infty)$ 上，三个函数的导数至少为 $1-\sum_j j|a_j|=0.4037$。这里用了 $|\tan(x/2)|\le1$、$\tanh(t/2)$ 的公式和 $(\arcsin(\tanh t))'=\sech t$。另有 $r(\arcsin K)>1$。
+
+对 $h\ge0$，令 $t_h=v^{-1}(h)$、$C_h=\sqrt{K^2+\sinh^2 t_h}$，并令
+\[
+ w_h=\frac{\ii\sinh t_h}{K+C_h}.
+\]
+则 $\psi(w_h)=\ii h$。写 $s=\sin u$ 及 $x=r^{-1}(s)$，其中 $0\le u\le\pi/2$。两个实点 $\pm s$ 具有原像 $\pm\sin x/(K+\sqrt{K^2-\sin^2 x})$。只使用这些原像已足够，无须假设 $\tau$ 全局单射。
+
+按从 $w_h$ 看去的调和测度在单位圆周上取点，令 $Y=|\Im\psi|$。当 $U(\ii h)=H(h)$ 时，次平均不等式结合指定的 Riesz 测度给出
+\begin{align}
+ \E_h H(Y)-H(h)&\ge L(h),\label{mean}\\
+ L(h)&=\frac2\pi\int_0^{\pi/2}
+ \log\frac{C_h+\sqrt{K^2-\sin^2 x}}{\sqrt{\sinh^2 t_h+\sin^2 x}}\dd u .\label{lowerL}
+\end{align}
+具体地，对 $(U-P)\circ\psi$ 应用次平均不等式。对 $P$ 中的对数项，在半径趋于一的圆盘上应用 Poisson--Jensen 公式。每个选定的原像 $\xi$ 贡献圆盘 Green 函数 $\log|(1-\bar\xi w_h)/(w_h-\xi)|$。取模并对两种符号积分得到 \eqref{lowerL}，其他原像的贡献非负。等价地，可始终在半径小于一的圆盘上工作，相应 Green 函数单调增加到这些值。由局部可积性可将对数积分平均，也可先从下方截断再取积分恒等式的极限。对于上界函数，由 $|\Im\arcsin z|\le\asinh |z|$，边界附近的 $|\Im\psi|$ 被常数加上到 $\pm\ii$ 的角距离倒数的可积对数所控制。这就允许对上界取极限。$h=u=0$ 处的对数奇点可积。
+
+$Y$ 的生存函数为
+\begin{equation}\label{survival}
+ \Pr_h(Y>b(t))=S_h(t)=\frac2\pi\arctan\frac{C_h}{\sqrt{\cosh^2t-K^2}}\qquad(t\ge0).
+\end{equation}
+事实上，在 $w=\exp(\ii\theta)$ 处，内部有理函数为 $K/\cos\theta$。当 $|\cos\theta|\ge K$ 时，其反正弦虚部的绝对值为零，否则为 $\acosh(K/|\cos\theta|)$。再经过具有实系数的奇函数 $\tau$，取虚部绝对值就得到 $b$ 作用在此数上的值。按到虚轴的角距离 $u$ 折叠 $w_h$ 处的 Poisson 核，得密度
+\[
+ \frac2\pi\,\frac{C_h/K}{1+(\sinh t_h/K)^2\sin^2 u},\qquad 0<u<\pi/2 .
+\]
+积分到 $\arcsin(K/\cosh t)$ 并化简即得 \eqref{survival}。
+
+\subsection{割线与正系数组合}
+对第一项断言只需 $h=0$ 处已假设的相等条件。函数 $m(y)=y_0 y-H(y)$（$y_0=5/4$）在 $[0,\infty)$ 上为凹、非负、单调不减且在零点消失。因此 $m(Y)\ge m(y_0)\min(Y,y_0)/y_0$。于是
+\begin{equation}\label{secantbound}
+ H(y_0)\ge y_0\left(y_0-
+ \frac{y_0\E_0 Y-L(0)}{\E_0\min(Y,y_0)}\right)>1.46 .
+\end{equation}
+
+对第二项断言改用具有同样性质的 $m(y)=Ay-H(y)$。令 $N=360$、$\Delta=1/120$、$h_i=i\Delta$（$0\le i\le N$）、$p_i=b^{-1}(h_i)$。每个区间内对 $m$ 线性插值，超过 $h_N$ 后常值延伸为 $m(h_N)$。所得函数不超过 $m$，将其斜率与生存函数积分得到
+\[
+ \E_{h_i}m(Y)\ge\sum_{j=1}^N(u_{ij}-u_{i,j+1})m(h_j),\qquad
+ u_{ij}=\Delta^{-1}\int_{p_{j-1}}^{p_j}S_{h_i}(t)b'(t)\dd t,\quad u_{i,N+1}=0.
+\]
+令 $M_{i0}=\E_{h_i}Y-h_i$、$M_{ij}=\ind_{i=j}-u_{ij}+u_{i,j+1}$（$j\ge1$）。代入 \eqref{mean}，得到逐分量不等式
+\[
+ M(A,m(h_1),\ldots,m(h_N))^{\mathsf T}\ge (L(h_i))_{i=0}^{N}.
+\]
+此处有意不加入无穷远处的限制，常值延伸只会减弱必要条件。下面的计算核验
+\begin{equation}\label{combined}
+ M^{\mathsf T}\lambda=e_0,\qquad \min_i\lambda_i>0.0005,\qquad
+ \sum_i\lambda_i L(h_i)>1.249792 .
+\end{equation}
+取相应的正系数组合即证明第二个界。
+
+\subsection{可复现的区间包围}
+\texttt{code/curved.py} 采用 144 位 Arb 算术。各个实反函数均以残差小于 $10^{-30}$ 的近似值为中心，用三倍绝对残差作包围半径，这由导数下界保证。$r^{-1}$ 的实输入属于 $[0,1]$，算出的原像近似值在 $[0,1.1]$ 内。零点的原像精确设为零。
+
+对 \eqref{lowerL} 使用第 \ref{boundary} 节的折叠中点估计，点数为 $2048$，条带半宽 $1/200$，模长上界 $40$。当 $h=0$ 时将 $-\log\sin x$ 换为 $\log(s/\sin x)$ 并加入 $-\log\sin u$ 的平均值 $\log2$。以下给出求积的解析界。在此条带上，$|\Re s|<1.001$、$|\Im s|<0.0051$。方程
+\[
+ x=s-\sum a_j\tan^j(x/2)
+\]
+在 $|\Re x|\le1.1$、$|\Im x|\le0.006$ 内给出压缩映射。事实上这里 $|\tan(x/2)|<0.62$，各项绝对值上界之和小于 $0.037$，和函数的导数绝对值小于 $0.094$。因在实轴上取实值，虚部位移至多为 $0.094|\Im x|$。这些估计保证映射保持该区域且不动点解析。因此 $|\Re\sin x|<0.892$、$|\Im\sin x|<0.0061$，以及 $\Re(K^2-\sin^2 x)>0.06$。当 $i>0$ 时，由 $t_{h_i}\ge\Delta/1.5963$ 和更强的 $v'\le1+\sum_j j|a_j|/2<1.3$ 可得
+\[
+ \Re(\sinh^2 t_{h_i}+\sin^2 x)>(\Delta/1.3)^2-0.0061^2>3\cdot10^{-6}.
+\]
+当 $i=0$ 时使用 $(s/x)/\sinc x$，首个因子与一相差不到 $0.094$，分母的实部至少为 $\cos(1.1)$。再用网格上的 $C_h<13$，各对数分别估计后得到所述总上界。
+
+对生存函数的积分采用八点 Gauss--Legendre 公式。每个 $[p_{j-1},p_j]$ 均分三段，从 $p_N$ 到 $42$ 均分 960 段。若一段半宽为 $l$ 且被积函数在半径 $r_1>l$ 的同心圆盘内解析并且模长至多为 $B_1$，则单位长度误差至多为 $2 B_1(l/r_1)^{16}/(1-l/r_1)$。这是因为求积权重为正，且对截至 15 次的 Taylor 多项式精确。前一部分取 $(r_1,B_1)=(1/16,10)$，尾部各段取 $(1/4,20)$。
+
+为核对这些常数，在第一条带上有 $\Re(\cosh^2 t-K^2)>0.12\cosh^2(\Re t)$，并且 $|\Im(\cosh^2 t)|\le0.125\cosh^2(\Re t)$。故其辐角严格在 $-\pi/2$ 与 $\pi/2$ 之间。在更宽条带且 $\Re t\ge p_N-1/4>2.55$ 时亦成立，此处用 $\cos(1/2)\cosh^2(\Re t)-K^2>0$ 作为实部下界。反正切的自变量 $z$ 满足 $|\arg z|<\pi/4$。由 $|1+u^2z^2|\ge\max(1,u^2|z|^2)$，对 $z/(1+u^2z^2)$ 在 $0\le u\le1$ 积分，得 $|\arctan z|\le\pi$。角度 $\arcsin(\tanh t)$ 的导数为 $\sech t$，因此在窄条带上角度的虚部绝对值至多为 $0.063$，且 $|\sech t|<1.003$。尾部区域对应上界为 $0.05$、$0.2$。代入 $b'$ 得上述被积函数界。由 \eqref{survival}、$C_h<13$ 和 $b'<1.6$，剩余实尾项至多为 $80\exp(-42)$。
+
+式 \eqref{secantbound} 所得区间下端点超过 $1.46255$。在求解包围区间前把求积误差全部计入矩阵和右侧后，最小乘子超过 $0.00096$，\eqref{combined} 中的标量位于 $(1.24979232,1.24979234)$ 中。上述结论针对连续极限不等式，单凭小数界不能推断具体要多大的有限 $n$。

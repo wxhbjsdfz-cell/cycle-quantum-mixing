@@ -25,6 +25,7 @@ FILES = [
         "HexagonLaw",
         "TwoTimes",
         "Evolution",
+        "Odd",
     )
 ] + ["CycleMixing"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
