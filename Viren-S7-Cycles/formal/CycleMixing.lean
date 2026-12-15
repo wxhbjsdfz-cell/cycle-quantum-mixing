@@ -1,5 +1,6 @@
 import CycleMixing.Contact
 import CycleMixing.SmallOdd
+import CycleMixing.Seven
 import CycleMixing.Rigidity
 
 /-! The root imports all proofs. These declarations expose their final scope. -/
@@ -20,3 +21,4 @@ import CycleMixing.Rigidity
 #print axioms CycleMixing.chirp_rigidity_iff
 #print axioms CycleMixing.Triangle.first
 #print axioms CycleMixing.Pentagon.first
+#print axioms CycleMixing.Seven.rounding

@@ -512,7 +512,7 @@ test_orbits_by_cosines (__main__.Dynamics.test_orbits_by_cosines) ... ok
 test_special_laws (__main__.Dynamics.test_special_laws) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.613s
+Ran 9 tests in 1.492s
 
 OK
 
@@ -612,7 +612,7 @@ ok
 test_witness_sensitivity (__main__.Limit.test_witness_sensitivity) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 3.650s
+Ran 4 tests in 3.642s
 
 OK
 
@@ -631,7 +631,7 @@ ok
 test_two_grids_and_total_variation (__main__.Even.test_two_grids_and_total_variation) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 1.597s
+Ran 7 tests in 1.594s
 
 OK
 
@@ -965,7 +965,74 @@ test_rank_loss (__main__.SparseChecks.test_rank_loss) ... ok
 test_rejection (__main__.SparseChecks.test_rejection) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.066s
+Ran 7 tests in 0.062s
+
+OK
+
+>>> code/mesh
+128 orders, 4032 strict interior contacts, denominator exclusion through 10^14.
+3 21 0 0 15 15 [0.3303482871 +/- 2.62e-11]
+5 21 0 0 27 27 [0.1958885990 +/- 3.92e-11]
+7 21 0 0 40 41 [8.635702471e-5 +/- 2.80e-15]
+Ignoring the higher order term gives [40.000328330202 +/- 2.09e-13]
+Weights at 18 19 40 41 : [0.03890539618325443270662 +/- 3.07e-24] [0.3814021758351071584070 +/- 1.62e-23] [0.5796060709569311995889 +/- 2.24e-24] [8.635702470720929746303e-5 +/- 4.21e-27]
+7 262 0 0 499 500 [9.724154547e-5 +/- 4.5e-17]
+11 43 0 0 135 136 [0.001441205747 +/- 3.16e-13]
+11 552 0 0 1733 1734 [0.0001432779893 +/- 4.43e-14]
+13 8 0 0 30 30 [0.0003084445039 +/- 1.91e-14]
+Ignoring the higher order term gives [30.001998963334 +/- 3.14e-13]
+21 83 0 0 518 519 [0.0003414052519 +/- 4.31e-14]
+25 45 0 0 337 338 [0.0003223287805 +/- 4.93e-14]
+31 30 0 0 281 282 [0.0003186417484 +/- 2.28e-14]
+3 10 2 0 6 6 [0.01745438197 +/- 2.66e-12]
+3 10 2 2 6 7 [0.07968130094 +/- 4.79e-12]
+5 113 2 0 141 142 [0.001956549376 +/- 3.77e-15]
+5 113 2 2 141 142 [0.002593260660 +/- 4.82e-13]
+7 21 1 0 40 40 [0.1711828281 +/- 3.03e-11]
+7 21 1 1 40 40 [0.1740671600 +/- 1.22e-11]
+7 42 2 0 79 79 [0.002382503014 +/- 1.84e-13]
+7 42 2 2 79 80 [0.001381841784 +/- 2.90e-13]
+18 grid deadlines, 4158 earlier ticks, 11 extra-tick examples.
+
+>>> tests/mesh_integer
+3 21 0 0 15
+5 21 0 0 27
+7 21 0 0 41
+7 262 0 0 500
+11 43 0 0 136
+11 552 0 0 1734
+13 8 0 0 30
+21 83 0 0 519
+25 45 0 0 338
+31 30 0 0 282
+3 10 2 0 6
+3 10 2 2 7
+5 113 2 0 142
+5 113 2 2 142
+7 21 1 0 40
+7 21 1 1 40
+7 42 2 0 79
+7 42 2 2 80
+Exact rational check: 18 deadlines, 4158 earlier ticks.
+Theta below 1 times 10^-30.
+Lower bounds in units of 10^-9: 86357 86357
+
+>>> tests/mesh_sites
+Site and continued-fraction checks passed for 128 orders and 4032 interior ratios.
+
+>>> tests/mesh_checks -v
+test_angular (__main__.MeshChecks.test_angular) ... ok
+test_dual (__main__.MeshChecks.test_dual) ... ok
+test_filter (__main__.MeshChecks.test_filter) ... ok
+test_hybrid (__main__.MeshChecks.test_hybrid) ... ok
+test_jittered_clock (__main__.MeshChecks.test_jittered_clock) ... ok
+test_phase (__main__.MeshChecks.test_phase) ... ok
+test_planar (__main__.MeshChecks.test_planar) ... ok
+test_refuse_short_prefix (__main__.MeshChecks.test_refuse_short_prefix) ... ok
+test_residue_average (__main__.MeshChecks.test_residue_average) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.054s
 
 OK
 

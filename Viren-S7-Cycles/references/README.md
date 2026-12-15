@@ -1,6 +1,6 @@
 # References with version identifiers
 
-See [SOURCES.md](../SOURCES.md) for the research question, the search scope and how each source was used. The bibliographies in [Paper I](../paper/references-main.tex) and [Paper II](../paper/references-time.tex) also give authors, publication details and persistent links.
+See [SOURCES.md](../SOURCES.md) for the research question, the search scope and how each source was used. The bibliographies in [Paper I](../paper/references-main.tex), [Paper II](../paper/references-time.tex), [Paper III](../paper/references-limit.tex), [Paper IV](../paper/references-even.tex), [Paper V](../paper/references-sparse.tex) and [Paper VI](../paper/references-mesh.tex) also give authors, publication details and persistent links.
 
 The family question appears on page 12 of both [Viren v1, §7](https://arxiv.org/pdf/2612.12347v1#page=12) and [Viren v2, §7](https://arxiv.org/pdf/2612.12347v2#page=12). [Version history](https://arxiv.org/abs/2612.12347v2).
 

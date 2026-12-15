@@ -17,7 +17,7 @@ $$
 
 我们给出计算机辅助证明，**每个 $C_n$ 都存在这样的分布**，且所有起点共用同一分布。等式描述多次独立制备、每次只读出一次所得到的概率。各个抽中时刻本身可以不均匀。无限时间平均、单个确定时刻和自由选择观测时间分布是三个不同的问题。
 
-## 五篇配套预印本
+## 六篇配套预印本
 
 内容 | English | 中文
 ---|---|---
@@ -26,6 +26,7 @@ $$
 奇环精确混合时间的变分极限 | [PDF](paper/limit.pdf) · [TeX](paper/limit.tex) | [PDF](paper/limit-zh.pdf) · [TeX](paper/limit-zh.tex)
 偶环精确混合时间的幂次下界 | [PDF](paper/even.pdf) · [TeX](paper/even.tex) | [PDF](paper/even-zh.pdf) · [TeX](paper/even-zh.tex)
 稀疏观测与奇环最早分布 | [PDF](paper/sparse.pdf) · [TeX](paper/sparse.tex) | [PDF](paper/sparse-zh.pdf) · [TeX](paper/sparse-zh.tex)
+奇环上的离散观测时钟与取整 | [PDF](paper/mesh.pdf) · [TeX](paper/mesh.tex) | [PDF](paper/mesh-zh.pdf) · [TeX](paper/mesh-zh.tex)
 
 ### 1. 精确混合与时钟
 
@@ -99,15 +100,27 @@ $$
 
 等概率提前或推迟 $\eta$ 时，对任意奇环还可把原方案的 $t$ 改成 $\sqrt{t^2+\eta^2}$ 再让时钟抖动。第五篇命题 9.2 给出了总变差误差上界。图中的差值 $R_n=2T_n(\kappa_n+\zeta_n)-1$ 在有限表中交替变号，一般情形尚无符号定理。
 
+### 6. 何时需要多等一格？
+
+七环的连续最早截止时间在 $(39/21,40/21]$ 内。换成只能在 $j/21$ 读出的时钟，最早可行下标却是 41。第 18、19、40、41 格上的四点分布能精确实现均匀，末格的概率仅约为 $0.00008636$。一个支撑检验排除了第 0 至 40 格上的**所有**概率混合。
+
+![七环格点上的分离检验与按对数刻度显示的四个概率](figures/rounding.png)
+
+- 固定满足第五篇正则性条件的奇数阶，把内部时刻拆到相邻格点，保留末时刻连续可调。充分细的网格上，将**修正后的阈值**向上取整即精确可行。文中给出包含已知有界零均值抖动的二阶展开。对[专门选取的 18 组时钟](data/mesh.txt)，区间算术与纯有理运算各自证实最早下标。十三环、步长 $1/8$ 时，忽略余项取整会得到第 31 格，但第 30 格已经可行。
+- 步长为 $1/q$ 时，设 $E$ 为对 $T_n$ 直接取整后还需多等一格的频率集合。无偏移和抖动时，该集合在频率上限 $Q$ 以内的长度为 $C_n(0,0)\log Q+o(\log Q)$。已认证 [128 个系数](data/overshoot.csv)，排除 4032 个严格内部比值有不超过 $10^{14}$ 的既约分母。尚不能断言无理性。把基础步长 $s$ 细分成 $s/j$ 时，对几乎所有 $s$，在 $j\le J$ 中出现 $s C_n(0,0)\log J+o(\log J)$ 次。但当 $s=T_n$，在已认证的 7 至 257 的奇数阶上，发生的密度大于 $1-10^{-14}$。
+- 令奇环长度增长，**无需正则性假设**。只要时钟在每个略为放宽的窗口内覆盖所有时刻，且原时间单位下的覆盖半径趋于零，归一化极限仍为 $\gamma$。固定小半径 $d$ 时，充分的增量上界为 $(80d/(1-8d))^2$。定理 7.1 也允许一族尾概率很小的已知读出概率律。固定半步长的极限尚未确定。
+
+![七环插值误差的重标度与认证的对数系数](figures/overshoot.png)
+
 ## 证据与原创性
 
 证明把环图的 Fourier 响应、有限范围的整数证书和其余范围的一致矩不等式结合起来。第一篇第 8 节使用的复变量多项式在 [Quantum4242 的路径图文稿](https://github.com/Quantum4242/path-uniform-mixing-classification/blob/main/paper/detailed-proof.md) 中已有，正文明确致谢。针对环图的部分包括实变量奇偶分解、折叠后短关系的计数，以及对所有长度排除分离泛函的论证。观测时间界属于另一项优化。第五篇从同一雅可比矩阵取得验根和最早性证书的做法沿用 [Patel 的八点路径图文稿](https://gist.github.com/Kapersky1337/3aba4c2ba1fc4db5b814948f3ef3e1a6)，本文按环图方程推导平方时间的检验，并求出局部误差和时钟抖动代价。[查重记录](SOURCES.md)所列范围内尚未找到同等结论的在先公开证明，优先权仍有不确定性。
 
-Lean 形式化验证了从矩阵指数到 Fourier 判据的推导、守恒、三、五、六环的最早分布与四环的充要条件、奇环的正弦零点判据、双网格判据、总变差不等式、二次相位微分非退化的无平方因子判据，以及给定接触条件时的最早性与唯一性。全体环图主定理和渐近分析尚未全部形式化。数值示例独立于证明。
+Lean 形式化验证了从矩阵指数到 Fourier 判据的推导、守恒、三、五、六环的最早分布与四环的充要条件、奇环的正弦零点判据、双网格判据、总变差不等式、二次相位微分非退化的无平方因子判据，以及给定接触条件时的最早性与唯一性。七环取整反例的四个断言也已从矩阵指数完整证明。全体环图主定理和渐近分析尚未全部形式化。数值示例独立于证明。
 
 ## 复现
 
-在本目录使用 Python 3.13、C++17 编译器和独立环境。安装依赖后，可用 `quick` 抽查前两篇，用 `limit` 核验第三篇，用 `even` 对第四篇进行数值检查，用 `sparse` 核验第五篇。`full` 包含五篇的核验、两套完整的轨道重算及所有网格证明。
+在本目录使用 Python 3.13、C++17 编译器和独立环境。安装依赖后，可用 `quick` 抽查前两篇，用 `limit` 核验第三篇，用 `even` 对第四篇进行数值检查，用 `sparse` 核验第五篇，用 `mesh` 核验第六篇。`full` 包含六篇的核验、两套完整的轨道重算及所有网格证明。
 
 ```sh
 python3 -m venv .venv
@@ -117,9 +130,10 @@ python3 verify.py quick
 python3 verify.py limit
 python3 verify.py even
 python3 verify.py sparse
+python3 verify.py mesh
 python3 code/clocks.py --first 7
 python3 code/clocks.py --prime 7
 python3 verify.py full
 ```
 
-最大网格实例需数 GB 内存。仅核验存在性证明时，`python3 verify.py existence` 不需要第三方 Python 库。五篇论文共十份 PDF 均可用 Tectonic 0.17.0 和随附图片执行 `bash paper/build.sh` 重编译。核验范围与输出详见[核验记录](VERIFICATION.md)和 [Lean 复现说明](formal/README.md)。
+最大网格实例需数 GB 内存。仅核验存在性证明时，`python3 verify.py existence` 不需要第三方 Python 库。六篇论文共十二份 PDF 均可用 Tectonic 0.17.0 和随附图片执行 `bash paper/build.sh` 重编译。核验范围与输出详见[核验记录](VERIFICATION.md)和 [Lean 复现说明](formal/README.md)。

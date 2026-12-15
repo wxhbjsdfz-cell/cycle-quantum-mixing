@@ -20,9 +20,9 @@ def main():
     parser.add_argument(
         "mode",
         nargs="?",
-        choices=["quick", "existence", "horizons", "extra", "limit", "even", "sparse", "full"],
+        choices=["quick", "existence", "horizons", "extra", "limit", "even", "sparse", "mesh", "full"],
         default="quick",
-        help="quick samples Papers I and II. Full includes the extra grid and Papers III–V.",
+        help="quick samples Papers I and II. Full includes the extra grid and Papers III–VI.",
     )
     args = parser.parse_args()
     for name in ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"]:
@@ -60,6 +60,11 @@ def main():
         run("code/contacts")
         run("tests/site_certificates")
         run("tests/sparse_checks", "-v")
+    if args.mode in {"mesh", "full"}:
+        run("code/mesh")
+        run("tests/mesh_integer")
+        run("tests/mesh_sites")
+        run("tests/mesh_checks", "-v")
     print("\nCompleted", args.mode, "mode. Lean is a separate replay.", flush=True)
 
 

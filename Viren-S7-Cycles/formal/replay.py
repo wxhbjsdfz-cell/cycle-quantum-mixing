@@ -31,6 +31,11 @@ FILES = [
         "Rigidity",
         "Contact",
         "SmallOdd",
+        "SevenInt",
+        "SevenAngles",
+        "SevenBounds",
+        "SevenUpper",
+        "Seven",
     )
 ] + ["CycleMixing"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

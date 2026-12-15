@@ -34,6 +34,7 @@ python3 verify.py full
 | `limit` | Both interval certificates for Paper III, four diagnostic tests and a separate check on scalar margins |
 | `even` | Seven numerical diagnostics for the analytic theorem in Paper IV |
 | `sparse` | Two complete interval replays for 128 continuous first deadlines and 30 clock and weight examples, clock noise costs, the exact order-23 rank check and seven diagnostics |
+| `mesh` | Paper VI. All 128 logarithmic coefficients, 4032 ratio bounds, 18 earliest nominal grid endpoints checked two ways and nine diagnostics. Use `sparse` first for the underlying continuous certificates |
 | `full` | All preceding computations, including the full second orbit replay and all large half-step examples |
 
 The largest dense high-precision grid solve can use several GB of memory and take many minutes. A low-precision enclosure can be inconclusive. It cannot be accepted by interpreting a midpoint or rounding an uncertain weight to zero. The larger tests can be checked separately with `python3 code/grid_check.py --extra --case 1537`, for example. The [Lean replay](formal/README.md) is separate.
@@ -139,6 +140,22 @@ python3 tests/site_certificates.py 3 7 25 257
 
 The contact test proves optimality against all Borel time laws. It uses compact interval enclosures, not a time mesh. The [Lean contact lemma](formal/CycleMixing/Contact.lean) formalizes this implication under explicit hypotheses. [SmallOdd](formal/CycleMixing/SmallOdd.lean) verifies all the required facts directly on $C_3$ and $C_5$, with no external interval inputs. [Chirp](formal/CycleMixing/Chirp.lean) and [Rigidity](formal/CycleMixing/Rigidity.lean) check the angular derivative and the exact squarefree criterion for its kernel. The assembly of the branches, the density, the sensitivity formulas and the interval calculations are not formalized.
 
+### 7.1. Exact rounding and the limit for dense clocks
+
+Paper VI uses three distinct forms of verification.
+
+- [The seven-cycle theorem](formal/CycleMixing/Seven.lean) proves the direct rounding failure at step $1/21$ entirely in Lean, including existence on the two larger windows and impossibility on the two smaller ones. The theorem uses times $j/42$ as witnesses for continuous feasibility and to bound a test throughout an interval. Its claim about optimal index 41 concerns the grid $j/21$ including zero.
+- [The first calculation](code/mesh.py) encloses $C_n(0,0)$ from the root cubes of Paper V. It computes each positive interior curvature in squared time and checks adjacent Farey fractions about each of 4032 ratios. [The site calculation](tests/mesh_sites.py) uses a common continued-fraction prefix of exact rational endpoints, different response coordinates and independent derivative formulas. Both use the same input centers and Arb. Run the full Paper V checks to justify those centers, contact hypotheses and clock-noise coefficients. [The table](data/overshoot.csv) is accurate to relative error below $10^{-18}$ for all 126 positive entries. The first two are exactly zero. A denominator exclusion through $10^{14}$ cannot establish irrationality.
+- [The 18 prefixes](data/mesh.txt) are given by length, frequency, twice the shift, twice the noise size in ticks, direct index and the basis indices. Equal binary noise is used when present. The last index is the claimed optimum. The spectral inverse check verifies both the direct index and the first feasible index. An independent [integer and rational program](tests/mesh_integer.py) discards the direct index. It uses counts of walks, degree 144, $t\le10$, absolute error at most $2\cdot10^{-40}$ per site and an exact inverse of the rational approximation. Across 4158 earlier ticks its perturbation factor is below $10^{-30}$, with certified weights and separation gaps above $0.00008635$. This program requires no third-party packages.
+
+The additional [nine tests](tests/mesh_checks.py) check limiting profiles, explicit response matrices, a deliberately shortened list, the phase averages, a radial identity and filter behavior by floating point or negative testing. The two time scales in the paper require analytic arguments. For fixed length the mesh threshold and the counting laws assume regular contacts, verified on odd lengths 3 through 257. For growing length the transfer in Sections 7–9 instead uses the variational theorem and estimates in Paper III. It provides no numerical threshold in $n$. These general arguments are outside Lean.
+
+```sh
+python3 verify.py sparse
+python3 verify.py mesh
+python3 tests/mesh_integer.py
+```
+
 ## 8. Cross-checks and figures
 
 [checks.py](tests/checks.py) runs nine tests. It compares the exponential of an explicitly built adjacency matrix with the spectral modes and winding sums, checks the four- and six-site examples, checks grid conventions, rejects deliberately bad primal, dual and orbit certificates, compares orbit scores with pairwise cosines, searches short relations via direct cyclotomic remainders, expands a small Laurent polynomial by convolution, integrates the slit problem in the boundary angle, and samples the complex inequality used in the disk proof. The last two checks are diagnostics independent of the certified arithmetic. Small cyclotomic enumerations test the bounds on a sample and do not replace the descent.
@@ -151,10 +168,11 @@ python3 code/readout.py --all
 python3 code/plot_grid.py
 python3 code/plot_time.py
 python3 code/plot_sparse.py
+python3 code/plot_mesh.py
 bash paper/build.sh
 ```
 
-To generate the numerical table afresh in place, use `python3 code/readout.py --regenerate`. The plot scripts regenerate their respective figures and the integer plot script rewrites the summary CSV. The papers use the included vector figures. Tectonic 0.17.0 in deterministic mode compiled ten PDFs. The build checks for unresolved references, missing glyphs and overflowing boxes. PDF checks included rendering all pages, checking author metadata and embedded fonts, and inspecting the formulas, figures, margins and hyperlinks.
+To generate the numerical table afresh in place, use `python3 code/readout.py --regenerate`. The plot scripts regenerate their respective figures and the integer plot script rewrites the summary CSV. The papers use the included vector figures. Tectonic 0.17.0 in deterministic mode compiled twelve PDFs. The build checks for unresolved references, missing glyphs and overflowing boxes. PDF checks included rendering all pages, checking author metadata and embedded fonts, and inspecting the formulas, figures, margins and hyperlinks.
 
 ## 9. Optional search procedures
 
@@ -197,4 +215,4 @@ python3 code/contact_search.py 7 --kind equal
 
 The source code is open for inspection and the implementations have no machine-checked correctness proof. The long analytic arguments and their interfaces with the finite tables need independent expert review. The minimum support theorem of Paper I assumes algebraic times. Paper V proves a different threshold for covering a neighborhood. Its unrestricted continuous deadline table stops at 257 for odd lengths. The integer and half-step results on their own do not certify a continuous optimum. The six-site result makes this distinction explicit. The analysis assumes a single excitation, exact unitary evolution, localized input and one final measurement. It makes no assumption that a physical instrument can realize transcendental weights exactly.
 
-**中文摘要**　完整运行的原始输出见 [replay.txt](data/replay.txt)。主定理的有限部分由两套算法独立重算，其余环长由统一的解析估计和有限有理数表处理。网格实例有原始正权重和对偶严格分离两侧的区间证书。第二篇的两个奇环常数含严格的区间算术核验，图中观测方案只提供浮点示例。Lean 范围见[单独说明](formal/README.md)。第三篇证明了奇环最早时间按环长归一化后收敛。第三篇的两项区间核验与四项独立诊断可用 `python3 verify.py limit` 复现。第四篇为解析证明，`python3 verify.py even` 可重跑七项浮点诊断。第五篇的两套区间程序使用不同坐标和不同符号检验，在全部 128 个奇环上认证了连续时间最早解及误差斜率，并核验 30 个受限时钟实例。三环和五环的最早时间与唯一性还有独立的 Lean 证明。两套程序分别由平移多项式和位置振幅的导数验证了抖动系数与微小差值的符号。执行 `python3 verify.py sparse` 即可复现。尚待解决的有素数阶仅要求均匀时的最小点数、奇环有限表能否推广、极限常数的闭式与收敛速度、偶环匹配上界及半步取整式的一般证明。
+**中文摘要**　完整运行的原始输出见 [replay.txt](data/replay.txt)。主定理的有限部分由两套算法独立重算，其余环长由统一的解析估计和有限有理数表处理。网格实例有原始正权重和对偶严格分离两侧的区间证书。第二篇的两个奇环常数含严格的区间算术核验，图中观测方案只提供浮点示例。Lean 范围见[单独说明](formal/README.md)。第三篇证明了奇环最早时间按环长归一化后收敛。第三篇的两项区间核验与四项独立诊断可用 `python3 verify.py limit` 复现。第四篇为解析证明，`python3 verify.py even` 可重跑七项浮点诊断。第五篇的两套区间程序使用不同坐标和不同符号检验，在全部 128 个奇环上认证了连续时间最早解及误差斜率，并核验 30 个受限时钟实例。三环和五环的最早时间与唯一性还有独立的 Lean 证明。两套程序分别由平移多项式和位置振幅的导数验证了抖动系数与微小差值的符号。执行 `python3 verify.py sparse` 即可复现。第六篇另用 `python3 verify.py mesh` 核对 128 个对数系数、4032 个比值的分母界和 18 个时钟实例。纯有理数方法独立核验了全部 4158 个较早格点，七环取整反例另有完整 Lean 证明。一般网格定理、计数律和稠密时钟下的极限由解析论证给出。尚待解决的有素数阶仅要求均匀时的最小点数、奇环有限表能否推广、极限常数的闭式与收敛速度、偶环匹配上界及半步取整式的一般证明。

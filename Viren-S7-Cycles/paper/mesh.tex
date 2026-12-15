@@ -1,0 +1,641 @@
+\documentclass[11pt]{article}
+\newif\ifcn\cnfalse
+\input{layout}
+\renewcommand{\preprintdate}{\both{16 December 2026}{2026 年 12 月 16 日}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\rt}{\mathsf R}
+\newcommand{\mt}{\mathsf M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sfrac}[1]{\{#1\}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\meas}{\operatorname{meas}}
+\newcommand{\shorttitle}{Observation clocks on odd cycles}
+\begin{document}
+\front{When does rounding cost an extra tick? Observation clocks on odd cycles}{When does rounding cost an extra tick?\\[3pt]Observation clocks on odd cycles}
+\summary{%
+A continuous-time quantum walk can give an exactly uniform position after one observation at a random time. We study the earliest possible end of the observation window when a clock restricts the available times. On seven sites, rounding the continuous deadline up to a multiple of $1/21$ gives $40/21$, but the first feasible multiple is $41/21$. We prove this in Lean. For each fixed odd length satisfying a regularity test, we give an exact rounding rule on all sufficiently fine meshes, including shifted clocks with bounded timing noise. A second-order expansion determines the logarithmic frequency of the extra tick, with markedly different behavior under resonant refinements. The test holds for all odd lengths through 257. Independently of that test we prove a result uniform in the length. Arbitrarily slow decay of the covering radius in physical time preserves the continuous asymptotic constant. The proof uses a nonnegative radial filter to localize a signed integral while controlling its bandwidth.}
+{quantum walk, random observation, sampling, positive quadrature, Diophantine approximation}
+
+\section{A clock can miss the first deadline}\label{intro}
+A clock ticks 21 times per unit of time. On a ring of seven sites a continuous choice of times can achieve exact uniformity by time $1.90457865$, very shortly before tick 40. If one can read the system only at ticks, even an arbitrary randomization over ticks $0,\ldots,40$ fails. Tick 41 repairs the problem with a probability of only about $0.00008636$ at that last time. The obstruction is the loss of freedom to choose the \emph{earlier} observation times. We quantify that effect and ask how the answer changes as the ring grows.
+
+\subsection{The experiment}
+Let $n=2h+1\ge3$. The Hamiltonian on the cycle $C_n$ is $J_0 A$ with $A$ the adjacency matrix, hopping energy $J_0\ne0$ and no site potential. Write $t=|J_0|t_{\rm lab}/\hbar$. A time, a mesh step and the reciprocal of a clock rate below are in these same dimensionless units. The initial state is a vertex. A classical law chooses a nonnegative observation time independently of the state. There is one final position measurement per copy, with no intermediate intervention. The displacement probabilities are
+\[
+ p_j(t)=|(\exp(\ii tA))_{j0}|^2,\qquad j\in\Z/n\Z .
+\]
+Changing the sign of the exponent conjugates the amplitudes. Unitarity conserves total probability, and translation invariance gives the same displacement experiment at every initial site.
+
+Set $\lambda_\ell=2\cos(2\pi\ell/n)$, $s_j=\sin(\pi j/n)$. Define the real even curve $S$ by
+\begin{equation}\label{S}
+ S_j(t)=\frac1n\sum_{\ell\bmod n}\cos((\lambda_{\ell+j}-\lambda_\ell)t)
+       =\frac1n\sum_{\ell\bmod n}\cos(4t s_j\sin(2\pi\ell/n)),
+ \qquad 1\le j\le h .
+\end{equation}
+Indeed the angles in the differences have numerators $2\ell+j$ in units of $\pi/n$. Since $n$ is odd the residues modulo $n$ range over all residues, and signs inside the outer cosine do not matter. Fourier diagonalization and grouping pairs of frequencies by their difference give
+\[
+ p_\ell(t)=\frac1n\left(1+2\sum_{j=1}^h S_j(t)\cos(2\pi j\ell/n)\right).
+\]
+Thus exact uniform average mixing is equivalent to $\E S(t)=0$. We average probabilities. For a compact set of allowed times the possible means form the convex hull of its curve. Let $T_n$ be the least $T$ with $0\in\conv S([0,T])$. Existence follows from \cite{Main} and compactness, for at most $h+1$ points suffice by Carathéodory's theorem. On a discrete clock the first deadline is the earliest feasible last tick.
+
+\subsection{Context and results}
+Baptista, Coutinho and Marques \cite{BCM} study mixing matrices averaged at random times. Viren \cite[Section 7]{V} asks for further graph families. Paper I \cite{Main} addresses the family of cycles. It also gives results for algebraic clocks and some finite grids. Paper III \cite{Limit} proves convergence of $4T_n/n$ along odd lengths to a number $\gamma$ in $(1.249792,1.249799]$. Paper V \cite{Sparse} certifies the first continuous law up to 257 and treats continuous choices with timing noise. Our question here concerns the change in the \emph{first} deadline under discrete restrictions.
+
+Section~\ref{seven} gives a small counterexample with a proof independent of the earlier deadline tables. Section~\ref{round} constructs a threshold by allowing just the final time to move continuously and splitting earlier times between adjacent knots. The first feasible tick is exactly the upward rounding of this threshold. The result needs a regular supporting test at fixed $n$. It allows arbitrarily unequal mesh spacings. In Sections~\ref{freq} and~\ref{metric} we count the failures of rounding $T_n$ directly, both for real clock rates and for almost every base step under integer refinement. In Section~\ref{finite} we give finite certificates and a warning about truncating the expansion.
+
+Sections~\ref{dense}--\ref{sampling} take a different limit. Without any assumption on the shape of the first law, a covering radius tending to zero suffices to recover $\gamma$, even with known random readout kernels. For small fixed covering radius $d$ the excess in the scaled upper bound is $O(d^2)$. Dimension and conditioning both vary with $n$, so a fixed-length implicit function argument alone would give no such statement.
+
+\section{A seven-site counterexample}\label{seven}
+\begin{theorem}\label{counter}
+One has $39/21<T_7\le40/21$. For the allowed times $j/21$, $j\in\Z_{\ge0}$, the first feasible index is 41. The two upper bounds have four-point witnesses. The exclusions apply to all probability measures on the indicated sets.
+\end{theorem}
+\begin{proof}
+Write $\beta=7S$ and $\beta_j=\beta(j/42)$ in this section only, with the subscript now indexing time. We give rational inequalities with enough slack to verify the argument directly. Let $D=10^{15}$. For the pairs $01,02,03,12,13,23$ of distinct eigenvalue classes, in that order, use the numerators
+\[
+\begin{array}{rrr}
+999839278761975&998305968944070&995905651156632\\
+999188619763605&997366265481744&999478172828939 .
+\end{array}
+\]
+For pair $ab$ its numerator $p$ satisfies
+\[
+ \left|p/D-\cos((\lambda_a-\lambda_b)/42)\right|\le10^{-14}.
+\]
+To check this let $X=\lambda_1$. The vanishing sum of seventh roots of unity and double and triple angle identities give
+$X^3+X^2-2X-1=0$, $X>1$, $\lambda_2=X^2-2$, $\lambda_3=-1-X-\lambda_2$.
+The cubic increases on $[1,\infty)$ and has opposite signs at $1.2469796037174670$ and $1.2469796037174671$. Substitution of the left endpoint, with $\lambda_0=2$, changes each argument by less than $10^{-15}$. The cosine polynomial through degree eight has error at most $10^{-16}$ for arguments of modulus at most $1/10$. Substitution gives the displayed bounds by rational arithmetic.
+
+For each $p$ form $v_0=1,v_1=p,v_{j+2}=2p v_{j+1}-D^2v_j$. Then $v_j/D^j=\cos(j\arccos(p/D))$. Since
+$|\cos(jx)-\cos(jy)|\le j^2|\cos x-\cos y|$
+by the difference identity and $|\sin(jx)|\le j|\sin x|$, the error at $0\le j\le82$ is below $10^{-10}$. Form $u_j$ from three components, each equal to one plus twice the sum of these approximations over its respective list
+\[
+ (01,12,23),\qquad(02,13,23),\qquad(03,13,12).
+\]
+These are the pair differences in \eqref{S}. Hence $\norm{\beta_j-u_j}_\infty\le10^{-9}$.
+
+Here are all the finite sign checks. Write $[i,j,k]=\det(u_i,u_j,u_k)$.
+For both $(a,b,c,d)=(37,38,79,80)$ and $(36,38,80,82)$ the four quantities
+\[
+ [b,c,d],\quad[c,a,d],\quad[a,b,d],\quad[b,a,c]
+\]
+exceed $10^{-4}$. The other tests are
+\begin{align}
+ (52,-90,100)\cdot u_j&\ge25 &&(0\le j\le78),\label{timecheck}\\
+ (467792,-827077,10^6)\cdot u_{2j}&\ge38 &&(0\le j\le40).\label{gridcheck}
+\end{align}
+These integer comparisons after clearing $D^j$ in each column are proved by kernel reduction in \texttt{SevenInt.lean}. For the true columns each determinant changes by at most $6(49+56+64)10^{-9}$ by telescoping its six products. The positive signed minors of the true matrix give a null vector by cofactor expansion. Dividing by its sum gives probabilities. This proves both upper bounds.
+
+The left side of \eqref{gridcheck} with $\beta_{2j}$ is at least 37. Thus no mean can vanish using those ticks. For the continuous lower bound put $P(t)=(52,-90,100)\cdot\beta(t)$. Equation \eqref{timecheck} gives $P(j/42)\ge24$. At any $0\le t\le78/42$, take a bracketing grid point $s$ with $(s-t)P'(t)\le0$, taking $s=t$ at a knot. Each component of $\beta(s)$ differs from its linear approximation at $t$ by at most $7(4/42)^2<1/15$, because every frequency difference has modulus at most four. Therefore $24\le P(s)\le P(t)+17$. Integration excludes any exact law on this interval.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.95\linewidth]{../figures/rounding.pdf}
+\caption{The test $L(t)=(467792,-827077,10^6)\cdot\beta(t)$ and a feasible law at ticks $18,19,40,41$. The last probability is shown on a logarithmic scale. The near-zeros at earlier ticks are strictly positive by \eqref{gridcheck} and its error bound. The curve between ticks is illustrative.}\label{roundpic}
+\end{figure}
+
+The Lean theorem \texttt{CycleMixing.Seven.rounding} derives the four assertions from the actual matrix exponential and Borel integrals. It does not use the high precision $T_7$ in \cite{Sparse}. On the grid with step $1/21$ the four probabilities in Figure~\ref{roundpic} are approximately $0.03890540$, $0.38140218$, $0.57960607$, $0.00008636$. Exact weights are given by the true minors. On this grid every time is algebraic, so the support lower bound in \cite{Main} gives four as well.
+
+\section{What to round on a fine mesh}\label{round}
+\subsection{Regularity at the continuous optimum}
+Fix the length. Set $k=\lfloor h/2\rfloor+1$ and $\ell=h+1-k$. Suppose there are times $0\le t_1<\cdots<t_k=T$, with $t_1=0$ precisely if $k=\ell+1$, and strictly positive weights $w_i$ of sum one. In local coordinates $x$ list the $\ell$ positive times, then the first $k-1$ weights. The last weight is determined by normalization. At this point $x_*$ assume
+\begin{equation}\label{reg}
+ F(x)=\sum_i w_i S(t_i),\qquad F(x_*)=0,\qquad
+ \cJ=F'(x_*)\ \text{invertible}.
+\end{equation}
+Use the terminal coordinate vector $e_\ell$ and put
+\[
+ c=-w_k\cJ^{-\mathsf T}e_\ell,\qquad H(t)=c^{\mathsf T}S(t),
+ \qquad \cI=\{i:0<t_i<T\}.
+\]
+Assume also
+\begin{equation}\label{contact}
+ H>0\ \text{on } [0,T]\setminus\{t_1,\ldots,t_k\},\qquad
+ H''(t_i)>0\quad(i<k).
+\end{equation}
+The weight columns and the mean give $H(t_i)=0$ at all nodes. The time columns give $H'(t_i)=0$ for $i\in\cI$ and $H'(T)=-1$. Evenness gives $H'(0)=0$. Integration of $H$ forces every feasible law by $T$ to use only these nodes. The weight columns are independent, so the weights are unique. In particular $T=T_n$. Patel \cite{Patel} used a transposed system for a supporting test on the eight-site path. Conditions \eqref{reg}--\eqref{contact} are those of \cite[Section 7]{Sparse} in the time variable, without an extremal-class assumption. That paper verifies them for every odd $3\le n\le257$.
+
+Write
+\begin{equation}\label{charges}
+ A_i=\frac{w_i H''(t_i)}{2w_k},\qquad
+ \zeta=\ind_{\{t_1=0\}} A_1,\qquad
+ \kappa=\sum_{i=1}^k A_i .
+\end{equation}
+All interior coefficients are positive. The last coefficient need not have this sign by assumption. The sum $\kappa$ and the origin term $\zeta$ also occur in the continuous noise expansion in \cite[Section 9]{Sparse}.
+
+\subsection{The threshold}
+A mesh $\cD$ has first knot $b\ge0$ and strictly increasing knots, locally finite, extending at least to $T+\rho$ for fixed $\rho>0$. Assume $b\le d$ and all successive gaps up to and including the first knot at or above $T+\rho$ are at most $d$. The largest allowed gap $d$ tends to zero. Optionally the actual observation at a chosen knot $s$ is at $s+\sigma X$, where the law of $X$ is fixed, independent, centered, with variance $v$ and essential lower and upper endpoints $-1,1$. Impose $0\le\sigma\le b$ and put $S_\sigma(s)=\E S(s+\sigma X)$. Setting $\sigma=0$ suppresses noise. We minimize the last \emph{nominal} knot. The actual upper endpoint is that knot plus $\sigma$.
+
+Write $I_{\cD}S_\sigma$ for piecewise linear interpolation. At $x$ near $x_*$ modify the mean in \eqref{reg} as follows. At an original zero use $S_\sigma(b)$. For the variables indexed by $\cI$ use $I_{\cD}S_\sigma$. At the terminal variable use $S_\sigma$ itself. Denote this modified map by $F_{\cD}$. For each $i\in\cI$ define
+\[
+ \phi_i=(t_i-l_i)(r_i-t_i),
+\]
+where $l_i,r_i$ bracket the \emph{original} $t_i$ consecutively, with $\phi_i=0$ at a knot. Set
+$P=\ind_{\{t_1=0\}}b^2+v\sigma^2+\sum_{i\in\cI}\phi_i$.
+
+\begin{theorem}\label{roundthm}
+Assume \eqref{reg}--\eqref{contact}. For sufficiently small $d$ the system $F_{\cD}=0$ has a unique solution in a fixed neighborhood of $x_*$. Let $\tau$ be its terminal time. The first feasible nominal knot is exactly $\min(\cD\cap[\tau,\infty))$, including equality at a knot. A realizing law uses at most $h+1$ knots. Uniformly over these meshes,
+\begin{equation}\label{cost}
+ \tau=T+\zeta b^2+\kappa v\sigma^2+\sum_{i\in\cI} A_i\phi_i+O(dP).
+\end{equation}
+For $\sigma=0$ one has $\tau\ge T$ with equality precisely when all original nonterminal nodes belong to $\cD$.
+\end{theorem}
+
+Discretization rates in semi-infinite programming are studied in \cite{Still}. Two neighboring grid points also occur in the recovery of sparse measures \cite{DP}. Here the right endpoint itself is optimized. Formula \eqref{cost} concerns a continuous threshold, and the exact first tick requires a separate argument even if the threshold lies arbitrarily close to a knot.
+
+\begin{proof}
+\emph{Existence and expansion.}
+On compact intervals $S_\sigma=S+\tfrac12 v\sigma^2 S''+O(v\sigma^3)$ with the same estimate after a fixed number of derivatives, since $\E|X|^3\le v$. The error of linear interpolation at a point $s$ of a cell $[l,r]$ is
+\[
+ I_{\cD}S_\sigma(s)-S_\sigma(s)
+ =\tfrac12 S_\sigma''(s)(s-l)(r-s)+O(d(s-l)(r-s)).
+\]
+This follows by averaging the two Taylor expansions with the linear weights. The slope differs from the derivative by $O(d)$, including either one-sided slope. At an original zero the contribution of moving to $b$ has no linear term by evenness and centering.
+
+In a fixed small ball about $x_*$, $F_{\cD}-F$ has supremum norm $O(d^2)$ and Lipschitz constant $O(d)$. The same bounds hold if the terminal response is replaced by
+\begin{equation}\label{hom}
+ (1-u)S_\sigma+u I_{\cD}S_\sigma,\qquad 0\le u\le1 .
+\end{equation}
+For each modified map $F_u$, $x\mapsto x-\cJ^{-1}F_u(x)$ has Lipschitz constant at most $1/2$ on the ball after shrinking the ball and then $d$. Its value at $x_*$ differs from $x_*$ by $O(d^2)$, so it maps the ball into itself. The fixed point is unique there, continuous in $u$, and has strictly positive weights and separated nodes.
+
+At $u=0$ the residual at $x_*$ is $O(P)$, giving displacement $O(P)$ by contraction. Thus the displacement equals $-\cJ^{-1}F_{\cD}(x_*)+O(dP)$ by the Lipschitz bound and Taylor expansion of $F$, since $P=O(d^2)$. Its terminal component is $c^{\mathsf T}F_{\cD}(x_*)/w_k+O(dP)$. The two preceding expansions give \eqref{cost}. With no noise the leading contributions control $P$ from below by a positive multiple whenever $P>0$. For $P=0$ the original solution is unchanged. This includes the single-node case.
+
+\emph{Feasibility after rounding.}
+The terminal time on the branch \eqref{hom} cannot cross a knot. If it is a knot at any value of $u$, the same solution solves all these systems, by equality of the two responses there and uniqueness. Otherwise it stays inside the original open cell. At $u=1$ replace every interpolated value by the two endpoint values with their linear weights. This gives an exact law ending at the upward rounding of $\tau$. Its support has size at most $2\ell+(k-\ell)=h+1$.
+
+\emph{Exclusion before rounding.}
+At the $u=0$ solution choose a bracketing cell for each positive interior variable, either cell in a tie. Use its slope for that derivative and the smooth derivative at $\tau$. The resulting matrix $\cJ_{\cD}$ is $\cJ+O(d)$ and invertible. With the new final weight $w_k^*$ define
+$c_{\cD}=-w_k^*\cJ_{\cD}^{-\mathsf T}e_\ell=c+O(d)$.
+The test $H_{\cD}=c_{\cD}^{\mathsf T}S_\sigma$ vanishes at $\tau$, at $b$ if zero was used, and at \emph{both} ends of each chosen interior cell. Indeed the weight columns and the zero mean force zero interpolated values, and the slope columns give equal endpoint values. Also $H_{\cD}'(\tau)=-1$.
+
+Near each interior node strict convexity persists. The test is positive outside the chosen pair in that neighborhood, and no other knot lies between them. Near $\tau$ the test strictly decreases. If zero was used, strict convexity persists nearby and
+\[
+ H_{\cD}'(b)=bH''(0)+O(bd+b^2)
+\]
+by $\sigma\le b$ and centering. At $b=0$ the derivative is exactly zero. In both cases the test is positive immediately to the right. Elsewhere up to $\tau$, compact gaps retain strict positivity. Hence any earlier successful law could use only the indicated nonterminal zeros.
+
+Those zeros together with the terminal point give affinely independent response columns. In fact, subtract the terminal column and on each pair pass to the interpolated difference and the chord slope. The two-by-two change is invertible even at a cell endpoint. The resulting $h-1$ difference or slope columns are a subset of the columns of $\cJ_{\cD}$ up to positive factors. The represented zero mean has strictly positive terminal weight, which affine independence makes necessary. This excludes every earlier prefix and proves the theorem.
+\end{proof}
+
+\section{Counting the extra tick}\label{freq}
+Fix $n$ as in Theorem~\ref{roundthm}. Consider the nominal times $(j+a)/q$, $j=0,1,\ldots$, with $a\ge\chi\ge0$ fixed, $\sigma=\chi/q$ and $q$ large. Write $\mt(q)$ for the first feasible last index and $\rt(q)=\lceil qT-a\rceil$ for direct rounding. Whenever $\chi>0$ we assume $\kappa>0$, as certified in \cite{Sparse} for the 128 lengths. The frequency $q$ can be any positive real. Define
+\begin{equation}\label{profile}
+ B(x)=\sfrac{x}(1-\sfrac{x}),\qquad
+ D_0=\zeta a^2+\kappa v\chi^2,\qquad
+ A(q)=D_0+\sum_{i\in\cI} A_i B(qt_i-a),
+\end{equation}
+where braces mean fractional part. The function $B$ is periodic, nonnegative and 1-Lipschitz. Theorem~\ref{roundthm}, with $d=\max(1,a)/q$, gives
+\begin{equation}\label{ceils}
+ \mt(q)=\lceil q\tau(q)-a\rceil,\qquad
+ q\tau(q)=qT+A(q)/q+O(q^{-2}),\qquad
+ \mt(q)-\rt(q)\in\{0,1\}.
+\end{equation}
+Indeed $\tau\ge T$ in the noiseless case, and $D_0>0$ if there is noise. The error estimate is for the argument of the ceiling. Directly dropping the remainder within a ceiling is unsafe.
+
+For $i\in\cI$ let $\alpha_i=t_i/T$. Define
+\begin{equation}\label{mean}
+ b_i=
+ \begin{cases}
+  1/6,&\alpha_i\notin\Q,\\
+  (1-r^{-2})/6+r^{-2}B(r(\alpha_i-1)a),
+    &\alpha_i=p/r,\ \gcd(p,r)=1,
+ \end{cases}
+ \quad
+ C_n(a,\chi)=D_0+\sum_{i\in\cI} A_i b_i .
+\end{equation}
+Dependence on the fixed variance is implicit. In the noiseless unshifted case,
+\begin{equation}\label{basic}
+ \frac18\sum_{i\in\cI} A_i\le C_n(0,0)\le\frac16\sum_{i\in\cI} A_i
+\end{equation}
+because every rational denominator is at least two. No rational independence hypothesis enters these bounds.
+
+\begin{theorem}\label{log}
+For any sufficiently large $q_0$ the set
+$\cE=\{q\ge q_0:\mt(q)=\rt(q)+1\}$ satisfies
+\begin{align}
+ \meas(\cE\cap[q_0,Q])&=C_n(a,\chi)\log Q+o(\log Q), \label{whole}\\
+ \lim_{Q\to\infty}\meas(\cE\cap[Q,\lambda Q])&=C_n(a,\chi)\log\lambda
+ \qquad(\lambda>1).\label{ann}
+\end{align}
+Here measure is ordinary length in the frequency variable.
+\end{theorem}
+
+\begin{proof}
+Feasibility up to a given index is closed for $q>0$ by continuity of finitely many responses and compactness of the weight simplex, so the sets are measurable. Write
+\[
+ q_m=(m+a)/T,\qquad A_m=A(q_m).
+\]
+On the interval $q_{m-1}<q\le q_m$, $\rt(q)=m$. By \eqref{ceils} an extra tick is possible only at $q=q_m-u$ with $0\le u=O(1/m)$. There,
+\[
+ q\tau(q)-a-m=-Tu+A_m/q_m+O(m^{-2})
+\]
+by the Lipschitz bound. Thus the extra-tick set in that interval differs from $0\le u<A_m/(m+a)$ only within $O(m^{-2})$ of the right endpoint in $u$. This assertion covers $A_m=0$ as well. No monotonicity of the threshold is required.
+
+The Cesàro mean of $A_m$ is $C_n(a,\chi)$. For an irrational $\alpha_i$ the nonconstant exponential averages of $m\alpha_i+(\alpha_i-1)a$ vanish by the geometric sum, and trigonometric approximation gives the integral of $B$, namely $1/6$. For a rational $\alpha_i$ sum one complete period using
+\[
+ \frac1r\sum_{j=0}^{r-1}B(x+j/r)=\frac{1-r^{-2}}6+\frac{B(rx)}{r^2}.
+\]
+This follows by shifting $x$ into $[0,1/r)$ and summing the quadratic. Only separate one-dimensional means occur. Summing $A_m/(m+a)$ by parts proves \eqref{whole}. On the range $QT-a\le m\le\lambda QT-a$ the partial sums of $A_m-C_n$ are $o(Q)$, so the weighted error is $o(1)$. The endpoint cells and summed $O(m^{-2})$ errors are $O(Q^{-1})$ there. This proves \eqref{ann}.
+\end{proof}
+
+\subsection{Natural density for every base step}\label{resonance}
+Take a fixed step $s>0$ and refine it to $s/j$, so $q_j'=j/s$ for $j\ge1$. Write $N_s(J)=\#\{1\le j\le J:q_j'\in\cE\}$. For small $j$ the cutoff $q_0$ changes at most a constant. We can classify the density for every $s$ and every real shift $a$.
+
+\begin{prop}\label{density}
+If $T/s$ is irrational then $N_s(J)/J\to0$. If $T/s=u/r$ in lowest terms, the extra ticks are eventually periodic. They occur only when $ju/r-a$ is integral. If $ra\notin\Z$ there are none eventually. Otherwise this gives one class modulo $r$. On that class all sufficiently large indices have an extra tick, except precisely when
+\[
+ \chi=0,\qquad (t_1\ne0\ \text{or}\ a=0),\qquad
+ ju\alpha_i/r-a\in\Z\quad\text{for every }i\in\cI .
+\]
+If an interior ratio is irrational the last condition never holds on that class. With all ratios rational it is a finite system of congruences.
+\end{prop}
+\begin{proof}
+By \eqref{ceils} the distance up to the next integer from $jT/s-a$ is $O(1/j)$ whenever an extra tick is needed, taking distance zero at an integer. For an irrational rotation, equidistribution bounds the upper density by the length of an arbitrarily short terminal interval on the circle. In the rational case the distances belong to a finite set. Only zero survives. There, equality $\tau=T$ is necessary and sufficient for no extra tick. Positive noise makes the threshold strictly larger. In the noiseless case apply the equality test of Theorem~\ref{roundthm}, noting that a positive interior time eventually has nonnegative candidate index and that $ra\in\Z$ makes $a$ rational.
+\end{proof}
+
+In particular let $a=\chi=0$. If all $\alpha_i$ are rational, write $P_*$ for the least common multiple of their reduced denominators (one for an empty list), and otherwise put $P_*=\infty$. For $T/s=u/r$ the density is
+\begin{equation}\label{densityformula}
+ \frac1r\left(1-\frac{\gcd(P_*,u)}{P_*}\right),
+\end{equation}
+where the fraction inside parentheses is zero for $P_*=\infty$. Indeed, at $j=rm$ all nodes are available precisely when $P_*\mid mu$ in the finite case. For $s=T$ and the certified lengths $7\le n\le257$ this density exceeds $1-10^{-14}$ by Section~\ref{finite}. Thus refining a clock aligned with the continuous deadline can produce a persistent one-tick loss. Its \emph{time} cost still tends to zero.
+
+\section{Integer refinements for almost every base step}\label{metric}
+The density for irrational $T/s$ does not specify a count. We obtain one with no Diophantine condition on the interior times. In this section the shift $a$ is rational, including zero.
+
+\begin{theorem}\label{metrth}
+Under the assumptions of Section~\ref{freq}, for each fixed rational $a\ge\chi$ and almost every $s>0$, for every $\eps>0$,
+\begin{equation}\label{metricres}
+ N_s(J)=s\sum_{1\le m\le JT/s}\frac{A_m}{m+a}
+     +O_{s,\eps}\!\left(\sqrt{\log J}\,(\log\log J)^{3+\eps}\right)
+     =s C_n(a,\chi)\log J+o(\log J).
+\end{equation}
+The constants may also depend on the fixed experiment. The first estimate retains the deterministic sum. We give no rate for its replacement by the logarithmic equivalent.
+\end{theorem}
+
+We include the needed version of a metric counting argument. The gcd cutoff and second-moment method follow Schmidt \cite[Sections 1--4]{Sch}. His Theorem 1 uses monotonicity. Theorem 2 there allows nonmonotone widths, but its general error with a divisor weight can exceed our main term. We exploit the envelope $O(1/p)$ and keep uniformity in a second parameter, since the width multiplier will depend on the point under test. Numerators here need not be coprime to denominators. For counting reduced fractions see \cite{KMY}. We make no priority claim for the metric method.
+
+\begin{lemma}\label{arith}
+Let $0\le f_p\le M$ be any fixed sequence. For almost every $x\in\R$, uniformly for $0\le z\le R$ with fixed $R>0$,
+\[
+ \sum_{p\le N}\ind_{\{0\le\sfrac{px}<z f_p/p\}}
+ =z\sum_{p\le N} f_p/p+
+ O_{x,\eps,R,M}\!\left(\sqrt{\log N}\,(\log\log N)^{3+\eps}\right)
+\]
+for every $\eps>0$, with $p$ a positive integer. The exceptional set may depend on the sequence.
+\end{lemma}
+
+\begin{proof}
+Work with uniform $x$ on the unit circle, omitting finitely many $p\le 2RM+2$. For an increment $z_1\le z<z_2$ of the parameter let $w=z_2-z_1$. The event $E_p$ added in passing from $z_1$ to $z_2$ consists of the intervals
+\[
+ [a'/p+z_1f_p/p^2,\ a'/p+z_2f_p/p^2),\quad 0\le a'<p,
+ \qquad \mu_p=|E_p|=w f_p/p.
+\]
+For an integer $K\ge1$ keep only numerators with $\gcd(a',p)\le K$, obtaining $E'_p$. Up to $p<\exp U$ ($U\ge2$) the total discarded measure is at most
+\begin{equation}\label{discard}
+ \sum_p(\mu_p-|E'_p|)
+ \le wM\sum_{d>K}\frac1{d^2}\sum_{k<\exp(U)/d}\frac1k
+ \ll_M w U/K.
+\end{equation}
+Indeed multiples of $d\mid p$ constitute $1/d$ of the numerators.
+
+For $p<q$ put $g=\gcd(p,q)$. Differences of the unshifted fractions, modulo one, run over the lattice of spacing $g/(pq)$ with multiplicity $g$ by the homomorphism on the product of the two cyclic groups. The overlap of two translated intervals as a function of their relative translation on the circle has integral equal to the product of their lengths and variation at most twice the shorter length. This follows either by convolution or by the rising and falling sides of its trapezoid. The shifted lattice sum differs from its integral times the number of points by at most the variation, by integration on each cell. Hence
+\[
+ |E_p\cap E_q|\le\mu_p\mu_q+2Mw g/q^2 .
+\]
+Take $C=2RM+2$. If $g>Cq/p$, distinct base fractions cannot overlap after the shifts, since their spacing exceeds $2RM/p^2$. For coincident fractions to survive the cutoff requires $q/g\le K$, because a shared reduced denominator divides $g$. Consequently an upper bound on
+$\int(\ind_{E'_p}-\mu_p)(\ind_{E'_q}-\mu_q)$
+is the sum of
+\[
+ 2Mw\,gq^{-2}\ind_{\{g\le Cq/p\ \text{or}\ q/g\le K\}},
+ \qquad
+ \mu_p(\mu_q-|E'_q|)+\mu_q(\mu_p-|E'_p|).
+\]
+If neither condition holds the truncated intersection is empty. The diagonal term is at most $\mu_p$.
+
+For fixed $q$, among $p$ with $g\le Cq/p$ the sum of $g$ is bounded by $\sum_{g\mid q}g(Cq/g^2)$. Summing after division by $q^2$ costs $O_C(U)$ by writing $q=gk$. For $q/g\le K$ write $q=g l,p=g m$, $m<l\le K$. Summing $1/(gl^2)$ costs $O(U\log(2K))$. Thus the sum of the nonnegative diagonal and pairwise majorants, over all denominators up to $\exp U$, is
+\begin{equation}\label{major}
+ \ll_{R,M} wU\log(2K)+w^2 U^2/K .
+\end{equation}
+In particular this also bounds the \emph{sum} of the second moments of the truncated discrepancies on disjoint denominator blocks, centered at the original means.
+
+Take $U=2^k$ and $K=U^2$. Divide the ranges $[0,U)$ of $\log p$ and $[0,R]$ of $z$ each into $U$ equal bins. At any fixed pair of dyadic scales, partition the bins along both axes into aligned blocks of the chosen sizes. For each resulting rectangle use the centered discrepancy of the corresponding parameter increment over that denominator block. Summed over these rectangles the second moments are $O_{R,M}(U\log U)$ by \eqref{major}, since the parameter widths sum to $R$. All $(k+1)^2$ scale pairs together cost $O(U(\log U)^3)$. Every pair of prefixes ending at bin boundaries is a union of at most $(k+1)^2$ such rectangles. By Cauchy--Schwarz, the expectation of the maximum squared prefix discrepancy is therefore $O(U(\log U)^5)$.
+
+Chebyshev's inequality at $\sqrt U(\log U)^{3+\eps}$ gives summable probabilities in $k$. By \eqref{discard} with $w=R$ the probability of even one discarded hit is $O(1/U)$, also summable. Borel--Cantelli yields the claim on bin boundaries. Both counts and expected sums are monotone in the two endpoints. Moving by one bin changes the expected sum by $O_{R,M}(1)$, by the harmonic sum on a unit log interval or by a multiplier increment $R/U$. This sandwiches arbitrary prefixes between boundary estimates. Taking $U$ comparable to $\log N$ and intersecting over a sequence $\eps\downarrow0$ finishes the proof. Periodicity extends it to the real line.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{metrth}]
+Write $a=b_0/H_0$ with integers $b_0\ge0,H_0\ge1$. For $m\ge1$ put
+\[
+ p=H_0m+b_0,\quad x=s/(H_0T),\quad z=s H_0,\quad f_p=A_m ,
+\]
+and put $f_p=0$ off this progression. The window for the extra tick from Theorem~\ref{log} is, after multiplication by $s$,
+\[
+ 0\le px-j<\frac{s A_m}{m+a}=\frac{z f_p}{p}
+\]
+up to a possible discrepancy within $O_s(m^{-2})$ of the upper boundary. On each compact positive range of $s$ the constants are uniform. In $x$ the upper boundary test is
+\[
+ \big|x(p-H_0^2T A_m/p)-j\big|\le O(m^{-2}).
+\]
+Its slope is comparable to $p$ for large $m$ and there are $O(p)$ relevant integers $j$, so the exceptional measure is $O(m^{-2})$. Almost every $s$ incurs only finitely many such discrepancies. Each large $m$ admits at most one $j$ in its window and the frequency cells are disjoint. Replacing $j\le J$ by $m\le JT/s$ changes only $O_s(1)$ terms near the endpoints. Apply Lemma~\ref{arith}, uniform in $z$ on the compact range, and exhaust the positive half-line. Partial summation as in Theorem~\ref{log} gives the last equality.
+\end{proof}
+
+For any single prescribed base step, including $s=1$, the almost-everywhere theorem gives no guarantee. Equation \eqref{densityformula} illustrates why this qualification matters.
+
+\section{Certificates and tests}\label{finite}
+\begin{theorem}\label{cert}
+For each odd $3\le n\le257$ no strict interior ratio $\alpha_i$ is rational of reduced denominator at most $10^{14}$. The values of $C_n(0,0)$ in \texttt{data/overshoot.csv} are exact zeros at 3 and 5 and otherwise have relative error below $10^{-18}$. In particular $C_7(0,0)=0.16436941710297669\ldots$ to the displayed precision. Table~\ref{tab} gives the exact first nominal indices for the listed clocks with $X=\pm1$ equiprobable.
+\end{theorem}
+
+\begin{table}[htbp]\centering
+\begin{tabular}{rrrrrr@{\hspace{17pt}}rrrrrr}
+\toprule
+$n$&$q$&$2a$&$2\chi$&$\rt$&$\mt$&
+$n$&$q$&$2a$&$2\chi$&$\rt$&$\mt$\\
+\midrule
+3&21&0&0&15&15 &31&30&0&0&281&282\\
+5&21&0&0&27&27 &3&10&2&0&6&6\\
+7&21&0&0&40&41 &3&10&2&2&6&7\\
+7&262&0&0&499&500 &5&113&2&0&141&142\\
+11&43&0&0&135&136 &5&113&2&2&141&142\\
+11&552&0&0&1733&1734 &7&21&1&0&40&40\\
+13&8&0&0&30&30 &7&21&1&1&40&40\\
+21&83&0&0&518&519 &7&42&2&0&79&79\\
+25&45&0&0&337&338 &7&42&2&2&79&80\\
+\bottomrule
+\end{tabular}
+\caption{Selected clocks. $\rt$ is direct rounding of the continuous noiseless deadline with the offset removed. $\mt$ is the first feasible nominal index, starting with index zero. The comparison uses the same $T_n$ with or without noise.}\label{tab}
+\end{table}
+
+\subsection{Ratios and curvature}
+The following is a computer-assisted proof. It uses the enclosures and supporting tests of \cite[Sections 7--9]{Sparse}. Each first root has a dyadic cube with coordinates of denominator $2^{4n+144}$ at its center and radius $2^{-4n-96}$. The reference checks verify a contraction, full rank, positivity and contact signs. Two methods test the 4032 ratios. In \texttt{code/mesh.py} accelerated mediants at the midpoint supply candidates $a'/b'<c'/d'$ with $b'c'-a'd'=1$ and $b'+d'>10^{14}$. The full ball is verified to lie strictly between them. Any reduced fraction inside has denominator at least $b'+d'$ by the two integer cross differences. In \texttt{tests/mesh\_sites.py} apply the continued fraction algorithm to both extremes of the ratio interval using exact integer fractions. The endpoints have a common prefix with denominator exceeding $10^{14}$ and the divisions are strict at each step. Every intermediate ratio has that prefix, so any reduced denominator must also exceed the bound. This does not establish irrationality.
+
+With $G(z)=H(\sqrt z)$, $z_i=t_i^2$, use $H''(t_i)/2=G'(z_i)+2z_i G''(z_i)$. The first check computes these terms from the degree $\lfloor5n/2\rfloor+48$ polynomial of Paper V, enlarging by $(1+2z_i)E$ for its common derivative error $E$. The second uses site probabilities, with the second derivative obtained from two neighbor steps at interior nodes and by spectral multiplication at the terminal node. Both checks use Arb \cite{Arb} and the same root centers. For $n\ge7$ the positive sum $L=\sum_{i\in\cI}A_i/6$ satisfies
+\[
+ L(1-(10^{14}+1)^{-2})\le C_n(0,0)\le L
+\]
+by \eqref{mean}. Both programs check the stated rounding against this enclosure. For $n=3,5$ there are no strict interior nodes.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.97\linewidth]{../figures/overshoot.pdf}
+\caption{Left, $C_7$ with $a=\chi=0$ and $q=(m+x)/t_1$. Floating point solutions for the chord through indices $m,m+1$ approach $A_1x(1-x)$ after rescaling. Right, certified values of the logarithmic coefficient, grouped by $n\bmod4$. The plot asserts no limit in $n$.}\label{profilepic}
+\end{figure}
+
+\subsection{First feasible prefixes}
+Each line of \texttt{data/mesh.txt} gives $n,q,2a,2\chi,\rt$ followed by $h+1$ distinct indices ending at $\mt$. The first program checks $\rt$ against the time enclosure and forms a square matrix $V$ with columns $(S_\sigma((j+a)/q),1)$ on these indices. With 320-bit precision it proves that $V$ is invertible and every coordinate of $V^{-1}e_{h+1}$ exceeds $10^{-5}$. The last row of $V^{-1}$ evaluates to zero at selected earlier columns by identity and strictly negatively at all other earlier columns by interval bounds. At the target $e_{h+1}$ its value is positive, excluding every shorter prefix.
+
+An independent proof of $\mt$ in \texttt{tests/mesh\_integer.py} uses only integers and fractions. At each actual time $t\le10$, expand the amplitude to degree 144. The coefficients of $A^l e_0$ count neighbor walks and are at most $2^l$. The error is bounded by
+\[
+ E_*=\frac{20^{145}}{145!}\,(1-20/146)^{-1},\qquad
+ 2E_*+E_*^2<10^{-40}.
+\]
+After squaring and rounding down to multiples of $10^{-40}$, each probability and its binary average have error at most $e_*=2\cdot10^{-40}$. Use site coordinates $1,\ldots,h$ and a final one, with target $y=(1/n,\ldots,1/n,1)$. Symmetry and total probability give the other coordinates. Invert the rounded basis matrix over the rationals and verify the inverse $B_{\rm rat}$ by multiplication. The exact matrix differs entrywise by at most $e_*$. With the maximum row sum norm,
+\[
+ \theta=(h+1)\norm{B_{\rm rat}}_\infty e_*<10^{-30},\qquad
+ \norm{w-B_{\rm rat}y}_\infty\le2\theta\norm{B_{\rm rat}y}_\infty
+\]
+for its true weight vector $w$, by a geometric series. The last row of $B_{\rm rat}$ is a fixed rational separator. On every earlier column enlarge its value by $\norm{B_{\rm rat}}_\infty e_*$. The smallest lower bounds for both a weight and the gap from these enlarged values to the target exceed $0.00008635$ over the 18 instances and 4158 earlier indices. This proves the table.
+
+The two checks require $O(h^3+\mt h^2)$ arithmetic operations per prefix for spectral evaluation and inversion, or $O(h^3+(\mt+1)hK)$ for neighbor polynomials of degree $K=144$ and inversion, with integer bit costs additional. The support lists are inputs to verification. They were found by trying pairs near the continuous nodes and solving for the weights. The sample deliberately includes failures of direct rounding. Its 11 extra ticks have no statistical interpretation.
+
+In particular, for the unshifted noiseless $(n,q)=(7,21)$ and $(13,8)$ the values of $qT+A(q)/q$ are about $40.00033$ and $30.00200$ respectively. Both lie strictly above the direct index by checked intervals. The first case needs one extra tick and the second needs none. Theorem~\ref{roundthm} gives no effective mesh threshold in either case. The floating point checks in \texttt{tests/mesh\_checks.py}, including the interpolation profile and checks on the radial construction below, are diagnostics only.
+
+\section{A bound independent of the first law}\label{dense}
+We now let $n$ grow through odd integers. The fixed-length argument gives no control of how small the mesh must be as a function of $n$. Here we need only the limit theorem of Paper III and estimates from its proof. There is no contact hypothesis.
+
+For $L>0$ let $\cK$ be any collection of known Borel probability laws on $[0,L]$. Choosing a law and then drawing the actual observation time gives response $S[\nu]=\int S(t)\dd\nu(t)$. We allow arbitrary classical mixtures of choices. Write $\epsilon_n=\exp(-5n/8)$. In the original time units assume the coverage condition
+\begin{equation}\label{cover}
+ \forall t\in[0,L]\quad\exists\nu\in\cK\quad
+ \nu([t-d,t+d]\cap[0,L])\ge1-\epsilon_n .
+\end{equation}
+The exceptional mass must still be within the deadline. The weights can depend on the known laws. This differs from requiring one set of weights to work against unknown perturbations. Point masses on a mesh of covering radius at most $d$ are a special case.
+
+\begin{theorem}\label{denseT}
+Let $0<\delta\le1/100$, $A=\gamma+\delta$, $L=nA/4$ and
+\begin{equation}\label{condition}
+ 8d(1+10/\sqrt\delta)<1 .
+\end{equation}
+For all sufficiently large odd $n$, uniformly over collections satisfying \eqref{cover},
+\[
+ [-\epsilon_n,\epsilon_n]^h
+ \ \subset\ \operatorname{int}\conv\{S[\nu]:\nu\in\cK\}.
+\]
+Every target in this cube, in particular the exact uniform row at its center, can be realized with at most $h+1$ choices of law.
+\end{theorem}
+
+An immediate consequence concerns any sequence of clocks whose available laws, restricted to each window $[0,n(\gamma+\delta)/4]$, have \eqref{cover} with $d_n\to0$ for each fixed small $\delta>0$. The earliest actual deadline (or its infimum) has scaled limit $\gamma$. The upper bound follows by fixing $\delta$ first, the lower from the unrestricted time optimum. For meshes use only point masses in the window. On a regular unshifted grid of step $a_n$ the final incomplete gap costs at most $a_n$ in covering radius, so $a_n\to0$ suffices with no rate condition.
+
+For precision, let $\Lambda(d)$ be the infimum of $A>0$ for which all collections satisfying \eqref{cover} with $L=nA/4$ can reach zero for all sufficiently large odd $n$, with empty infimum $+\infty$. Then
+\begin{equation}\label{lambda}
+ \Lambda(d)\ge\max(\gamma,4d),\qquad
+ \Lambda(d)\le\gamma+\left(\frac{80d}{1-8d}\right)^2
+ \quad\text{if }0\le d<1/808.
+\end{equation}
+For the upper bound take $\delta$ arbitrarily close from above to the indicated excess. For the second lower bound, assume $d>0$, and take $m=\lceil L/(2d)\rceil$ and a positive rational step just below $L/m$, with $L-m a_n<\min(d,1/n)$. The grid $0,a_n,\ldots,m a_n$ has the required coverage. By \cite{Main} at least $h+1$ algebraic times are necessary, so success forces $L\ge h a_n$ and $a_n\to2d$. The first lower bound uses the continuous optimum. These arguments do not prove a positive excess for each small fixed $d$.
+
+\paragraph{Idea of the proof.}
+Positive quadrature on prescribed sets and sampling inequalities are related topics \cite{MNW,Gro}. For covering conditions in trigonometric quadrature see also \cite{Kunis}. Here the test space is generated by \eqref{S} and the mean to realize is supplied by a radial density depending on $n$. The error allowed is exponentially small. We show that for every signed combination of the modes, a positive weight makes the signed integral negligible compared with the integral of the absolute value. This comparison must survive cancellations among $h$ modes. We then use a band limit on their weighted product to rule out one sign on a dense set. The planar convolution used to achieve this has a spatial tail adapted to growth just outside an interval.
+
+\subsection{Inputs from the continuous problem}\label{inputs}
+Use $r=4t/n$ and two-dimensional Lebesgue measure for radial integrals. We keep the original meaning of $S$. For a real vector $u$ with $\norm{u}_1=1$ put
+\[
+ Z(r)=u^{\mathsf T}S(nr/4),\qquad Z_0(r)=\sum_{j=1}^h u_j J_0(ns_j r),
+\]
+where $J_0$ now denotes the Bessel function. Both functions are entire, real and even, bounded by $\exp(n|\Im r|)$ by \eqref{S} and the angular integral. For $r\ge0$, $y_0=5/4$,
+\begin{equation}\label{wind}
+ |Z(r)-Z_0(r)|\le 3\exp\{n(y_0r-2\asinh y_0)\}.
+\end{equation}
+Indeed the angular sum keeps just multiples of $n$ and the cosine keeps even orders. The first nonconstant order is $2n$. Shift the angular integral for the order-$k$ coefficient by $\ii\asinh y_0$ in the decaying direction and sum the geometric bound \cite{DLMF,Limit}.
+
+We record the precise estimates used from \cite[Sections 2--5]{Limit}. Fix $0<\eps<\delta$ so that \eqref{condition} holds with $\eps$ in place of $\delta$. Choose $0<\eta<\min(10^{-5},(\delta-\eps)/2)$, and set $Y=8/\eta$, $r_0=1.16$. All $o(n)$ estimates below are uniform in the tests $u$ with these parameters fixed.
+
+\begin{lemma}\label{inputlem}
+For all sufficiently large odd $n$,
+\begin{equation}\label{mass}
+ \int_{|x|\le r_0}|Z(|x|)|\dd x\ge\tfrac12\exp(-0.514n).
+\end{equation}
+There are a smooth strictly convex function $g=g_n$ on $[0,Y]$ and a nonnegative radial function $f=f_n$ on the plane, supported on the closed disk of radius $B_*=g'(Y)$, with
+\begin{align}
+ &g(0)=0,\quad g'(0)=1,\quad g'(y_0)>r_0,\quad
+ B_*<\gamma+2\eta<5/4,\quad g(y_0)>1.46,\label{g}\\
+ &\int f=1+o(1),\qquad
+ \max_j|\widehat f(ns_j,0)|\le\exp(-1.3n+o(n)),\label{four}\\
+ &f(r)=\exp(-n I(r)+o(n))\quad(0\le r\le B_*),\qquad
+ I(r)=\max_{0\le y\le Y}(ry-g(y)).\label{I}
+\end{align}
+We use $\widehat f(\xi)=\int f(x)\exp(\ii x\cdot\xi)\dd x$ and write $f(r)$ for a radial value.
+\end{lemma}
+
+\begin{proof}
+The right inverse from Section 2 of \cite{Limit} for the exact radial response is $\cR(\mathcal D\cR)^{-1}$ in its notation. Applied to $(\operatorname{sgn}u_j)_j$ it gives a function supported on the disk of radius $r_0$, of supremum norm at most $2\exp(0.514n)$, integrating $Z$ to one. This proves \eqref{mass}.
+
+Use the admissible extremizer at $\gamma$ from the limit theorem. In the multiplier construction of Section 4 take its trace $g_n$. The bound $1.45$ used there for the smoothed trace can be strengthened here to $1.46$. The original trace at $y_0$ exceeds $1.46$ strictly by the secant lemma in Section 3. The added term $\log(\sinh(\eta y_0)/(\eta y_0))$ is nonnegative. Vertical smoothing after subtracting the value at zero, harmonic replacement in a narrow strip and atomic approximation preserve the strict bound if done in this order with sufficiently small errors. The remaining assertions of \eqref{g} are the multiplier estimates and the upper bound on $\gamma$.
+
+For $f$ use the truncated density $f_*$ of Section 5 of \cite{Limit}, before the signed correction. This gives \eqref{four}. We spell out the uniformity in \eqref{I}. The trace has second derivative bounded above and below by positive constants for fixed $\eta$. At $r\le1+C/\sqrt n$ the Gaussian comparison in that section bounds the density below by a positive constant depending on $C$ and above by a polynomial in $n$, and $n I(r)=O_C(1)$. Along any sequence with $\sqrt n(r-1)\to\infty$ and $r\le B_*$, use the saddle estimate there with $g'(\beta)=r$,
+\[
+ f(r)=\frac{1+o(1)}{4\pi\sqrt{\beta r g''(\beta)}}\exp(-n I(r)).
+\]
+Here $\sqrt n\,\beta\to\infty$ and $\beta\le Y$. The saddle estimate includes the endpoint $B_*$ and uses the stronger contour side bound $-10-4Y$ before division by the saddle exponential. Its prefactor is subexponential. Any failure of uniformity would have a subsequence of one of the two kinds.
+\end{proof}
+
+The loss $I$ is nondecreasing, $Y$-Lipschitz and zero up to one. Its value $I_0=I(r_0)$ has a maximizer below $y_0$. As $g'\le5/4$ and $r_0<5/4$,
+\begin{equation}\label{couple}
+ I_0+g(y_0)\le(5/4)y_0=1.5625,\qquad I_0<0.1025 .
+\end{equation}
+This coupling of the loss and the angular error will be essential.
+
+
+\section{Localizing a signed mean}\label{filter}
+\subsection{A nonnegative radial kernel with a controlled band limit}
+Put $a_j=2^j\eps$, $0\le j\le m$, stopping at the first $a_m\ge1$. Choose positive $\lambda_j'$ by
+\[
+ 2\sum_{l=0}^j\lambda_l' a_l=4n\sqrt{2a_j}.
+\]
+Define the planar radial kernel $Q$ and its convolution $W$ by
+\begin{equation}\label{kernel}
+ Q(r)=c_n\left(\frac{\sin r}r\right)^8
+ \prod_{j=0}^m
+ \left(\frac{\cos(\lambda_j'\sqrt{r^2-a_j^2})}{\cosh(\lambda_j' a_j)}\right)^2,
+ \qquad \int_{\R^2} Q=1,\qquad W=f*Q.
+\end{equation}
+The square root in the cosine creates no branch choice by the even series. The removable value of the sinc factor at zero is one.
+
+\begin{lemma}\label{weight}
+The kernel is nonnegative, $c_n$ is bounded below by a positive constant and above by $O(n^2)$, and for $r\ge\eps$,
+\begin{equation}\label{tailq}
+ Q(r)\le C_\eps n^2(1+r)^{-8}\exp(-4n\sqrt{\min(r,1)}).
+\end{equation}
+Also
+\begin{align}
+ W(t)&\ge\exp(-n I(t)-o(n))\qquad (0\le t\le B_*),\label{lowerW}\\
+ |W(z)|&\le C_n'(1+|z|)^{-8}\exp(10n|\Im z|/\sqrt\eps)\qquad (z\in\C),\label{type}
+\end{align}
+where the second assertion refers to the entire extension on the line through the origin. The constant in \eqref{type} may depend freely on $n$.
+\end{lemma}
+\begin{proof}
+For real $r$ each normalized cosine has modulus at most one, and at most $2\exp(-\lambda_j' a_j)$ when $r\ge a_j$. On $0\le r\le1/n$ the product before normalization is bounded below by a positive constant for large $n$, since
+$\lambda_j'(a_j-\sqrt{a_j^2-r^2})=O_\eps(nr^2)$.
+Integration on this disk and comparison with $\sinc^8$ prove the two bounds on $c_n$. Use all factors through the largest $j$ with $a_j\le r$. Since $2a_j\ge\min(r,1)$, this gives \eqref{tailq}. For any point of radius $t\le B_*$ the disk of radius $1/n$ around it intersects the support disk of $f$ in area at least a constant times $n^{-2}$. On this intersection use \eqref{I}, the Lipschitz bound on $I$ and the kernel lower bound near zero. This proves \eqref{lowerW}.
+
+For the convolution at $(z,0)$ and real $x=(x_1,x_2)$ in the support of $f$, the imaginary part of any square root of $(z-x_1)^2+x_2^2-a^2$ has modulus at most $\sqrt{(\Im z)^2+a^2}$. Indeed adding $x_2^2$ cannot increase the squared imaginary part, and for $x_2=0$ use $|(z-x_1)^2-a^2|\le |z-x_1|^2+a^2$. Hence each normalized cosine costs at most $2\exp(\lambda_j'|\Im z|)$. With $a=0$ the sinc factor is bounded by $C(1+|z|)^{-1}\exp(|\Im z|)$, using its integral form on a bounded set and the denominator elsewhere. Integration over compact support gives an entire even function. The type bound follows since
+\[
+ 8+2\sum_{j=0}^m\lambda_j'
+ \le8+4(1+\sqrt2)n/\sqrt\eps
+ \le10n/\sqrt\eps
+\]
+for large $n$, by summing the geometric differences defining $\lambda_j'$.
+\end{proof}
+
+\subsection{Cancellation relative to absolute mass}
+All integrals in the following lemma are planar, with the argument of each radial function understood. The proof must control mass just beyond the window. There the test may grow rapidly relative to its very small values on the interior.
+
+\begin{lemma}\label{cancel}
+Let $N=\int W|Z|$. Uniformly in the test,
+\begin{align}
+ N&\ge\exp(-n(0.514+I_0)-o(n)),\label{absmass}\\
+ \int W Z&=o(N),\qquad \int_{|x|>A} W|Z|=o(N).\label{cancelled}
+\end{align}
+\end{lemma}
+\begin{proof}
+The lower bound follows from \eqref{mass} and \eqref{lowerW}. In particular $\epsilon_n=o(N)$ by \eqref{couple}. By \eqref{four} and $\norm{Q}_1=1$, the Fourier transform of the convolution gives
+\[
+ \left|\int W Z_0\right|\le\exp(-1.3n+o(n))=o(N).
+\]
+For the interior compare the two angular averages. In the convolution integral write $s=|y|\le B_*$, $r=|x|\le A$, $v=|x-y|$. From \eqref{I} and \eqref{wind},
+\[
+ f(s)|Z(r)-Z_0(r)|\le
+ \exp\{n(g(y_0)+y_0(r-s)-2\asinh y_0)+o(n)\}.
+\]
+For $v\le\eps$, $r-s\le\eps$. For $v>\eps$, the exponent from \eqref{tailq} absorbs $y_0(r-s)$ since $r-s\le\min(v,1.26)$. Thus
+\begin{equation}\label{inside}
+ \int_{|x|\le A} W|Z-Z_0|
+ \le\exp\{n(g(y_0)+y_0\eps-2\asinh y_0)+o(n)\}=o(N).
+\end{equation}
+Indeed $2\asinh(5/4)-1.5625-0.0125>0.520$ and \eqref{couple} applies.
+
+It remains to control the two tails. For $V=Z$ or $Z_0$ set $N_V=\int W|V|$. We show
+\begin{equation}\label{tails}
+ \int_{|x|>A} W|V|=o(N_V)+o(N).
+\end{equation}
+For $r\ge3/2$ we have $v\ge1/4$ for every $s\le B_*$, so \eqref{tailq} and $|V|\le1$ on the real line give $O(n^2\exp(-2n))$.
+
+For $A\le r\le3/2$ approximate $V$ on $[-3/2,3/2]$ by a polynomial $P$ of degree $D=\lceil 5n/2\rceil$ with uniform error at most $\exp(-0.72n)$. To see this, truncate the Fourier series of $V((3/2)\cos\theta)$ at orders $\pm D$. Contour shifts by $\pm\ii$ bound the coefficients by $\exp((3/2)n\sinh(1)-|k|)$. Evenness in $\theta$ gives a polynomial in the cosine. The claimed exponent follows from $2.5-1.5\sinh(1)>0.73$ for large $n$.
+
+Fix $s$ and let $b=\max(1,s)$. If $M_b=\sup_{[-b,b]}|P|$, the coefficients in the basis $T_j(t/b)$ of Chebyshev polynomials have modulus at most $2M_b$ by cosine orthogonality. Since $|T_j'|\le j^2$ on $[-1,1]$ by the sine inequality, $\sup_{[-b,b]}|P'|\le C D^3 M_b$. The polynomial is even, so at a maximizing point in $[0,b]$ it stays above $M_b/2$ in modulus on a one-sided interval of length at least $c D^{-3}$. Consequently
+\[
+ M_b\le C D^6\int_0^b t|P(t)|\dd t,\qquad
+ |P(r)|\le 2(D+1)M_b\exp(D\acosh(r/b)).
+\]
+The second inequality follows by evaluating the same expansion outside the interval. For $0\le t\le b$, $I(t)\le I(s)$, including $s<1$. Thus $f(s)\le\exp(o(n))W(t)$ by \eqref{I} and \eqref{lowerW}. Also
+\[
+ \acosh(r/b)\le\sqrt{2(r-b)}
+ \le\sqrt{2\min(v,1)}
+\]
+since $r-b\le1/2$ and $r-b\le r-s\le v$. Combining these estimates and both polynomial approximation errors gives
+\[
+ f(s)|V(r)|\le
+ \exp\!\left(\tfrac52\sqrt2\,n\sqrt{\min(v,1)}+o(n)\right)
+ (N_V+\exp(-0.72n)).
+\]
+Here $v\ge A-B_*>\eps$. Multiplication by \eqref{tailq} leaves exponential decay because $5\sqrt2/2<4$. Integration over the two bounded disks proves \eqref{tails} using \eqref{absmass}.
+
+For $Z$ this is the desired absolute tail. For $Z_0$ its interior mass is at most $N+o(N)$ by \eqref{inside}. Absorbing the $o(N_{Z_0})$ term of \eqref{tails} gives $N_{Z_0}\le(1+o(1))N$. Thus both tails are $o(N)$ and \eqref{inside} allows the signed integral comparison on the whole plane.
+\end{proof}
+
+\section{From coverage to positive weights}\label{sampling}
+We give the final sampling estimate including its constant. On the real line put
+\[
+ F(r)=rW(r)(Z(r)+4\epsilon_n),\qquad R=n(1+10/\sqrt\eps).
+\]
+This new $F$ is real and odd. The factor $r$ accounts for planar area. By \eqref{type} the entire extension satisfies $|F(z)|\le C_n''(1+|z|)^{-7}\exp(R|\Im z|)$.
+
+\begin{lemma}\label{bern}
+The positive half-line satisfies
+\[
+ \int_0^\infty |F'|\le R\int_0^\infty |F|.
+\]
+\end{lemma}
+\begin{proof}
+We give the translation proof of this Bernstein inequality. With Fourier convention $\int F(r)\exp(-\ii r\xi)\dd r$, shift the line of integration vertically in the decaying direction for $|\xi|>R$. The polynomial factor removes the vertical sides, and sending the shift to infinity gives zero. Cauchy's estimate on a unit circle also gives $F'\in L^1$. The triangle wave has the absolutely convergent series
+\[
+ v=\frac8{\pi^2}\sum_{k\ge0}
+ \frac{(-1)^k}{(2k+1)^2}\sin\left(\frac{(2k+1)\pi v}2\right),
+ \qquad -1\le v\le1 ,
+\]
+by integrating the linear pieces of its odd period-four extension, reflected evenly about one. The absolute coefficients sum to one by $v=1$. Multiply by $\ii R$, set $v=\xi/R$ on the support and take the Fourier transform of translations. This represents $F'$ as a sum of differences $F(r+d_k)-F(r-d_k)$ with $d_k=(2k+1)\pi/(2R)$ and coefficients $4R(-1)^k/(\pi^2(2k+1)^2)$. The series converges in $L^1$ and the identity follows by uniqueness. The total absolute translation weight is $R$. By parity the whole-line bound halves on both sides.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{denseT}]
+By Lemma~\ref{cancel}, $\int W=1+o(1)$ and $\epsilon_n=o(N)$,
+\[
+ \int_0^\infty |F|=(1+o(1))N/(2\pi),\quad
+ \int_0^\infty F=o(N),\quad \int_A^\infty |F|=o(N).
+\]
+With $F_-=\max(-F,0)$ this implies
+\begin{equation}\label{negative}
+ \int_0^A F_-=(1/2+o(1))\int_0^\infty |F|.
+\end{equation}
+
+Suppose for some normalized $u$ that $u^{\mathsf T} S[\nu]\ge-\epsilon_n$ for every choice. For each $r\in[0,A]$, apply \eqref{cover} at $nr/4$. Some point of $[0,A]$ within $d'=4d/n$ of $r$ must have $Z\ge-4\epsilon_n$. Otherwise the corresponding expectation is at most $-4\epsilon_n(1-\epsilon_n)+\epsilon_n<-\epsilon_n$ for large $n$, since $|Z|\le1$ on the real line. At that point $F\ge0$.
+
+Each component of $F<0$ in $[0,A]$ with both endpoints zero has length at most $2d'$. Its maximum depth is at most half the integral of $|F'|$ there. This includes a component beginning at zero because $F(0)=0$. A component with $F(A)<0$ has length at most $d'$ by the test at $A$, and its depth is bounded by the integral of $|F'|$. Thus, also trivially for $d'=0$,
+\[
+ \int_0^A F_-\le d'\int_0^A |F'|
+ \le 4d(1+10/\sqrt\eps)\int_0^\infty|F|.
+\]
+The last coefficient is strictly less than $1/2$. This contradicts \eqref{negative} for all sufficiently large $n$, with estimates independent of the putative direction.
+
+For each $\norm{u}_1=1$ there is therefore a choice with $u^{\mathsf T} S[\nu]<-\epsilon_n$. The strict inequality persists in an open neighborhood of $u$. A finite subcover of the unit sphere supplies a finite list with the same property in every direction. Its convex hull contains the closed cube in its interior by separation, since the cube's minimum in direction $u$ is $-\epsilon_n$. This also handles collections that are not closed. Carathéodory's theorem finishes the proof.
+\end{proof}
+
+\section{Scope and further questions}
+The sharp change from index 40 to 41 on $C_7$ has a complete Lean proof. The other finite assertions here use computer-assisted inequalities, with dependency on the earlier continuous certificates where specified. The mesh theorem, the counting laws and the large-length transfer are analytic proofs. They have not been formalized. The companion directory in \archive\ includes all inputs. Run \texttt{python3 verify.py sparse} for Paper V, then \texttt{python3 verify.py mesh} for this paper. The independent grid proof alone needs only \texttt{python3 tests/mesh\_integer.py}. The formal replay is separate.
+
+Several gaps remain. Are the regularity conditions valid on all odd cycles? Can one determine the arithmetic of even one interior ratio, or count the extra ticks for a prescribed nonresonant step? The upper bound in \eqref{lambda} is a sufficient estimate. Whether any fixed nonzero spacing preserves the limiting constant on regular grids is open in this analysis. In particular the half-step examples of Paper I do not settle it. Finally, the transfer uses odd parity in \eqref{wind}. On even rings the first surviving order can already be $n$, so the same localization estimate does not follow.
+
+\input{references-mesh}
+\end{document}
